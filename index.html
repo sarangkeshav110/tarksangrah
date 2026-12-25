@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="nilakantha-obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarksangrah</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif+Gujarati:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="show-iast show-english show-class-notes">
+  <!-- Full-Screen Saptapadārtha Observatory Splash Overlay (sits on top of main website on first visit) -->
+  <div id="splash-overlay" class="splash-overlay" role="dialog" aria-modal="true" aria-label="Tarkasamgraha Mangalacharana"></div>
+
+  <!-- Ambient Drifting Glass Backdrop Orbs -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <!-- Floating Liquid Glass Pill Navigation Bar -->
+  <div class="top-header-wrap">
+    <header class="top-header" id="top-header">
+      <div class="header-inner">
+        <button type="button" class="brand-btn" id="brand-home" title="Tarksangrah Home">
+          <img src="assets/logo.png" alt="Tarksangrah logo" class="brand-logo-img" />
+          <span class="brand-title-main">Tarksangrah</span>
+        </button>
+
+        <div class="mode-switcher" role="navigation" aria-label="Main Sections">
+          <button type="button" class="mode-sw-btn" id="nav-mode-study">
+            <span class="dev-primary" style="font-size:0.9rem;color:inherit;">अध्ययनम्</span>
+            <span>Study Room</span>
+          </button>
+          <button type="button" class="mode-sw-btn active" id="nav-mode-practice">
+            <span class="dev-primary" style="font-size:0.9rem;color:inherit;">अभ्यासः</span>
+            <span>Nyay Quest</span>
+          </button>
+        </div>
+
+        <div class="header-controls">
+          <button type="button" class="glass-pill-btn" id="btn-open-abhyasa" title="Practice missed concepts in Abhyāsa Vault">
+            <span class="dev-primary" style="font-size:0.9rem;">अभ्यासः</span>
+            <span class="iast-text" style="font-style:normal;font-size:0.78rem;">Review</span>
+            <span class="badge-count" id="abhyasa-count-badge" style="display:none;">0</span>
+          </button>
+
+          <button type="button" class="glass-pill-btn" id="btn-open-codex" title="Open Sūtra Codex (Shortcut: C)">
+            <span>📜</span>
+            <span class="dev-primary" style="font-size:0.9rem;">कोषः</span>
+            <span class="iast-text" style="font-style:normal;font-size:0.78rem;">Codex</span>
+          </button>
+
+          <button type="button" class="glass-pill-btn glass-icon-btn" id="btn-open-settings" title="Settings & Glass Themes (Shortcut: ,)" aria-label="Open Settings">
+            ⚙
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- Main Dynamic App Canvas -->
+  <main id="app-main" class="app-main"></main>
+
+  <!-- Footer with Home button -->
+  <footer class="app-footer">
+    <span>
+      <span class="dev-primary" style="font-size:0.92rem;">अन्नम्भट्टविरचितः तर्कसंग्रहः</span>
+      <span class="iast-text"> · Annambhaṭṭa’s Tarkasaṃgraha</span>
+    </span>
+    <button type="button" class="glass-pill-btn" id="btn-footer-landing">⌂ Home</button>
+  </footer>
+
+  <!-- Interactive Sutra Codex Glass Drawer -->
+  <div id="codex-overlay" class="drawer-overlay" role="dialog" aria-modal="true" aria-label="Tarkasamgraha Sutra Codex">
+    <aside id="codex-drawer" class="glass-drawer">
+      <div class="drawer-header">
+        <div>
+          <h2>तर्कसंग्रह-कोषः <span class="iast-text" style="font-size:0.95rem;font-weight:500;">· Sūtra Codex</span></h2>
+          <p>70 Sūtras · Padaccheda Word Splits · 7 Padārthas · 24-Guṇa Vṛtti Matrix · Sannikarṣa &amp; Hetvābhāsa</p>
+        </div>
+        <button type="button" class="btn-close-drawer" id="btn-close-codex" aria-label="Close Codex">✕</button>
+      </div>
+
+      <nav class="codex-tabs" aria-label="Codex Sections">
+        <button type="button" class="codex-tab active" data-tab="sutras">सूत्राणि · Sūtras</button>
+        <button type="button" class="codex-tab" data-tab="tree">सप्तपदार्थाः · 7</button>
+        <button type="button" class="codex-tab" data-tab="vrtti">गुणवृत्तिः · 24×9</button>
+        <button type="button" class="codex-tab" data-tab="logic">लक्षण-सन्निकर्षः</button>
+        <button type="button" class="codex-tab" data-tab="fallacies">हेत्वाभासाः · 5</button>
+      </nav>
+
+      <div id="codex-body" class="codex-body"></div>
+    </aside>
+  </div>
+
+  <!-- Glass Settings & Theme Studio Slide-Over Drawer -->
+  <div id="settings-overlay" class="drawer-overlay" role="dialog" aria-modal="true" aria-label="Settings and Glass Themes">
+    <aside id="settings-drawer" class="glass-drawer settings-drawer">
+      <div class="drawer-header">
+        <div>
+          <h2>विन्यासः <span class="iast-text" style="font-size:0.95rem;font-weight:500;">· Settings &amp; Glass Studio</span></h2>
+          <p>Switch between 7 modern glass themes &amp; customize Sanskrit learning layers</p>
+        </div>
+        <button type="button" class="btn-close-drawer" id="btn-close-settings" aria-label="Close Settings">✕</button>
+      </div>
+      <div id="settings-body" class="settings-body"></div>
+    </aside>
+  </div>
+
+  <!-- Zero-build classic scripts: works via double-click file:// OR any local server -->
+  <script src="js/data/themes.js"></script>
+  <script src="js/data/mangalacharana.js"></script>
+  <script src="js/data/sutras.js"></script>
+  <script src="js/data/knowledge.js"></script>
+  <script src="js/data/padaccheda.js"></script>
+  <script src="js/data/padaccheda_ext.js"></script>
+  <script src="js/data/realms.js"></script>
+  <script src="js/components/study_tools.js"></script>
+  <script src="js/components/study_studio.js"></script>
+  <script src="js/engines/minigames.js"></script>
+  <script src="js/components/codex.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
