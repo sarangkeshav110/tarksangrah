@@ -3994,3 +3994,153 @@ kbd {
     display: none;
   }
 }
+
+/* ============================================================
+   INTERACTIVE NYAYA VISUAL ATLAS (Study Room & Codex)
+   ============================================================ */
+.layer-pill-visual {
+  border-color: var(--accent-secondary);
+  color: var(--accent-secondary);
+}
+
+.layer-pill-visual.active {
+  background: var(--accent-secondary-soft);
+  border-color: var(--accent-secondary);
+  color: var(--text-primary);
+}
+
+.visual-diagram-box {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.visual-diagram-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.visual-diagram-block + .visual-diagram-block {
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border-glass);
+}
+
+.visual-diagram-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.45rem 0.75rem;
+}
+
+.visual-diagram-sub {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.visual-diagram-mount {
+  width: 100%;
+}
+
+.mini-codex-btn-atlas {
+  grid-column: 1 / -1;
+  border-color: var(--accent-secondary);
+  color: var(--accent-secondary);
+  background: var(--accent-secondary-soft);
+}
+
+.mini-codex-btn-atlas:hover {
+  border-color: var(--accent-primary);
+  color: var(--text-primary);
+}
+
+.codex-atlas-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+}
+
+.atlas-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-glass);
+  background: var(--glass-surface-recessed);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.atlas-pill:hover {
+  border-color: var(--accent-primary);
+  color: var(--text-primary);
+}
+
+.atlas-pill.active {
+  background: var(--accent-soft);
+  border-color: var(--accent-primary);
+  color: var(--text-primary);
+  box-shadow: 0 0 12px rgba(96, 165, 250, 0.22);
+}
+
+.atlas-pill-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--accent-secondary-soft);
+  color: var(--accent-secondary);
+  font-size: 0.7rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.atlas-pill-text {
+  font-family: var(--font-dev);
+  font-size: 0.88rem;
+  line-height: 1.25;
+}
+
+.codex-atlas-meta {
+  background: var(--glass-surface-recessed);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.codex-atlas-meta-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.codex-atlas-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 0.12rem;
+}
+
+.codex-atlas-summary {
+  margin: 0;
+  font-size: 0.81rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.codex-atlas-stage {
+  width: 100%;
+}

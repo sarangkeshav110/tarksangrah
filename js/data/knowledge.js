@@ -1,5 +1,5 @@
 // Structured Nyaya-Vaisesika Ontological Knowledge Graph
-// Derived directly from Annambhatta's Tarkasamgraha (With English Notes v3)
+// Derived directly from Annambhatta's Tarkasamgraha
 
 window.NYAYA_KNOWLEDGE = {
   padarthas: [

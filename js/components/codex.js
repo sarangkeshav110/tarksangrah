@@ -16,6 +16,7 @@
   let realmFilter = "all";
   let focusedSutraId = null;
   let activeGunaId = "rupa";
+  let activeAtlasId = "ontology";
 
   function getDrawerElements() {
     return {
@@ -262,6 +263,44 @@
     `;
   }
 
+  function renderAtlasTab() {
+    const metas = (window.NYAYA_DIAGRAM_META || []).slice().sort((a, b) => (a.num || 0) - (b.num || 0));
+    if (!metas.length) {
+      return `<div class="empty-state">Visual Atlas diagrams are loading…</div>`;
+    }
+    const active = metas.find(m => m.id === activeAtlasId) || metas[0];
+    activeAtlasId = active.id;
+
+    return `
+      <div class="codex-section-intro">
+        <strong class="dev-primary" style="font-size:1.05rem;">चित्रकोषः · Interactive Visual Atlas (8)</strong>
+        <span class="eng-helper"> — Click any concept diagram below to explore Tarkasaṃgraha visually.</span>
+      </div>
+
+      <div class="codex-atlas-selector" role="tablist" aria-label="Visual Diagrams">
+        ${metas.map(m => `
+          <button type="button" class="atlas-pill ${m.id === active.id ? 'active' : ''}" data-atlas-id="${esc(m.id)}">
+            <span class="atlas-pill-num">${esc(m.num)}</span>
+            <span class="atlas-pill-text">${esc(m.dev.split('·')[0].split('—')[0].trim())}</span>
+          </button>
+        `).join("")}
+      </div>
+
+      <div class="codex-atlas-meta">
+        <div class="codex-atlas-meta-top">
+          <div>
+            <div class="dev-primary" style="font-size:1.12rem;">${esc(active.dev)}</div>
+            <div class="codex-atlas-title">${esc(active.title)}</div>
+          </div>
+          <span class="sutra-badge">Sūtras ${(active.sutraIds || []).join(", ")}</span>
+        </div>
+        <p class="codex-atlas-summary eng-helper">${esc(active.summary)}</p>
+      </div>
+
+      <div id="codex-atlas-stage" class="codex-atlas-stage"></div>
+    `;
+  }
+
   function render() {
     const { body } = getDrawerElements();
     if (!body) return;
@@ -275,6 +314,7 @@
     else if (activeTab === "vrtti") body.innerHTML = renderVrttiTab();
     else if (activeTab === "logic") body.innerHTML = renderLogicTab();
     else if (activeTab === "fallacies") body.innerHTML = renderFallaciesTab();
+    else if (activeTab === "atlas") body.innerHTML = renderAtlasTab();
 
     // Smooth decoupled search (never loses input focus!)
     const searchInput = document.getElementById("codex-search-input");
@@ -301,6 +341,19 @@
         render();
       });
     });
+
+    body.querySelectorAll("[data-atlas-id]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeAtlasId = btn.dataset.atlasId;
+        render();
+      });
+    });
+
+    if (activeTab === "atlas" && window.NYAYA_DIAGRAMS) {
+      const stage = document.getElementById("codex-atlas-stage");
+      const fn = window.NYAYA_DIAGRAMS[activeAtlasId];
+      if (stage && typeof fn === "function") fn(stage);
+    }
 
     if (activeTab === "sutras" && focusedSutraId !== null) {
       const target = document.getElementById(`codex-sutra-${focusedSutraId}`);

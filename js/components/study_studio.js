@@ -14,7 +14,7 @@
       .replace(/'/g, "&#39;");
   }
 
-  // Exact 6 Classical Prakaranas matching Page 3 of Tark-Sangrah_revised1_to print.pdf
+  // Exact 6 Classical Prakaranas of Tarkasamgraha
   const PRAKARANAS = [
     {
       id: "uddesa",
@@ -115,11 +115,20 @@
         padaccheda: false,
         english: false,
         iast: false,
+        visual: false,
         maskLevel: 0,
         activeWordIdx: -1
       };
     }
     return openLayers[sutraId];
+  }
+
+  function getDiagramsForSutra(sutraId) {
+    const meta = window.NYAYA_DIAGRAM_META || [];
+    const sid = Number(sutraId);
+    return meta
+      .filter(d => Array.isArray(d.sutraIds) && d.sutraIds.includes(sid))
+      .sort((a, b) => (a.num || 0) - (b.num || 0));
   }
 
   function getSutraById(id) {
@@ -177,6 +186,7 @@
     const hasAudio = ap && ap.getSutraAudio(sutra.id);
     const apState = ap ? ap.getState() : {};
     const isPlayingThis = !!(hasAudio && apState.mode === "sutra" && apState.activeSutraId === sutra.id && apState.isPlaying);
+    const sutraDiags = getDiagramsForSutra(sutra.id);
 
     return `
       <article class="study-sutra-card glass-card ${isStudied ? 'is-studied' : ''}" data-study-sutra="${sutra.id}">
@@ -225,6 +235,11 @@
           <button type="button" class="layer-pill ${ls.maskLevel > 0 ? 'active' : ''}" data-cycle-mask="${sutra.id}" title="Blur Sanskrit words to practice verbatim recitation (hover/tap to peek)">
             ${maskLabel}
           </button>
+          ${sutraDiags.length ? `
+            <button type="button" class="layer-pill layer-pill-visual ${ls.visual ? 'active' : ''}" data-layer="visual" data-sid="${sutra.id}" title="Open interactive Nyāya concept diagram for this Sūtra">
+              ◈ Visual Diagram${sutraDiags.length > 1 ? ` (${sutraDiags.length})` : ""}
+            </button>
+          ` : ""}
         </div>
 
         <!-- Optional On-Demand Layers -->
@@ -266,6 +281,21 @@
                 ${sutra.perspectivePoints.map(pt => `<li>${esc(pt)}</li>`).join("")}
               </ul>
             ` : ""}
+          </div>
+        ` : ""}
+
+        ${ls.visual && sutraDiags.length ? `
+          <div class="study-drawer-box visual-diagram-box glass-reveal">
+            <div class="study-box-kicker">◈ चित्रकोषः · Interactive Concept Diagram${sutraDiags.length > 1 ? "s" : ""}</div>
+            ${sutraDiags.map(d => `
+              <div class="visual-diagram-block">
+                <div class="visual-diagram-head">
+                  <span class="dev-primary" style="font-size:1rem;">${esc(d.dev)}</span>
+                  <span class="visual-diagram-sub">${esc(d.title)}</span>
+                </div>
+                <div class="visual-diagram-mount" data-mount-diag="${esc(d.id)}"></div>
+              </div>
+            `).join("")}
           </div>
         ` : ""}
       </article>
@@ -362,8 +392,9 @@
           </nav>
 
           <div class="study-sidebar-charts">
-            <div class="study-box-kicker" style="margin-bottom:0.4rem;">Reference Charts</div>
+            <div class="study-box-kicker" style="margin-bottom:0.4rem;">Reference Charts &amp; Atlas</div>
             <div class="study-chart-btns">
+              <button type="button" class="mini-codex-btn mini-codex-btn-atlas" data-codex-tab="atlas">◈ Visual Atlas (8)</button>
               <button type="button" class="mini-codex-btn" data-codex-tab="tree">७ पदार्थाः</button>
               <button type="button" class="mini-codex-btn" data-codex-tab="vrtti">२४×९ वृत्तिः</button>
               <button type="button" class="mini-codex-btn" data-codex-tab="logic">सन्निकर्षः</button>
@@ -491,6 +522,15 @@
         </section>
       </div>
     `;
+
+    // Mount any open inline Visual Diagrams
+    if (window.NYAYA_DIAGRAMS) {
+      mount.querySelectorAll("[data-mount-diag]").forEach(el => {
+        const diagId = el.dataset.mountDiag;
+        const fn = window.NYAYA_DIAGRAMS[diagId];
+        if (typeof fn === "function") fn(el);
+      });
+    }
 
     // Mobile Prakaraṇa & Sūtra Picker Toggle
     const mobileToggleBtn = mount.querySelector("#btn-mobile-prak-toggle");

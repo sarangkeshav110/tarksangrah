@@ -1,5 +1,4 @@
-// Auto-extracted from Tarkasamgraha - With English Notes v3.docx
-// Sanskrit Mula text & line breaks aligned verbatim to Tark-Sangrah_Mulmatram.docx
+// Annambhatta's Tarkasamgraha — Complete Mula Text, Translation & Nyaya Perspective
 // Contains all 70 Sutras + Mangalacharana + Upasamhara
 window.NYAYA_SUTRAS = [
   {
