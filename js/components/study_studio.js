@@ -98,6 +98,8 @@
   const studyState = loadStudyState();
   let sidebarFilter = "all"; // "all" | "flagged" | "unstudied"
   let mobileSidebarOpen = false;
+  let selectedAudioTrackId = null;
+  let audioUnsub = null;
   // Per-sutra ephemeral revealed layers: { [sutraId]: { padaccheda, english, iast, maskLevel (0|50|100), activeWordIdx } }
   const openLayers = {};
 
@@ -171,6 +173,10 @@
 
     const maskLabel = ls.maskLevel === 0 ? "👁 Recite Mask" : (ls.maskLevel === 50 ? "👁 Mask: 50%" : "👁 Mask: 100%");
     const activeWord = (padData && ls.activeWordIdx >= 0 && padData.words[ls.activeWordIdx]) ? padData.words[ls.activeWordIdx] : null;
+    const ap = window.NYAYA_AUDIO_PLAYER;
+    const hasAudio = ap && ap.getSutraAudio(sutra.id);
+    const apState = ap ? ap.getState() : {};
+    const isPlayingThis = !!(hasAudio && apState.mode === "sutra" && apState.activeSutraId === sutra.id && apState.isPlaying);
 
     return `
       <article class="study-sutra-card glass-card ${isStudied ? 'is-studied' : ''}" data-study-sutra="${sutra.id}">
@@ -195,6 +201,14 @@
 
         <!-- Compact On-Demand Layer Pills -->
         <div class="study-layer-bar">
+          ${hasAudio ? `
+            <button type="button" class="layer-pill ${isPlayingThis ? 'audio-playing' : ''}" data-play-sutra="${sutra.id}" title="Listen to Sanskrit pronunciation of this Sūtra">
+              ${isPlayingThis ? '⏹ Stop Audio' : '🔊 Listen'}
+            </button>
+            <button type="button" class="layer-pill ${apState.loopSutra ? 'active' : ''}" data-toggle-loop="1" title="Loop single Sūtra audio for recitation practice">
+              ↻ Loop ${apState.loopSutra ? 'ON' : ''}
+            </button>
+          ` : ""}
           ${padData ? `
             <button type="button" class="layer-pill ${ls.padaccheda ? 'active' : ''}" data-layer="padaccheda" data-sid="${sutra.id}">
               पदच्छेदः · Padaccheda
@@ -381,6 +395,52 @@
             </div>
           </div>
 
+          ${(() => {
+            const ap = window.NYAYA_AUDIO_PLAYER;
+            if (!ap) return "";
+            const tracks = ap.getTracksForPrakarana(prak.id);
+            if (!tracks.length) return "";
+            if (!selectedAudioTrackId || !tracks.some(t => t.id === selectedAudioTrackId)) {
+              selectedAudioTrackId = tracks[0].id;
+            }
+            const curTrack = tracks.find(t => t.id === selectedAudioTrackId) || tracks[0];
+            const st = ap.getState();
+            const isTrackPlaying = st.mode === "track" && st.activeTrackId === curTrack.id && st.isPlaying;
+            const pct = (st.activeTrackId === curTrack.id && st.duration > 0) ? Math.min(100, (st.currentTime / st.duration) * 100) : 0;
+            return `
+              <div class="study-audio-bar glass-surface" id="study-audio-bar">
+                <div class="audio-bar-top">
+                  <button type="button" class="audio-play-prak-btn ${isTrackPlaying ? 'playing' : ''}" data-play-track="${curTrack.id}">
+                    <span>${isTrackPlaying ? '⏸ Pause' : '▶ Play Prakaraṇa'}</span>
+                    <span class="dev-primary" style="font-size:0.86rem;color:inherit;">· ${esc(curTrack.labelDev)}</span>
+                  </button>
+                  <div class="audio-controls-right" title="Playback Speed">
+                    ${[0.75, 1, 1.25].map(sp => `
+                      <button type="button" class="speed-pill ${st.playbackRate === sp ? 'active' : ''}" data-audio-speed="${sp}">${sp}×</button>
+                    `).join("")}
+                  </div>
+                </div>
+                ${tracks.length > 1 ? `
+                  <div class="audio-subtracks">
+                    ${tracks.map(tr => `
+                      <button type="button" class="audio-sub-pill ${tr.id === curTrack.id ? 'active' : ''}" data-select-audio-track="${tr.id}">
+                        ${esc(tr.labelEng)}
+                      </button>
+                    `).join("")}
+                  </div>
+                ` : ""}
+                <div class="audio-scrubber-row">
+                  <div class="audio-scrub-track" id="audio-scrub-track" title="Click to seek">
+                    <div class="audio-scrub-fill" id="audio-scrub-fill" style="width:${pct.toFixed(1)}%"></div>
+                  </div>
+                  <span class="audio-time-label" id="audio-time-label">
+                    ${st.activeTrackId === curTrack.id ? ap.fmtTime(st.currentTime) : "0:00"} / ${ap.fmtTime(curTrack.duration)}
+                  </span>
+                </div>
+              </div>
+            `;
+          })()}
+
           ${activeList.length === 0 ? `
             <div class="study-empty glass-card">
               <div class="dev-primary" style="font-size:1.3rem;margin-bottom:0.4rem;">
@@ -504,6 +564,67 @@
     mount.querySelectorAll("[data-codex-tab]").forEach(btn => {
       btn.addEventListener("click", () => window.NYAYA_CODEX && window.NYAYA_CODEX.open(btn.dataset.codexTab));
     });
+
+    // Audio Player Controls
+    const ap = window.NYAYA_AUDIO_PLAYER;
+    if (ap) {
+      mount.querySelectorAll("[data-play-sutra]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          ap.toggleSutra(Number(btn.dataset.playSutra));
+          render(mount, callbacks);
+        });
+      });
+      mount.querySelectorAll("[data-toggle-loop]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          ap.toggleLoop();
+          render(mount, callbacks);
+        });
+      });
+      mount.querySelectorAll("[data-play-track]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          ap.toggleTrack(btn.dataset.playTrack);
+          render(mount, callbacks);
+        });
+      });
+      mount.querySelectorAll("[data-select-audio-track]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedAudioTrackId = btn.dataset.selectAudioTrack;
+          ap.stop();
+          render(mount, callbacks);
+        });
+      });
+      mount.querySelectorAll("[data-audio-speed]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          ap.setSpeed(Number(btn.dataset.audioSpeed));
+          render(mount, callbacks);
+        });
+      });
+      const scrub = mount.querySelector("#audio-scrub-track");
+      if (scrub) {
+        scrub.addEventListener("click", (e) => {
+          const r = scrub.getBoundingClientRect();
+          ap.seekFraction((e.clientX - r.left) / r.width);
+        });
+      }
+      if (audioUnsub) audioUnsub();
+      audioUnsub = ap.subscribe((st) => {
+        const fill = mount.querySelector("#audio-scrub-fill");
+        const timeEl = mount.querySelector("#audio-time-label");
+        if (fill && st.activeTrackId === selectedAudioTrackId && st.duration > 0) {
+          fill.style.width = `${Math.min(100, (st.currentTime / st.duration) * 100).toFixed(1)}%`;
+        }
+        if (timeEl && st.activeTrackId === selectedAudioTrackId && st.duration > 0) {
+          timeEl.textContent = `${ap.fmtTime(st.currentTime)} / ${ap.fmtTime(st.duration)}`;
+        }
+        // Sync play/stop button states cleanly without full re-render
+        mount.querySelectorAll("[data-play-sutra]").forEach(b => {
+          const sid = Number(b.dataset.playSutra);
+          const playing = st.mode === "sutra" && st.activeSutraId === sid && st.isPlaying;
+          b.classList.toggle("audio-playing", playing);
+          b.textContent = playing ? "⏹ Stop Audio" : "🔊 Listen";
+        });
+      });
+    }
 
     // Per-Sutra Layer Toggles
     mount.querySelectorAll("[data-layer]").forEach(btn => {

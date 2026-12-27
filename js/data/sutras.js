@@ -45,7 +45,7 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "The Twenty-Four Qualities",
     "section": "I. OVERVIEW OF CATEGORIES (PADĀRTHAS)",
     "realmId": "realm1",
-    "sanskrit": "रुपरसगन्धस्पर्शसङ्ख्यापरिमाणपृथक्त्व-\nसंयोगविभागपरत्वाऽपरत्व-\nगुरुत्वद्रवत्वस्नेहशब्दबुद्धिसुखदुःखेच्छाद्वेषप्रयत्न-\nधर्माऽधर्मसंस्काराश्चतुर्विंशतिर्गुणाः।",
+    "sanskrit": "रूपरसगन्धस्पर्शसङ्ख्यापरिमाणपृथक्त्व-\nसंयोगविभागपरत्वाऽपरत्व-\nगुरुत्वद्रवत्वस्नेहशब्दबुद्धिसुखदुःखेच्छाद्वेषप्रयत्न-\nधर्माऽधर्मसंस्काराश्चतुर्विंशतिर्गुणाः।",
     "translation": "Color (rūpa), taste (rasa), smell (gandha), touch (sparśa), number (saṃkhyā), dimension (parimāṇa), separateness (pṛthaktva), conjunction (saṃyoga), disjunction (vibhāga), remoteness (paratva), proximity (aparatva), heaviness (gurutva), fluidity (dravatva), viscidity (sneha), sound (śabda), cognition/intellect (buddhi), pleasure (sukha), pain (duḥkha), desire (icchā), aversion (dveṣa), volition/effort (prayatna), merit (dharma), demerit (adharma), and faculty/impression (saṃskāra) are the twenty-four qualities.",
     "perspective": "A quality (guṇa) is a dependent reality that inheres in a substance without itself possessing qualities or motion. For Nyāya epistemology, qualities like buddhi (cognition), icchā (desire), dveṣa (aversion), and prayatna (volition) are crucial because they prove the existence of the Soul (Ātman) as their necessary substratum and explain human agency and moral responsibility (dharma-adharma).",
     "perspectivePoints": []
@@ -309,7 +309,7 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Dimension",
     "section": "III. DETAILED EXAMINATION OF THE TWENTY-FOUR QUALITIES (GUṆAS)",
     "realmId": "realm3",
-    "sanskrit": "मानव्यवहाराऽसाधारणं कारणं परिमाणम्। नवद्रव्यवृत्ति।\nतच्चतुर्विधम् – अणु महद् दीर्धं ह्रस्वं चेति।",
+    "sanskrit": "मानव्यवहाराऽसाधारणं कारणं परिमाणम्। नवद्रव्यवृत्ति।\nतच्चतुर्विधम् – अणु महद् दीर्घं ह्रस्वं चेति।",
     "translation": "Dimension (parimāṇa) is the special (uncommon) cause of the usage of measurement. It resides in all nine substances. It is of four kinds: atomic/minute (aṇu), large/great (mahat), long (dīrgha), and short (hrasva).",
     "perspective": "Dimension (parimāṇa) is the objective basis for measurements of size and length. In Nyāya atomism, eternal atoms (paramāṇus) possess infinitesimal dimension (pārimāṇḍalya / aṇu), whereas all-pervading substances (ākāśa, kāla, dik, ātman) possess infinite magnitude (parama-mahat). When two infinitesimal atoms combine to form a dyad (dvyaṇuka), the resulting dimension is still minute; macroscopic size (mahat) emerges only at the triad (tryaṇuka) stage due to the plurality (bahutva) of its constituent parts.",
     "perspectivePoints": []
@@ -522,7 +522,7 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "The Five-Membered Syllogism",
     "section": "IV. NYĀYA EPISTEMOLOGY: COGNITION (BUDDHI) & THE FOUR PRAMĀṆAS",
     "realmId": "realm5",
-    "sanskrit": "प्रतिज्ञाहेतूदाहरणोपनयनिगमनानि पञ्चावयवाः।\n१. पर्वतो वह्निमानिति प्रतिज्ञा।\n२. धूमवत्त्वादिति हेतुः।\n३. यो यो धूमवान् स स वह्निमानित्युदाहरणम्, यथा महानसम्।\n४. तथा चायमित्युपनयः\n५. तस्मात्तथेति निगमनम्।",
+    "sanskrit": "प्रतिज्ञाहेतूदाहरणोपनयनिगमनानि पञ्चावयवाः।\n१. पर्वतो वह्निमानिति प्रतिज्ञा।\n२. धूमवत्त्वादिति हेतुः।\n३. यो यो धूमवान् स स वह्निमानित्युदाहरणम्, यथा महानसम्।\n४. तथा चायमित्युपनयः।\n५. तस्मात्तथेति निगमनम्।",
     "translation": "Proposition (pratijñā), reason (hetu), example (udāharaṇa), application (upanaya), and conclusion (nigamana) are the five members. \"The mountain has fire\" is the proposition; \"because it has smoke\" is the reason; \"whatever has smoke has fire, like a kitchen\" is the example; \"and this mountain is so\" is the application; \"therefore, it is so\" is the conclusion.",
     "perspective": "The five-membered Nyāya syllogism (pañcāvayava-vākya) integrates both inductive and deductive logic into a single proof, avoiding the three-membered truncation of Aristotle or the Mīmāṃsakas: (1) Pratijñā states the thesis to be proved; (2) Hetu provides the logical ground; (3) Udāharaṇa states the universal rule (vyāpti) backed by an empirical instance (grounding logic in reality); (4) Upanaya applies the universal rule to the present subject (pakṣa); and (5) Nigamana reaffirms the thesis as an established, proven truth (siddhānta).",
     "perspectivePoints": []
