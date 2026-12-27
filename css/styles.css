@@ -4341,3 +4341,38 @@ body.mode-study #btn-open-abhyasa {
     grid-template-columns: 1fr;
   }
 }
+
+/* Light / Dark Segmented Toggle in Settings */
+.mode-toggle-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  padding: 0.22rem;
+  border-radius: var(--radius-pill);
+  background: var(--glass-surface-recessed);
+  border: 1px solid var(--border-glass);
+  flex-shrink: 0;
+}
+
+.mode-toggle-btn {
+  padding: 0.34rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.mode-toggle-btn:hover {
+  color: var(--text-primary);
+}
+
+.mode-toggle-btn.active {
+  background: var(--accent-primary);
+  color: var(--accent-primary-ink);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}

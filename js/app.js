@@ -38,6 +38,7 @@
   function loadState() {
     const defaults = {
       theme: "nilakantha-obsidian",
+      colorMode: "dark",
       showIAST: true,
       showEnglish: true,
       progressiveHints: false,
@@ -163,10 +164,14 @@
   }
 
   function syncSectionTheme() {
-    const activeTheme = (splashActive || currentView === "study")
-      ? "nilakantha-obsidian"
-      : "ganges-twilight";
+    const isLight = state.colorMode === "light";
+    const isStudyOrSplash = splashActive || currentView === "study";
+    const activeTheme = isLight
+      ? (isStudyOrSplash ? "sphatika-liquid" : "dipika-alabaster")
+      : (isStudyOrSplash ? "nilakantha-obsidian" : "ganges-twilight");
     document.documentElement.dataset.theme = activeTheme;
+    document.body.classList.toggle("mode-light", isLight);
+    document.body.classList.toggle("mode-dark", !isLight);
   }
 
   function applyPreferencesToDOM() {
@@ -796,6 +801,20 @@
 
     body.innerHTML = `
       <section>
+        <h3 class="settings-group-title">Appearance</h3>
+        <div class="setting-row">
+          <div class="setting-row-text">
+            <strong>Theme Mode</strong>
+            <span>Switch between Dark and Light glass themes</span>
+          </div>
+          <div class="mode-toggle-group" role="group" aria-label="Theme Mode">
+            <button type="button" class="mode-toggle-btn ${state.colorMode !== 'light' ? 'active' : ''}" data-color-mode="dark">☾ Dark</button>
+            <button type="button" class="mode-toggle-btn ${state.colorMode === 'light' ? 'active' : ''}" data-color-mode="light">☀ Light</button>
+          </div>
+        </div>
+      </section>
+
+      <section>
         <h3 class="settings-group-title">Language &amp; Script Layers</h3>
 
         <div class="primary-script-pill">
@@ -860,6 +879,15 @@
         `}
       </section>
     `;
+
+    body.querySelectorAll("[data-color-mode]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.colorMode = btn.dataset.colorMode === "light" ? "light" : "dark";
+        saveState();
+        applyPreferencesToDOM();
+        renderSettingsDrawer();
+      });
+    });
 
     body.querySelector("#sw-iast").addEventListener("click", () => {
       state.showIAST = !state.showIAST;
