@@ -24,16 +24,6 @@
     return document.body.classList.contains("progressive-hints");
   }
 
-  function renderClassNote(note) {
-    if (!note) return "";
-    return `
-      <div class="class-note-box">
-        <div class="class-note-header"><span>✦</span><span>Class Notes Insight</span></div>
-        <div class="class-note-body gujarati-text">${esc(note)}</div>
-      </div>
-    `;
-  }
-
   function renderPadacchedaFor(sutraIds) {
     if (!window.NYAYA_PADACCHEDA_UI || !sutraIds) return "";
     const first = Array.isArray(sutraIds) ? sutraIds[0] : sutraIds;
@@ -56,8 +46,7 @@
         sanskrit: item.sanskrit || "",
         prompt: item.prompt,
         correct: item.correct,
-        explanation: item.explanation,
-        classNote: item.classNote || ""
+        explanation: item.explanation
       });
     }
   }
@@ -149,7 +138,6 @@
                   <span class="fb-answer-tag">${esc(stage.buckets.find(b => b.id === item.answer).devanagari)} <span class="iast-text">(${esc(stage.buckets.find(b => b.id === item.answer).label)})</span></span>
                 </div>
                 <p class="fb-text">${esc(item.explanation)}</p>
-                ${renderClassNote(item.classNote)}
                 <div class="fb-actions">
                   ${renderSutraRefBtn(stage.sutraIds)}
                   <button type="button" class="btn-primary" id="btn-next-item">${idx + 1 < items.length ? 'अग्रे · Next →' : 'फलम् · View Results →'}</button>
@@ -203,8 +191,7 @@
             sanskrit: item.sanskrit,
             prompt: item.prompt,
             correct: `${bObj.devanagari} (${bObj.label})`,
-            explanation: item.explanation,
-            classNote: item.classNote
+            explanation: item.explanation
           };
           missed.push(missRec);
           recordMissToVault(stage, missRec);
@@ -267,7 +254,6 @@
                   <span class="fb-seal">${isCorrect ? '✓ साधु! Well Reasoned' : '✕ सिद्धान्तं पश्यतु — Review'}</span>
                 </div>
                 <p class="fb-text">${esc(q.explanation)}</p>
-                ${renderClassNote(q.classNote)}
                 <div class="fb-actions">
                   ${renderSutraRefBtn(stage.sutraIds)}
                   <button type="button" class="btn-primary" id="btn-next-q">${idx + 1 < questions.length ? 'अग्रे · Next →' : 'समाप्तम् · Complete →'}</button>
@@ -289,8 +275,7 @@
                   sanskrit: q.sanskrit,
                   prompt: q.prompt,
                   correct: rightOpt.text,
-                  explanation: q.explanation,
-                  classNote: q.classNote
+                  explanation: q.explanation
                 };
                 missed.push(missRec);
                 recordMissToVault(stage, missRec);
@@ -391,7 +376,6 @@
                   <div class="iast-text sutra-iast-full">${esc(p.tiles.map(t => t.iast).join(" "))}</div>
                 </div>
                 ${renderPadacchedaFor(p.sutraId)}
-                ${renderClassNote(p.classNote)}
                 <div class="fb-actions">
                   ${renderSutraRefBtn(p.sutraId)}
                   <button type="button" class="btn-primary" id="btn-next-puzzle">${idx + 1 < puzzles.length ? 'अग्रे · Next Sūtra →' : 'समाप्तम् · Complete →'}</button>
@@ -433,8 +417,7 @@
                 sanskrit: p.tiles.map(t => t.dev).join(" "),
                 prompt: p.prompt,
                 correct: p.tiles.map(t => t.dev).join(" ") + " (" + p.tiles.map(t => t.iast).join(" ") + ")",
-                explanation: p.englishHint,
-                classNote: p.classNote
+                explanation: p.englishHint
               };
               missed.push(missRec);
               recordMissToVault(stage, missRec);
@@ -492,7 +475,7 @@
                 <div class="blueprint-title iast-text" style="font-style:normal;">${esc(sp.name)}</div>
               </div>
               ${sp.sutraId === 9 ? `
-                <div class="atomic-ribbon" title="Class Notes: Atomic Buildup">
+                <div class="atomic-ribbon" title="Atomic Buildup">
                   <span>परमाणु (1)</span><span>→</span>
                   <span>द्व्यणुक (2)</span><span>→</span>
                   <span>त्र्यणुक (6)</span><span>→</span>
@@ -543,7 +526,6 @@
                   <span class="fb-seal">${isPerfect ? '✓ उत्तमम्! Flawless Dravya Blueprint' : `Matched ${correctCount} / ${sp.slots.length} attributes`}</span>
                 </div>
                 ${renderPadacchedaFor(sp.sutraId)}
-                ${renderClassNote(sp.classNote)}
                 <div class="fb-actions">
                   ${renderSutraRefBtn(sp.sutraId)}
                   <button type="button" class="btn-primary" id="btn-next-bp">${idx + 1 < specimens.length ? 'अग्रे · Next Substance →' : 'समाप्तम् · Complete →'}</button>
@@ -573,8 +555,7 @@
                     sanskrit: sp.devanagari,
                     prompt: `${sp.name} — ${sl.label}`,
                     correct: sl.answer,
-                    explanation: sp.classNote || `Review Sūtra ${sp.sutraId}`,
-                    classNote: sp.classNote
+                    explanation: `Review Sūtra ${sp.sutraId}`
                   };
                   missed.push(missRec);
                   recordMissToVault(stage, missRec);
@@ -656,7 +637,6 @@
                   <span class="fb-answer-tag">${esc(VERDICTS.find(v => v.id === c.verdict).dev)} <span class="iast-text">(${esc(VERDICTS.find(v => v.id === c.verdict).label)})</span></span>
                 </div>
                 <p class="fb-text">${esc(c.explanation)}</p>
-                ${renderClassNote(c.classNote)}
                 <div class="fb-actions">
                   ${renderSutraRefBtn(stage.sutraIds)}
                   <button type="button" class="btn-primary" id="btn-next-case">${idx + 1 < cases.length ? 'अग्रे · Next Case →' : 'समाप्तम् · Complete →'}</button>
@@ -678,8 +658,7 @@
                   sanskrit: c.sanskrit,
                   prompt: c.candidate,
                   correct: `${vObj.dev} (${vObj.label})`,
-                  explanation: c.explanation,
-                  classNote: c.classNote
+                  explanation: c.explanation
                 };
                 missed.push(missRec);
                 recordMissToVault(stage, missRec);
@@ -771,7 +750,6 @@
                 </div>
                 <p class="fb-text">${esc(ch.explanation)}</p>
                 ${renderPadacchedaFor(ch.sutraId)}
-                ${renderClassNote(ch.classNote)}
                 <div class="fb-actions">
                   ${renderSutraRefBtn(ch.sutraId)}
                   <button type="button" class="btn-primary" id="btn-next-vrtti">${idx + 1 < challenges.length ? 'अग्रे · Next Quality →' : 'समाप्तम् · Complete →'}</button>
@@ -809,8 +787,7 @@
                 sanskrit: ch.devanagari,
                 prompt: `Vṛtti of ${ch.term}`,
                 correct: names,
-                explanation: ch.explanation,
-                classNote: ch.classNote
+                explanation: ch.explanation
               };
               missed.push(missRec);
               recordMissToVault(stage, missRec);

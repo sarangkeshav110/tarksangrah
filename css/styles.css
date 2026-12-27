@@ -378,7 +378,6 @@
   --font-dev: "Tiro Devanagari Sanskrit", "Noto Serif Devanagari", "Kohinoor Devanagari", serif;
   --font-serif: "Newsreader", "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-guj: "Noto Serif Gujarati", "Kohinoor Gujarati", serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   /* Theme-adaptive aliases for study_tools.js (Abhyāsa Modal & Padaccheda Inspector) */
@@ -427,11 +426,10 @@ body.drawer-open { overflow: hidden; }
 /* ============================================================================
    SANSKRIT-FIRST SCRIPT VISIBILITY CONTROLS
    Original Sanskrit (Devanagari) is ALWAYS visible as the primary medium.
-   Transliteration (IAST), English helpers, and Class Notes are toggled in Settings.
+   Transliteration (IAST) and English helpers are toggled in Settings.
    ============================================================================ */
 body:not(.show-iast) .iast-text { display: none !important; }
 body:not(.show-english) .eng-helper { display: none !important; }
-body:not(.show-class-notes) .class-note-box { display: none !important; }
 
 .dev-primary,
 .dev-text {
@@ -445,10 +443,6 @@ body:not(.show-class-notes) .class-note-box { display: none !important; }
   font-family: var(--font-serif);
   font-style: italic;
   color: var(--text-secondary);
-}
-
-.gujarati-text {
-  font-family: var(--font-guj), var(--font-sans);
 }
 
 button { font-family: inherit; cursor: pointer; }
@@ -1808,9 +1802,7 @@ button:disabled { opacity: 0.46; cursor: not-allowed; }
 
 .study-eng-trans { margin: 0 0 0.55rem; font-size: 0.94rem; color: var(--text-primary); line-height: 1.6; }
 .study-eng-persp { margin: 0; font-size: 0.86rem; color: var(--text-secondary); line-height: 1.58; }
-.study-eng-list, .study-guj-list { margin: 0.45rem 0 0; padding-left: 1.2rem; font-size: 0.86rem; color: var(--text-secondary); line-height: 1.6; }
-.study-guj-box { border-left: 3.5px solid var(--accent-secondary); }
-.study-guj-list { color: var(--text-primary); }
+.study-eng-list { margin: 0.45rem 0 0; padding-left: 1.2rem; font-size: 0.86rem; color: var(--text-secondary); line-height: 1.6; }
 
 .study-focused-nav {
   display: flex;
@@ -2696,29 +2688,6 @@ button:disabled { opacity: 0.46; cursor: not-allowed; }
 .fb-text { margin: 0.35rem 0 0.7rem; font-size: 0.92rem; color: var(--text-primary); }
 .fb-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.9rem; }
 
-.class-note-box {
-  margin-top: 0.75rem;
-  background: var(--accent-secondary-soft);
-  border: 1px dashed var(--accent-secondary);
-  border-left: 3.5px solid var(--accent-secondary);
-  border-radius: var(--radius-sm);
-  padding: 0.7rem 0.95rem;
-}
-
-.class-note-header {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.72rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--accent-secondary);
-  margin-bottom: 0.25rem;
-}
-
-.class-note-body { font-size: 0.89rem; color: var(--text-primary); line-height: 1.55; }
-
 .engine-actions { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.2rem; }
 
 /* Sorter */
@@ -3512,7 +3481,7 @@ kbd {
 }
 
 .sutra-translation, .sutra-perspective { font-size: 0.85rem; margin: 0.38rem 0; color: var(--text-secondary); }
-.sutra-points, .cn-list, .fallacy-sublist { margin: 0.38rem 0 0; padding-left: 1.2rem; font-size: 0.83rem; color: var(--text-secondary); }
+.sutra-points, .fallacy-sublist { margin: 0.38rem 0 0; padding-left: 1.2rem; font-size: 0.83rem; color: var(--text-secondary); }
 
 .codex-section-intro { font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 0.95rem; background: var(--glass-surface); border: 1px solid var(--border-glass); padding: 0.75rem 1rem; border-radius: var(--radius-sm); }
 

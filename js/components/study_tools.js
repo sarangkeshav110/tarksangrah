@@ -364,16 +364,6 @@
         line-height: 1.55;
         margin: 0 0 0.75rem;
       }
-      .abhyasa-class-note {
-        background: var(--saffron-soft, #FDF6E4);
-        border-left: 3px solid var(--saffron, #C78B20);
-        padding: 0.55rem 0.8rem;
-        border-radius: 6px;
-        font-size: 0.85rem;
-        color: var(--ink-secondary, #434E61);
-        font-family: var(--font-guj, "Noto Serif Gujarati", sans-serif);
-        margin-bottom: 0.75rem;
-      }
       .abhyasa-actions {
         display: flex;
         gap: 0.75rem;
@@ -713,7 +703,6 @@
               </div>
             ` : ""}
             ${item.explanation ? `<p class="abhyasa-explanation">${esc(item.explanation)}</p>` : ""}
-            ${item.classNote ? `<div class="abhyasa-class-note">✦ ${esc(item.classNote)}</div>` : ""}
             ${hasPada ? PadacchedaUI.render(item.sutraId) : ""}
           </div>
 
@@ -791,7 +780,6 @@
           correctAnswer: rawItem.correctAnswer || existing.correctAnswer || "",
           userAnswer: rawItem.userAnswer || existing.userAnswer || "",
           explanation: rawItem.explanation || existing.explanation || "",
-          classNote: rawItem.classNote || existing.classNote || "",
           missCount: (existing.missCount || 1) + 1,
           lastMissedAt: now,
           mastered: false
@@ -809,7 +797,6 @@
           correctAnswer: rawItem.correctAnswer || "",
           userAnswer: rawItem.userAnswer || "",
           explanation: rawItem.explanation || "",
-          classNote: rawItem.classNote || "",
           missCount: 1,
           firstMissedAt: now,
           lastMissedAt: now,

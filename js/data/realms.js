@@ -38,80 +38,70 @@ window.NYAYA_REALMS = [
             prompt: "A drinking glass / clay pot",
             sanskrit: "घटः / काचपात्रम्",
             answer: "dravya",
-            explanation: "A tangible object that serves as the substratum of qualities (guṇāśraya) is a Substance (Dravya) — specifically composite Earth.",
-            classNote: "દ્રવ્ય → જે વસ્તુ દેખાય (Ex. Glass)."
+            explanation: "A tangible object that serves as the substratum of qualities (guṇāśraya) is a Substance (Dravya) — specifically composite Earth."
           },
           {
             id: "i2",
             prompt: "The color of a glass, or the number 'two' in two books",
             sanskrit: "रूपम् / संख्या",
             answer: "guna",
-            explanation: "Both Color (Rūpa) and Number (Saṃkhyā) are among the 24 Qualities (Guṇas) inhering in substances.",
-            classNote: "ગુણ → વસ્તુ સાથે જોડાયેલું (Glassનો રંગ; બે પુસ્તકમાં 'સંખ્યા' પણ ગુણ છે)."
+            explanation: "Both Color (Rūpa) and Number (Saṃkhyā) are among the 24 Qualities (Guṇas) inhering in substances."
           },
           {
             id: "i3",
             prompt: "Throwing a ball upward (Utkṣepaṇa)",
             sanskrit: "उत्क्षेपणम्",
             answer: "karma",
-            explanation: "Utkṣepaṇa is one of the 5 Actions (Karmas) — dynamic motion causing conjunction with an upper region.",
-            classNote: "કર્મ (૫): ઉત્ક્ષેપણ (ઉપર ફેંકવું), અપક્ષેપણ, આકુંચન, પ્રસારણ, ગમન."
+            explanation: "Utkṣepaṇa is one of the 5 Actions (Karmas) — dynamic motion causing conjunction with an upper region."
           },
           {
             id: "i4",
             prompt: "Humanity (Manuṣyatva) shared across every human being",
             sanskrit: "मनुष्यत्वम् (जातिः)",
             answer: "samanya",
-            explanation: "A single eternal class-essence residing in many individuals is Generality / Universal (Sāmānya / Jāti).",
-            classNote: "સામાન્ય (સમાનતા): માનવ-તા — અનેક વસ્તુઓમાં રહેવાવાળો એક ધર્મ (મનુષ્યત્વ)."
+            explanation: "A single eternal class-essence residing in many individuals is Generality / Universal (Sāmānya / Jāti)."
           },
           {
             id: "i5",
             prompt: "The ultimate differentiator distinguishing two identical earth atoms",
             sanskrit: "नित्यद्रव्यवृत्तिः व्यावर्तकः",
             answer: "visesa",
-            explanation: "Eternal partless entities (like two Paramāṇus or two Ātmans) are distinguished solely by their infinite Particularities (Viśeṣa).",
-            classNote: "વિશેષ = નિત્યદ્રવ્ય (પરમાણુ) માં રહેવાવાળું અંતિમ વિભેદક."
+            explanation: "Eternal partless entities (like two Paramāṇus or two Ātmans) are distinguished solely by their infinite Particularities (Viśeṣa)."
           },
           {
             id: "i6",
             prompt: "The permanent bond uniting threads and cloth, or color and a rose",
             sanskrit: "अयुतसिद्धसम्बन्धः",
             answer: "samavaya",
-            explanation: "Inherence (Samavāya) is the single eternal relation connecting inseparable pairs (ayutasiddha).",
-            classNote: "સમવાય → ક્યારેય છૂટા ના પડતા હોય તેવો સંબંધ (માત્ર ૧ જ છે)."
+            explanation: "Inherence (Samavāya) is the single eternal relation connecting inseparable pairs (ayutasiddha)."
           },
           {
             id: "i7",
             prompt: "There is no pot on the floor (or 'a book is not a pot')",
             sanskrit: "भूतले घटो नास्ति",
             answer: "abhava",
-            explanation: "Absence and mutual distinctness are objectively real forms of Non-Existence (Abhāva).",
-            classNote: "અભાવ — જે નથી એ છે (પુસ્તક ઘટ નથી = અન્યોન્યાભાવ)."
+            explanation: "Absence and mutual distinctness are objectively real forms of Non-Existence (Abhāva)."
           },
           {
             id: "i8",
             prompt: "Time (Kāla), Space (Dik), Soul (Ātman), and Mind (Manas)",
             sanskrit: "काल-दिक्-आत्म-मनांसि",
             answer: "dravya",
-            explanation: "Nyāya pluralistic realism counts 4 non-physical realities alongside the 5 physical elements among the 9 Dravyas.",
-            classNote: "૯ દ્રવ્યો: પૃથ્વી, આપ, તેજ, વાયુ, આકાશ, કાલ, દિશા, આત્મા, મન."
+            explanation: "Nyāya pluralistic realism counts 4 non-physical realities alongside the 5 physical elements among the 9 Dravyas."
           },
           {
             id: "i9",
             prompt: "Heaviness (Gurutva), Pleasure (Sukha), and Merit (Dharma)",
             sanskrit: "गुरुत्व-सुख-धर्माः",
             answer: "guna",
-            explanation: "Physical properties like gravity and psychological/moral states of the Soul alike belong to the 24 Guṇas.",
-            classNote: "ગુરુત્વ (Gravity) અને આત્માના ગુણો (બુદ્ધિ, સુખ, દુઃખ, ઇચ્છા, દ્વેષ, પ્રયત્ન, ધર્મ, અધર્મ) બધા ગુણો છે."
+            explanation: "Physical properties like gravity and psychological/moral states of the Soul alike belong to the 24 Guṇas."
           },
           {
             id: "i10",
             prompt: "Contraction (Ākuñcana) and Expansion (Prasāraṇa)",
             sanskrit: "आकुञ्चनप्रसारणे",
             answer: "karma",
-            explanation: "Folding inward toward the body (ākuñcana) and stretching outward (prasāraṇa) are two of the 5 Karmas.",
-            classNote: "આકુંચન = સંકોચાવું, પ્રસારણ = પહોળું થવું."
+            explanation: "Folding inward toward the body (ākuñcana) and stretching outward (prasāraṇa) are two of the 5 Karmas."
           }
         ]
       },
@@ -133,8 +123,7 @@ window.NYAYA_REALMS = [
               "Only renunciants living in forest gurukulas"
             ],
             correct: 0,
-            explanation: "As traditional commentary clarifies: 'adhītavyākaraṇa-kāvyakośaḥ, anadhītanyāyaśāstraḥ iha bālaḥ, na tu stanaṃdhayaḥ' — educated students new to Nyāya logic, not infants!",
-            classNote: "अधीतव्याकरण-काव्यकोशः, अनधीतन्यायशास्त्रः इह बालः, न तु स्तनंधयः (Annambhaṭṭa was from Andhra Pradesh)."
+            explanation: "As traditional commentary clarifies: 'adhītavyākaraṇa-kāvyakośaḥ, anadhītanyāyaśāstraḥ iha bālaḥ, na tu stanaṃdhayaḥ' — educated students new to Nyāya logic, not infants!"
           },
           {
             prompt: "What are the classical THREE stages by which a Nyāya Śāstra systematically presents any topic?",
@@ -146,8 +135,7 @@ window.NYAYA_REALMS = [
               "Pakṣa → Sapakṣa → Vipakṣa"
             ],
             correct: 0,
-            explanation: "First Uddeśa simply names the categories (Sūtras 1–8), then Lakṣaṇa gives each its unique defining property (Sūtras 9–69), and Parīkṣā tests whether the definition stands scrutiny.",
-            classNote: "શાસ્ત્રની ત્રણ શૈલી: (1) ઉદ્દેશ (નામનો ઉલ્લેખ), (2) લક્ષણ (એ શું છે?), (3) પરીક્ષા (Proving it)."
+            explanation: "First Uddeśa simply names the categories (Sūtras 1–8), then Lakṣaṇa gives each its unique defining property (Sūtras 9–69), and Parīkṣā tests whether the definition stands scrutiny."
           },
           {
             prompt: "Why does Nyāya insist that Samavāya (Inherence) is strictly ONE (eka eva)?",
@@ -159,8 +147,7 @@ window.NYAYA_REALMS = [
               "Because only Ākāśa possesses inherence"
             ],
             correct: 0,
-            explanation: "If Samavāya were multiple, each inherence would need another relation to connect it to its relata, causing anavasthā (infinite regress).",
-            classNote: "સમવાય — એક સંબંધનું નામ છે, તે ૧ જ છે."
+            explanation: "If Samavāya were multiple, each inherence would need another relation to connect it to its relata, causing anavasthā (infinite regress)."
           },
           {
             prompt: "Which pairing of Padārtha and exact count in Tarkasaṃgraha is completely accurate?",
@@ -172,8 +159,7 @@ window.NYAYA_REALMS = [
               "Dravya: 7 · Guṇa: 24 · Karma: 5 · Sāmānya: 2 · Viśeṣa: Infinite · Samavāya: 1 · Abhāva: 2"
             ],
             correct: 0,
-            explanation: "9 Dravyas, 24 Guṇas, 5 Karmas, 2 Sāmānyas (Para & Apara), Infinite Viśeṣas, 1 Samavāya, and 4 Abhāvas!",
-            classNote: "આ દુનિયા ૭ પદાર્થોથી બની છે — સચોટ સંખ્યા યાદ રાખવી એ ઉદ્દેશનો પાયો છે."
+            explanation: "9 Dravyas, 24 Guṇas, 5 Karmas, 2 Sāmānyas (Para & Apara), Infinite Viśeṣas, 1 Samavāya, and 4 Abhāvas!"
           },
           {
             prompt: "Between 'Pṛthivītva' (Earthness) and 'Ghaṭatva' (Potness), which is Para (higher) and which is Apara (lower) Sāmānya?",
@@ -185,8 +171,7 @@ window.NYAYA_REALMS = [
               "Neither is Para; only Prāgabhāva is Para"
             ],
             correct: 0,
-            explanation: "Para-sāmānya pervades more loci (adhikadeśavṛtti), while Apara-sāmānya pervades fewer (nyūnadeśavṛtti). Ultimately, Sattā (Existence) is the supreme Para-sāmānya.",
-            classNote: "परम् = વધારે દેશોમાં રહેતું હોય (અધિકદેશવૃત્તિ — Ex. પૃથ્વીત્વ); अपरम् = ન્યૂનદેશવૃત્તિ (Ex. ઘટત્વ)."
+            explanation: "Para-sāmānya pervades more loci (adhikadeśavṛtti), while Apara-sāmānya pervades fewer (nyūnadeśavṛtti). Ultimately, Sattā (Existence) is the supreme Para-sāmānya."
           },
           {
             prompt: "How does Nyāya distinguish Effort/Volition (Prayatna) from physical Action/Motion (Karma)?",
@@ -198,8 +183,7 @@ window.NYAYA_REALMS = [
               "Prayatna is eternal in all beings, whereas Karma is infinite"
             ],
             correct: 0,
-            explanation: "Prayatna is an Ātma-guṇa (internal volition linked with purpose/desire) that initiates physical Karma (motion in body/elements).",
-            classNote: "પ્રયત્ન ≠ ક્રિયા (ક્રિયા જડ સાથે સંબંધિત છે; પ્રયત્ન સાથે હેતુ/ઈચ્છા જોડાયેલ હોય છે)."
+            explanation: "Prayatna is an Ātma-guṇa (internal volition linked with purpose/desire) that initiates physical Karma (motion in body/elements)."
           }
         ]
       },
@@ -220,8 +204,7 @@ window.NYAYA_REALMS = [
               { iast: "sāmānya-viśeṣa", dev: "सामान्यविशेष" },
               { iast: "samavāyā'bhāvāḥ", dev: "समवायाऽभावाः" },
               { iast: "saptapadārthāḥ", dev: "सप्तपदार्थाः" }
-            ],
-            classNote: "દ્રવ્ય, ગુણ, કર્મ, સામાન્ય, વિશેષ, સમવાય, અભાવ — આ ૭ પદાર્થો."
+            ]
           },
           {
             sutraId: 4,
@@ -232,8 +215,7 @@ window.NYAYA_REALMS = [
               { iast: "ākuñcana-prasāraṇa", dev: "आकुञ्चनप्रसारण" },
               { iast: "gamanāni", dev: "गमनानि" },
               { iast: "pañca karmāṇi", dev: "पञ्च कर्माणि" }
-            ],
-            classNote: "ઉપર ફેંકવું, નીચે, સંકોચાવું, પહોળું થવું, એક જગ્યાએથી બીજી જગ્યાએ જવું."
+            ]
           },
           {
             sutraId: 6,
@@ -243,8 +225,7 @@ window.NYAYA_REALMS = [
               { iast: "nityadravyavṛttayo", dev: "नित्यद्रव्यवृत्तयो" },
               { iast: "viśeṣāstu", dev: "विशेषास्तु" },
               { iast: "anantā eva", dev: "अनन्ता एव" }
-            ],
-            classNote: "नित्यद्रव्य (પરમાણુ) + वृत्तयः (તેમાં રહેવાવાળું)."
+            ]
           },
           {
             sutraId: 8,
@@ -256,8 +237,7 @@ window.NYAYA_REALMS = [
               { iast: "pradhvaṃsābhāvaḥ", dev: "प्रध्वंसाभावः" },
               { iast: "atyantābhāvaḥ", dev: "अत्यन्ताभावः" },
               { iast: "anyonyābhāvaśceti", dev: "अन्योन्याभावश्चेति" }
-            ],
-            classNote: "પ્રાગભાવ (પહેલાં), પ્રધ્વંસાભાવ (નાશ પછી), અત્યંતાભાવ (ત્રૈકાલિક), અન્યોન્યાભાવ (ભેદ)."
+            ]
           }
         ]
       }
@@ -290,7 +270,6 @@ window.NYAYA_REALMS = [
             name: "Pṛthivī (Earth)",
             devanagari: "पृथिवी",
             sutraId: 9,
-            classNote: "નિત્ય = પરમાણુ; અનિત્ય = કાર્યરૂપ (૨ પરમાણુ = દ્વ્યણુક, ૩ દ્વ્યણુક = ત્ર્યણુક [૬], ૪ ત્ર્યણુક = ચતુરણુક [૨૪]).",
             slots: [
               {
                 label: "Defining Mark (Lakṣaṇa)",
@@ -313,7 +292,6 @@ window.NYAYA_REALMS = [
             name: "Ap / Āpaḥ (Water)",
             devanagari: "आपः",
             sutraId: 10,
-            classNote: "શીત સ્પર્શવાળા આપ; રસના ઇન્દ્રિય જીભના અગ્રભાગે (size = બિંદુ); શરીર વરુણલોકમાં.",
             slots: [
               {
                 label: "Defining Mark (Lakṣaṇa)",
@@ -336,7 +314,6 @@ window.NYAYA_REALMS = [
             name: "Tejas (Light / Fire)",
             devanagari: "तेजः",
             sutraId: 11,
-            classNote: "જઠરાગ્નિ (ઔદર્ય) = ભુક્ત અન્ન પચાવે; આકરજ = ખાણમાં જન્મેલું (સુવર્ણ — અગ્નિમાં વજન ન ઘટે).",
             slots: [
               {
                 label: "Defining Mark (Lakṣaṇa)",
@@ -359,7 +336,6 @@ window.NYAYA_REALMS = [
             name: "Vāyu (Air) & Prāṇa",
             devanagari: "वायुः / प्राणः",
             sutraId: 12,
-            classNote: "રૂપરહિત છતાં સ્પર્શવાન; વૃક્ષાદિ કંપન હેતુ; શરીરની અંદર ફરતો એક જ વાયુ ઉપાધિભેદે પ્રાણાદિ સંજ્ઞા પામે.",
             slots: [
               {
                 label: "Defining Mark (Lakṣaṇa)",
@@ -392,7 +368,6 @@ window.NYAYA_REALMS = [
             name: "Ākāśa (Ether)",
             devanagari: "आकाश",
             sutraId: 14,
-            classNote: "નૈયાયિકો આકાશમાં પરમાણુ નથી માનતા; તે એક જ, વિભુ (સર્વવ્યાપક) અને નિત્ય છે.",
             slots: [
               {
                 label: "Defining Mark (Lakṣaṇa)",
@@ -415,7 +390,6 @@ window.NYAYA_REALMS = [
             name: "Kāla (Time) & Dik (Space)",
             devanagari: "कालः / दिक्",
             sutraId: 15,
-            classNote: "કાલ (અતીતાદિ વ્યવહારહેતુ) અને દિક્ (પ્રાચ્યાદિ વ્યવહારહેતુ) — બંને એક, વિભુ અને નિત્ય; ઉપાધિથી ભેદ લાગે.",
             slots: [
               {
                 label: "Lakṣaṇa of Kāla (Time)",
@@ -438,7 +412,6 @@ window.NYAYA_REALMS = [
             name: "Ātman (Soul / Self)",
             devanagari: "आत्मा",
             sutraId: 17,
-            classNote: "જ્ઞાનનું અધિકરણ; પરમાત્મા (૧ - સર્વજ્ઞ ઈશ્વર) અને જીવાત્મા (પ્રતિશરીર ભિન્ન, અનંત, વિભુ, નિત્ય).",
             slots: [
               {
                 label: "Defining Mark (Lakṣaṇa)",
@@ -461,7 +434,6 @@ window.NYAYA_REALMS = [
             name: "Manas (Mind)",
             devanagari: "मनस्",
             sutraId: 18,
-            classNote: "પરમાણુ રૂપ હોવાથી એક સમયે એક જ ઇન્દ્રિય સાથે જોડાય — ગતિ અતિ ઝડપી હોવાથી સાથે થતું લાગે.",
             slots: [
               {
                 label: "Defining Mark (Lakṣaṇa)",
@@ -498,8 +470,7 @@ window.NYAYA_REALMS = [
               { iast: "tatra", dev: "तत्र" },
               { iast: "gandhavatī", dev: "गन्धवती" },
               { iast: "pṛthivī", dev: "पृथिवी" }
-            ],
-            classNote: "વત્ પ્રત્યય = ધરાવનાર. (પરમાણુ: ૨=દ્વ્યણુક, ૬=ત્ર્યણુક, ૨૪=ચતુરણુક)."
+            ]
           },
           {
             sutraId: 11,
@@ -508,8 +479,7 @@ window.NYAYA_REALMS = [
             tiles: [
               { iast: "uṣṇasparśavat", dev: "उष्णस्पर्शवत्" },
               { iast: "tejaḥ", dev: "तेजः" }
-            ],
-            classNote: "જલ = શીતસ્પર્શવત્યઃ આપઃ; તેજ = ઉષ્ણસ્પર્શવત્ તેજઃ."
+            ]
           },
           {
             sutraId: 12,
@@ -519,8 +489,7 @@ window.NYAYA_REALMS = [
               { iast: "rūparahitaḥ", dev: "रूपरहितः" },
               { iast: "sparśavān", dev: "स्पर्शवान्" },
               { iast: "vāyuḥ", dev: "वायुः" }
-            ],
-            classNote: "રૂપરહિત (આંખથી દેખાય નહીં) + સ્પર્શવાન્ (સ્પર્શ થાય)."
+            ]
           },
           {
             sutraId: 14,
@@ -531,8 +500,7 @@ window.NYAYA_REALMS = [
               { iast: "ākāśam", dev: "आकाशम्" },
               { iast: "taccaikaṃ", dev: "तच्चैकं" },
               { iast: "vibhu nityañca", dev: "विभु नित्यञ्च" }
-            ],
-            classNote: "शब्दः यस्य गुणः = શબ્દ જેનો ગુણ છે તે આકાશ (એક, વિભુ, નિત્ય)."
+            ]
           },
           {
             sutraId: 17,
@@ -541,8 +509,7 @@ window.NYAYA_REALMS = [
             tiles: [
               { iast: "jñānā'dhikaraṇam", dev: "ज्ञानाऽधिकरणम्" },
               { iast: "ātmā", dev: "आत्मा" }
-            ],
-            classNote: "જ્ઞાનનું અધિકરણ (આધાર) તે આત્મા."
+            ]
           },
           {
             sutraId: 18,
@@ -553,8 +520,7 @@ window.NYAYA_REALMS = [
               { iast: "sādhanam", dev: "साधनम्" },
               { iast: "indriyaṃ", dev: "इन्द्रियं" },
               { iast: "manaḥ", dev: "मनः" }
-            ],
-            classNote: "સુખાદિની ઉપલબ્ધિનું સાધન એવી ઇન્દ્રિય મન છે."
+            ]
           }
         ]
       }
@@ -588,56 +554,49 @@ window.NYAYA_REALMS = [
             sanskrit: "शृङ्गित्वं गोः लक्षणम्",
             target: "Cow (Go)",
             verdict: "ativyapti",
-            explanation: "Over-extension (Ativyāpti)! Horns belong to cows, yes — but also to buffaloes, goats, and deer (non-targets / alakṣya).",
-            classNote: "અતિવ્યાપ્તિ (अलक्ष्ये लक्षणस्य वर्तनम्): શિંગડા ભેંસ આદિમાં પણ મળે છે."
+            explanation: "Over-extension (Ativyāpti)! Horns belong to cows, yes — but also to buffaloes, goats, and deer (non-targets / alakṣya)."
           },
           {
             candidate: "Being tawny/brown-colored is the definition of a cow.",
             sanskrit: "कपिलत्वं गोः लक्षणम्",
             target: "Cow (Go)",
             verdict: "avyapti",
-            explanation: "Under-extension (Avyāpti)! While brown cows exist, this fails to cover white or black cows (misses a portion of the target class). (Note: it also over-extends to other brown objects!)",
-            classNote: "અવ્યાપ્તિ (लक्ष्यैकदेशावृत्तित्वम्): સફેદ ગાયમાં કપિલત્વ રહેતું નથી."
+            explanation: "Under-extension (Avyāpti)! While brown cows exist, this fails to cover white or black cows (misses a portion of the target class). (Note: it also over-extends to other brown objects!)"
           },
           {
             candidate: "Having a single uncloven hoof is the definition of a cow.",
             sanskrit: "एकशफवत्त्वं गोः लक्षणम्",
             target: "Cow (Go)",
             verdict: "asambhava",
-            explanation: "Impossibility (Asaṃbhava)! Cows have cloven (two-part) hooves, never a single solid hoof like a horse — so this property occurs in ZERO cows.",
-            classNote: "અસંભવ (लक्ष्यमात्रावृत्तित्वम्): બધી ગાયને બે ખરી હોય, એક ખરી એકેય ગાયમાં ના મળે."
+            explanation: "Impossibility (Asaṃbhava)! Cows have cloven (two-part) hooves, never a single solid hoof like a horse — so this property occurs in ZERO cows."
           },
           {
             candidate: "Color (Rūpa) is 'a quality apprehended by the eye' — OMITTING the word 'solely' (mātra).",
             sanskrit: "चक्षुर्ग्राह्यो गुणो रूपम् (बिना 'मात्र')",
             target: "Color (Rūpa)",
             verdict: "ativyapti",
-            explanation: "Ativyāpti! Without 'mātra' (solely), the definition over-extends to Number (Saṃkhyā), Dimension, Proximity, etc., which are apprehended by BOTH sight and touch!",
-            classNote: "'માત્ર' પદ ના વાપરો તો સંખ્યા, પરત્વ, અપરત્વમાં અતિવ્યાપ્તિ થાય (કારણ કે સંખ્યા ચક્ષુ અને સ્પર્શ બંનેથી ગ્રાહ્ય છે)."
+            explanation: "Ativyāpti! Without 'mātra' (solely), the definition over-extends to Number (Saṃkhyā), Dimension, Proximity, etc., which are apprehended by BOTH sight and touch!"
           },
           {
             candidate: "Color (Rūpa) is 'that which is apprehended solely by the eye' — OMITTING the word 'quality' (guṇa).",
             sanskrit: "चक्षुर्मात्रग्राह्यं रूपम् (बिना 'गुण')",
             target: "Color (Rūpa)",
             verdict: "ativyapti",
-            explanation: "Ativyāpti into Absence of Color (Rūpābhāva) & Colorness (Rūpatva)! By the Nyāya rule 'yo guṇo yena indriyeṇa gṛhyate, tasyābhāvaḥ api tena indriyeṇa gṛhyate', the absence of color is ALSO grasped solely by the eye!",
-            classNote: "નિયમ: यो गुणो येन इन्द्रियेण गृह्यते, तस्य अभावः अपि तेन इन्द्रियेण गृह्यते — 'ગુણ' ન હોય તો રૂપાભાવમાં અતિવ્યાપ્તિ થાય!"
+            explanation: "Ativyāpti into Absence of Color (Rūpābhāva) & Colorness (Rūpatva)! By the Nyāya rule 'yo guṇo yena indriyeṇa gṛhyate, tasyābhāvaḥ api tena indriyeṇa gṛhyate', the absence of color is ALSO grasped solely by the eye!"
           },
           {
             candidate: "Touch (Sparśa) is 'the quality apprehended solely by the tactile organ (tvagindriya)'.",
             sanskrit: "त्वगिन्द्रियमात्रग्राह्यो गुणः स्पर्शः ॥२२॥",
             target: "Touch (Sparśa)",
             verdict: "valid",
-            explanation: "Śuddha Lakṣaṇa! Including both 'mātra' (excluding Number/Conjunction grasped by sight+touch) and 'guṇa' (excluding Sparśābhāva) makes Annambhaṭṭa's definition defect-free!",
-            classNote: "एतद्दूषणत्रयरहितधर्मो लक्षणम् — 'માત્ર' અને 'ગુણ' બંને હોવાથી આ શુદ્ધ લક્ષણ છે."
+            explanation: "Śuddha Lakṣaṇa! Including both 'mātra' (excluding Number/Conjunction grasped by sight+touch) and 'guṇa' (excluding Sparśābhāva) makes Annambhaṭṭa's definition defect-free!"
           },
           {
             candidate: "Taste (Rasa) is 'the quality apprehended by the tongue that is sweet (madhura)'.",
             sanskrit: "रसनग्राह्यो मधुरो गुणो रसः",
             target: "Taste (Rasa)",
             verdict: "avyapti",
-            explanation: "Avyāpti! Limiting Taste to 'sweet' misses the other five tastes in Earth: sour, saline, pungent, astringent, and bitter!",
-            classNote: "પૃથ્વીમાં ૬ રસ (મધુર, અમ્લ, લવણ, કટુ, કષાય, તિક્ત) રહે છે; માત્ર મધુર કહેવાથી બાકી ૫ માં અવ્યાપ્તિ થાય."
+            explanation: "Avyāpti! Limiting Taste to 'sweet' misses the other five tastes in Earth: sour, saline, pungent, astringent, and bitter!"
           }
         ]
       },
@@ -655,8 +614,7 @@ window.NYAYA_REALMS = [
             sutraId: 19,
             hint: "Think: which elements are visible? (All 7 in one, non-luminous white in another, luminous white in a third.)",
             answer: ["prthivi", "ap", "tejas"],
-            explanation: "Pṛthivī-jala-tejo-vṛtti! Earth has all 7 colors; Water has non-luminous white (abhāsvara-śukla); Fire has luminous white (bhāsvara-śukla). Air has NO color!",
-            classNote: "ત્રણમાં જ રહે: પૃથ્વી (૭), જલ (અભાસ્વર શુક્લ / off-white), તેજ (ભાસ્વર શુક્લ)."
+            explanation: "Pṛthivī-jala-tejo-vṛtti! Earth has all 7 colors; Water has non-luminous white (abhāsvara-śukla); Fire has luminous white (bhāsvara-śukla). Air has NO color!"
           },
           {
             term: "Gandha (Smell)",
@@ -664,8 +622,7 @@ window.NYAYA_REALMS = [
             sutraId: 21,
             hint: "It is the exclusive defining mark (asādhāraṇa dharma) of a single element.",
             answer: ["prthivi"],
-            explanation: "Pṛthivīmātravṛttiḥ! Smell resides SOLELY in Earth. Fragrance noticed in water or breeze comes from suspended earthy particles.",
-            classNote: "પૃથ્વીમાં જ રહે — સુગંધ અને દુર્ગંધ (૨ પ્રકાર)."
+            explanation: "Pṛthivīmātravṛttiḥ! Smell resides SOLELY in Earth. Fragrance noticed in water or breeze comes from suspended earthy particles."
           },
           {
             term: "Sparśa (Touch)",
@@ -673,8 +630,7 @@ window.NYAYA_REALMS = [
             sutraId: 22,
             hint: "Cool in one, hot in another, and neither-hot-nor-cool in two more.",
             answer: ["prthivi", "ap", "tejas", "vayu"],
-            explanation: "Pṛthivy-ap-tejo-vāyu-vṛtti! Cool in Water, hot in Fire, and anuṣṇāśīta (neither hot nor cold) in Earth & Air.",
-            classNote: "પૃથ્વી, જલ, તેજ, વાયુ — બાકી પૃથ્વી/વાયુ ઠંડુ કે ગરમ લાગે તે જલ/તેજના યોગને લીધે."
+            explanation: "Pṛthivy-ap-tejo-vāyu-vṛtti! Cool in Water, hot in Fire, and anuṣṇāśīta (neither hot nor cold) in Earth & Air."
           },
           {
             term: "Gurutva (Heaviness / Gravity)",
@@ -682,8 +638,7 @@ window.NYAYA_REALMS = [
             sutraId: 30,
             hint: "Non-inherent cause of initial falling (ādyapatana). Fire rises; air blows sideways — what falls?",
             answer: ["prthivi", "ap"],
-            explanation: "Pṛthivī-jala-vṛtti! Only Earth and Water possess Gurutva (heaviness).",
-            classNote: "ગુરુત્વ (Gravity) — આદ્યપતનનું અસમવાયિકારણ; પૃથ્વી અને જલમાં રહે."
+            explanation: "Pṛthivī-jala-vṛtti! Only Earth and Water possess Gurutva (heaviness)."
           },
           {
             term: "Dravatva (Fluidity)",
@@ -691,8 +646,7 @@ window.NYAYA_REALMS = [
             sutraId: 31,
             hint: "Natural (sāṃsiddhika) in one element, and heat-induced (naimittika) in two others (think ghee and gold!).",
             answer: ["prthivi", "ap", "tejas"],
-            explanation: "Pṛthivy-ap-tejo-vṛtti! Natural fluidity is in Water; heat-induced fluidity arises in Earth (melted ghee) and Tejas (molten gold).",
-            classNote: "સાસંસિદ્ધિક (જલમાં) અને નૈમિત્તિક (પૃથ્વીમાં ઘી, તેજમાં સુવર્ણ)."
+            explanation: "Pṛthivy-ap-tejo-vṛtti! Natural fluidity is in Water; heat-induced fluidity arises in Earth (melted ghee) and Tejas (molten gold)."
           },
           {
             term: "Sneha (Viscidity / Cohesion)",
@@ -700,8 +654,7 @@ window.NYAYA_REALMS = [
             sutraId: 32,
             hint: "Causes dry flour/powders to cohere into a lump. Unique to one element!",
             answer: ["ap"],
-            explanation: "Jalamātravṛttiḥ! Viscidity resides SOLELY in Water (even oil binds powder due to subtle water parts).",
-            classNote: "સ્નેહ = ચીકાશ (સ્નિગ્ધતા) — માત્ર જલમાં જ રહે."
+            explanation: "Jalamātravṛttiḥ! Viscidity resides SOLELY in Water (even oil binds powder due to subtle water parts)."
           },
           {
             term: "Śabda (Sound)",
@@ -709,8 +662,7 @@ window.NYAYA_REALMS = [
             sutraId: 33,
             hint: "Apprehended by the ear; unique defining quality of a single all-pervading substance.",
             answer: ["akasa"],
-            explanation: "Ākāśamātravṛttiḥ! Sound resides SOLELY in Ether (Ākāśa) and propagates in wave-ripples (vīcitaraṅganyāya).",
-            classNote: "શબ્દ આકાશનો જ ગુણ છે — ધ્વન્યાત્મક (ઢોલ વગેરે) અને વર્ણાત્મક (સંસ્કૃત ભાષા વગેરે)."
+            explanation: "Ākāśamātravṛttiḥ! Sound resides SOLELY in Ether (Ākāśa) and propagates in wave-ripples (vīcitaraṅganyāya)."
           },
           {
             term: "Paratva & Aparatva (Remoteness & Proximity)",
@@ -718,8 +670,7 @@ window.NYAYA_REALMS = [
             sutraId: 29,
             hint: "Can all-pervading substances be 'near' or 'far'? Only finite/corporeal substances!",
             answer: ["prthivi", "ap", "tejas", "vayu", "manas"],
-            explanation: "Pṛthivyādicatuṣṭaya-manovṛttinī! Reside only in the 4 elements and the atomic Mind.",
-            classNote: "દિક્કૃત (જગ્યા) અને કાલકૃત (સમય: જ્યેષ્ઠ/કનિષ્ઠ) — ૪ મહાભૂત + મનમાં."
+            explanation: "Pṛthivyādicatuṣṭaya-manovṛttinī! Reside only in the 4 elements and the atomic Mind."
           },
           {
             term: "Saṃkhyā (Number) & Saṃyoga (Conjunction)",
@@ -727,8 +678,7 @@ window.NYAYA_REALMS = [
             sutraId: 24,
             hint: "General qualities (sāmānya-guṇas) shared across EVERY substance!",
             answer: ["prthivi", "ap", "tejas", "vayu", "akasa", "kala", "dik", "atman", "manas"],
-            explanation: "Navadravyavṛttiḥ! Number, Dimension, Separateness, Conjunction, and Disjunction reside in ALL 9 substances.",
-            classNote: "સંખ્યા, પરિમાણ, પૃથક્ત્વ, સંયોગ, વિભાગ — આ પાંચેય સર્વદ્રવ્યવૃત્તિ (બધા ૯ દ્રવ્યોમાં) છે."
+            explanation: "Navadravyavṛttiḥ! Number, Dimension, Separateness, Conjunction, and Disjunction reside in ALL 9 substances."
           },
           {
             term: "The 8 Ātma-Viśeṣaguṇas (Buddhi, Sukha, Duḥkha, Icchā, Dveṣa, Prayatna, Dharma, Adharma)",
@@ -736,8 +686,7 @@ window.NYAYA_REALMS = [
             sutraId: 62,
             hint: "They prove the existence of one immaterial substratum.",
             answer: ["atman"],
-            explanation: "Ātmamātraviśeṣaguṇāḥ! These 8 qualities reside EXCLUSIVELY in the Soul (Ātman), never in body or mind.",
-            classNote: "બુદ્ધિ, સુખ, દુઃખ, ઇચ્છા, દ્વેષ, પ્રયત્ન, ધર્મ, અધર્મ — માત્ર આત્મામાં જ રહે."
+            explanation: "Ātmamātraviśeṣaguṇāḥ! These 8 qualities reside EXCLUSIVELY in the Soul (Ātman), never in body or mind."
           },
           {
             term: "Vega (Momentum — 1st subtype of Saṃskāra)",
@@ -745,8 +694,7 @@ window.NYAYA_REALMS = [
             sutraId: 64,
             hint: "Momentum belongs to every substance capable of motion (Karma)!",
             answer: ["prthivi", "ap", "tejas", "vayu", "manas"],
-            explanation: "Vegaḥ pṛthivyādicatuṣṭaya-manovṛttiḥ! Momentum resides in the 4 elements and Mind (whereas Bhāvanā is in Ātman only, and Sthitisthāpaka is in Earth only).",
-            classNote: "સંસ્કારના ૩ ભેદ: વેગ (૪ ભૂત + મન), ભાવના (માત્ર આત્મા), સ્થિતિસ્થાપક (માત્ર પૃથ્વી)."
+            explanation: "Vegaḥ pṛthivyādicatuṣṭaya-manovṛttiḥ! Momentum resides in the 4 elements and Mind (whereas Bhāvanā is in Ātman only, and Sthitisthāpaka is in Earth only)."
           }
         ]
       },
@@ -768,8 +716,7 @@ window.NYAYA_REALMS = [
               "Because Water and Fire are always non-eternal"
             ],
             correct: 0,
-            explanation: "When a black clay pot is baked red, Nyāya (Pīlupākavāda) holds that heat breaks it down to atoms, changes each earth atom's color, and recombines them. Hence the tetrad in Earth is pākaja and non-eternal.",
-            classNote: "પૃથ્વીમાં રૂપ-રસ-ગંધ-સ્પર્શ પાકજ (અગ્નિના સંયોગથી બદલાતા) હોવાથી નિત્ય નથી."
+            explanation: "When a black clay pot is baked red, Nyāya (Pīlupākavāda) holds that heat breaks it down to atoms, changes each earth atom's color, and recombines them. Hence the tetrad in Earth is pākaja and non-eternal."
           },
           {
             prompt: "According to Sūtra 24, which numbers are eternal and which are ALWAYS non-eternal?",
@@ -781,8 +728,7 @@ window.NYAYA_REALMS = [
               "Numbers are purely illusions and not real qualities"
             ],
             correct: 0,
-            explanation: "Unity inhering in eternal atoms/souls is eternal, but Duality and higher numbers require an observer's enumerative cognition (apekṣābuddhi: 'this is one, this is one') and vanish when it ceases.",
-            classNote: "સંખ્યા ૧ થી પરાર્ધ સુધી ૯ દ્રવ્યોમાં રહે; એકત્વ નિત્યગત નિત્ય, પણ દ્વિત્વાદિ સર્વત્ર અનિત્ય."
+            explanation: "Unity inhering in eternal atoms/souls is eternal, but Duality and higher numbers require an observer's enumerative cognition (apekṣābuddhi: 'this is one, this is one') and vanish when it ceases."
           },
           {
             prompt: "When a stone falls from a height, Gurutva (Heaviness) causes ONLY the first instant of falling (ādyapatana). What causes the subsequent instants of falling?",
@@ -794,8 +740,7 @@ window.NYAYA_REALMS = [
               "Adharma (Demerit)"
             ],
             correct: 0,
-            explanation: "In Nyāya mechanics, Gurutva (and Dravatva for flowing) is the non-inherent cause strictly of the FIRST moment of motion; Vega (momentum) sustains the continued motion!",
-            classNote: "ગુરુત્વ માત્ર આદ્યપતન (પહેલી ક્ષણના પડવા) નું અસમવાયિકારણ છે; આગળની ગતિ વેગ (સંસ્કાર) થી થાય."
+            explanation: "In Nyāya mechanics, Gurutva (and Dravatva for flowing) is the non-inherent cause strictly of the FIRST moment of motion; Vega (momentum) sustains the continued motion!"
           },
           {
             prompt: "How does Pṛthaktva (Separateness — a Guṇa) differ from Anyonyābhāva (Mutual Non-existence — an Abhāva)?",
@@ -807,8 +752,7 @@ window.NYAYA_REALMS = [
               "Pṛthaktva means physical contact, while Anyonyābhāva means separation"
             ],
             correct: 0,
-            explanation: "Nyāya draws a razor-sharp distinction: Anyonyābhāva denies identity (tādātmya), while Pṛthaktva affirms distinctness as a positive quality residing in all 9 substances.",
-            classNote: "પૃથક્ત્વ = જુદાપણું (ભાવરૂપ ગુણ); અન્યોન્યાભાવ = ભેદ / તાદાત્મ્યનો અભાવ ('હું કેશવજીવન સ્વામી નથી')."
+            explanation: "Nyāya draws a razor-sharp distinction: Anyonyābhāva denies identity (tādātmya), while Pṛthaktva affirms distinctness as a positive quality residing in all 9 substances."
           },
           {
             prompt: "Which THREE qualities of the Soul are eternal in Īśvara (God) and non-eternal in Jīvas (individual souls) per Sūtra 63?",
@@ -820,8 +764,7 @@ window.NYAYA_REALMS = [
               "Rūpa, Rasa, and Gandha"
             ],
             correct: 0,
-            explanation: "Īśvara possesses eternal omniscient cognition (nitya-buddhi), eternal desire (nitya-icchā), and eternal creative volition (nitya-prayatna) — never pain, aversion, or karma!",
-            classNote: "ઈશ્વરમાં બુદ્ધિ, ઇચ્છા અને પ્રયત્ન નિત્ય છે; જીવમાં આ ત્રણેય અનિત્ય (ઉત્પન્ન થનારા) છે."
+            explanation: "Īśvara possesses eternal omniscient cognition (nitya-buddhi), eternal desire (nitya-icchā), and eternal creative volition (nitya-prayatna) — never pain, aversion, or karma!"
           },
           {
             prompt: "A rolled-up reed mat (kaṭa) springs back to its original flat shape when unrolled. Which subtype of Saṃskāra causes this, and where does it reside?",
@@ -833,8 +776,7 @@ window.NYAYA_REALMS = [
               "Dravatva (Fluidity) — residing in Water"
             ],
             correct: 0,
-            explanation: "Sthitisthāpaka is elasticity — restoring a bent/altered earthy object (like a mat or bow) to its prior state. Bhāvanā causes memory (Ātman only); Vega causes continued speed (4 elements + Mind).",
-            classNote: "સંસ્કાર = (1) વેગ, (2) ભાવના (સ્મૃતિનો હેતુ — માત્ર આત્મામાં), (3) સ્થિતિસ્થાપક (કટાદિ પૃથ્વીમાં)."
+            explanation: "Sthitisthāpaka is elasticity — restoring a bent/altered earthy object (like a mat or bow) to its prior state. Bhāvanā causes memory (Ātman only); Vega causes continued speed (4 elements + Mind)."
           }
         ]
       }
@@ -1387,32 +1329,28 @@ window.NYAYA_REALMS = [
             prompt: "The absence of a clay pot in the clay BEFORE the potter crafts it",
             sanskrit: "अनादिः सान्तः — उत्पत्तेः पूर्वम्",
             answer: "pragabhava",
-            explanation: "Prāgabhāva (Antecedent non-existence): existed from beginningless time and ENDS the moment the pot is created (proving Asatkāryavāda!).",
-            classNote: "પ્રાગભાવ — ઉત્પત્તિની પૂર્વેનો અભાવ (અનાદિ અને સાન્ત)."
+            explanation: "Prāgabhāva (Antecedent non-existence): existed from beginningless time and ENDS the moment the pot is created (proving Asatkāryavāda!)."
           },
           {
             id: "a2",
             prompt: "The absence of a clay pot AFTER it has been smashed into shards",
             sanskrit: "सादिरनन्तः — उत्पत्त्यनन्तरं नाशः",
             answer: "pradhvamsa",
-            explanation: "Pradhvaṃsābhāva (Posterior non-existence): begins at the moment of destruction and is ENDLESS — that exact numerical pot never returns!",
-            classNote: "પ્રધ્વંસાભાવ — નાશ પછીનો અભાવ (સાદિ અને અનંત)."
+            explanation: "Pradhvaṃsābhāva (Posterior non-existence): begins at the moment of destruction and is ENDLESS — that exact numerical pot never returns!"
           },
           {
             id: "a3",
             prompt: "'There is no pot on this floor' — or the absence of color in Air across all three times",
             sanskrit: "भूतले घटो नास्ति (त्रैकालिकसंसर्गाऽवच्छिन्नः)",
             answer: "atyanta",
-            explanation: "Atyantābhāva (Absolute non-existence): denies a relational connection (saṃsarga) across past, present, and future.",
-            classNote: "અત્યંતાભાવ — ત્રૈકાલિકમાં (અહીં છે પણ ત્યાં નથી; વાયુમાં રૂપનો અત્યંતાભાવ)."
+            explanation: "Atyantābhāva (Absolute non-existence): denies a relational connection (saṃsarga) across past, present, and future."
           },
           {
             id: "a4",
             prompt: "'A pot is not a cloth' (or 'A book is not a pot')",
             sanskrit: "घटः पटो न (तादात्म्यसम्बन्धाऽवच्छिन्नः)",
             answer: "anyonya",
-            explanation: "Anyonyābhāva (Mutual non-existence): denies identity (tādātmya) between two distinct entities.",
-            classNote: "અન્યોન્યાભાવ (ભેદ/ભિન્નતા) — પુસ્તક ઘટ નથી; ('હું કેશવજીવન સ્વામી નથી')."
+            explanation: "Anyonyābhāva (Mutual non-existence): denies identity (tādātmya) between two distinct entities."
           },
           {
             id: "a5",
@@ -1556,8 +1494,7 @@ window.NYAYA_REALMS = [
               "Bādhita fallacy"
             ],
             correct: 0,
-            explanation: "Remember the golden class-note rule: 'yo guṇo yena indriyeṇa gṛhyate, tasyābhāvaḥ api tena indriyeṇa gṛhyate'!",
-            classNote: "જે ઇન્દ્રિયથી ગુણનું ગ્રહણ, એ જ ઇન્દ્રિયથી તેનો અભાવ પણ ગ્રહાય — એટલે 'ગુણ' પદ અનિવાર્ય છે."
+            explanation: "Remember the golden Nyāya rule: 'yo guṇo yena indriyeṇa gṛhyate, tasyābhāvaḥ api tena indriyeṇa gṛhyate'!"
           },
           {
             prompt: "In perceiving the universal 'Soundness' (Śabdatva) while listening to a mantra, which of the 6 Sannikarṣas operates?",

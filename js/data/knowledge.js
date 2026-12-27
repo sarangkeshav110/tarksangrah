@@ -11,7 +11,6 @@ window.NYAYA_KNOWLEDGE = {
       count: "9",
       sutraId: 2,
       summary: "Substratum of qualities (guṇāśraya) and inherent cause of composite effects.",
-      classNote: "જે વસ્તુ દેખાય / આધાર (e.g., a Glass)",
       color: "#A62C2B",
       children: ["Pṛthivī", "Ap", "Tejas", "Vāyu", "Ākāśa", "Kāla", "Dik", "Ātman", "Manas"]
     },
@@ -23,7 +22,6 @@ window.NYAYA_KNOWLEDGE = {
       count: "24",
       sutraId: 3,
       summary: "Dependent attribute inhering in a substance, devoid of qualities or motion itself.",
-      classNote: "વસ્તુ સાથે જોડાયેલું — નોખા ના પાડી શકો (e.g., color of the glass, number of books)",
       color: "#C78B20",
       children: ["Rūpa", "Rasa", "Gandha", "Sparśa", "Saṃkhyā", "Parimāṇa", "Pṛthaktva", "Saṃyoga", "Vibhāga", "Paratva", "Aparatva", "Gurutva", "Dravatva", "Sneha", "Śabda", "Buddhi", "Sukha", "Duḥkha", "Icchā", "Dveṣa", "Prayatna", "Dharma", "Adharma", "Saṃskāra"]
     },
@@ -35,7 +33,6 @@ window.NYAYA_KNOWLEDGE = {
       count: "5",
       sutraId: 4,
       summary: "Dynamic cause of conjunction and disjunction; resides only in the 4 elements and mind.",
-      classNote: "વિવિધ કર્મો: ઉત્ક્ષેપણ, અપક્ષેપણ, આકુંચન, પ્રસારણ, ગમન",
       color: "#2E6F5E",
       children: ["Utkṣepaṇa (Upward)", "Apakṣepaṇa (Downward)", "Ākuñcana (Contraction)", "Prasāraṇa (Expansion)", "Gamana (Locomotion)"]
     },
@@ -47,7 +44,6 @@ window.NYAYA_KNOWLEDGE = {
       count: "2",
       sutraId: 5,
       summary: "Eternal, single class-essence inhering in many individuals (resides in Dravya, Guṇa, Karma).",
-      classNote: "સમાનતા / જાતિ — જેમ કે મનુષ્યત્વ; પર (વધારે દેશવૃત્તિ: સત્તા / પૃથ્વીત્વ), અપર (ન્યૂનદેશવૃત્તિ: ઘટત્વ)",
       color: "#264B7A",
       children: ["Para (Higher — e.g., Sattā)", "Apara (Lower — e.g., Dravyatva, Ghaṭatva)"]
     },
@@ -59,7 +55,6 @@ window.NYAYA_KNOWLEDGE = {
       count: "Infinite (Ananta)",
       sutraId: 6,
       summary: "Ultimate self-differentiators residing exclusively in eternal, partless substances.",
-      classNote: "નિત્યદ્રવ્ય (પરમાણુ વગેરે) માં રહેવાવાળું અંતિમ વિભેદક તત્ત્વ",
       color: "#6B3D7A",
       children: ["Resides in Paramāṇus (4 elements)", "Ākāśa, Kāla, Dik", "Ātman & Manas"]
     },
@@ -71,7 +66,6 @@ window.NYAYA_KNOWLEDGE = {
       count: "1 (Eka)",
       sutraId: 7,
       summary: "The single, eternal internal relation binding inseparable pairs (ayutasiddha).",
-      classNote: "ક્યારેય છૂટા ના પડતા હોય તેવો નિત્ય સંબંધ — માત્ર ૧ જ છે",
       color: "#9A4E24",
       children: ["Whole ↔ Parts", "Substance ↔ Quality", "Substance ↔ Action", "Individual ↔ Universal", "Eternal Substance ↔ Viśeṣa"]
     },
@@ -83,7 +77,6 @@ window.NYAYA_KNOWLEDGE = {
       count: "4",
       sutraId: 8,
       summary: "Objective reality of negation, categorized by temporal relation or identity denial.",
-      classNote: "જે નથી એ છે (Absence) — પ્રાગભાવ, પ્રધ્વંસાભાવ, અત્યંતાભાવ, અન્યોન્યાભાવ",
       color: "#4B5563",
       children: ["Prāgabhāva (Antecedent)", "Pradhvaṃsa (Posterior)", "Atyantābhāva (Absolute)", "Anyonyābhāva (Mutual)"]
     }
@@ -104,8 +97,7 @@ window.NYAYA_KNOWLEDGE = {
       isCorporeal: true,
       sarira: "Bodies of beings like us (asmadādīnām)",
       indriya: "Ghrāṇa (Olfactory) — tip of the nose (nāsāgravarti)",
-      visaya: "Clay, stones, etc. (mṛtpāṣāṇādiḥ)",
-      classNote: "પરમાણુ → ૨ = દ્વ્યણુક → ૩ દ્વ્યણુક (૬ પરમાણુ) = ત્ર્યણુક → ૪ ત્ર્યણુક (૨૪ પરમાણુ) = ચતુરણુક"
+      visaya: "Clay, stones, etc. (mṛtpāṣāṇādiḥ)"
     },
     {
       id: "ap",
@@ -121,8 +113,7 @@ window.NYAYA_KNOWLEDGE = {
       isCorporeal: true,
       sarira: "In the realm of Varuṇa (Varuṇaloke)",
       indriya: "Rasana (Gustatory) — tip of the tongue (jihvāgravarti)",
-      visaya: "Rivers, oceans, etc. (saritsamudrādiḥ)",
-      classNote: "રસના ઇન્દ્રિયની size = બિંદુ; શુદ્ધ જળમાં મધુર રસ અને અભાસ્વર શુક્લ રૂપ જ રહે છે"
+      visaya: "Rivers, oceans, etc. (saritsamudrādiḥ)"
     },
     {
       id: "tejas",
@@ -138,8 +129,7 @@ window.NYAYA_KNOWLEDGE = {
       isCorporeal: true,
       sarira: "In the solar realm (Ādityaloke)",
       indriya: "Cakṣus (Visual) — tip of the dark pupil (kṛṣṇatārāgravarti)",
-      visaya: "4 kinds: Bhauma (fire), Divya (lightning, fuel=water), Audarya (gastric/digestion), Ākaraja (gold/mineral)",
-      classNote: "જઠરાગ્નિ = ઉદરમાં રહેલો અગ્નિ (ભુક્ત અન્નને પચાવે); આકરજ = ખાણમાં જન્મેલું (સુવર્ણ)"
+      visaya: "4 kinds: Bhauma (fire), Divya (lightning, fuel=water), Audarya (gastric/digestion), Ākaraja (gold/mineral)"
     },
     {
       id: "vayu",
@@ -155,8 +145,7 @@ window.NYAYA_KNOWLEDGE = {
       isCorporeal: true,
       sarira: "In the realm of Vāyu (Vāyuloke)",
       indriya: "Tvak (Tactile) — pervading the entire body (sarvaśarīravarti)",
-      visaya: "Wind shaking trees (vṛkṣādikampanahetuḥ); internal Prāṇa (1 air, 5 names via upādhi)",
-      classNote: "આંખથી જોઈ ના શકો પણ સ્પર્શ થાય; શરીરની અંદર ફરતો એક જ વાયુ ઉપાધિભેદે પ્રાણ-અપાન-વ્યાન-ઉદાન-સમાન કહેવાય"
+      visaya: "Wind shaking trees (vṛkṣādikampanahetuḥ); internal Prāṇa (1 air, 5 names via upādhi)"
     },
     {
       id: "akasa",
@@ -172,8 +161,7 @@ window.NYAYA_KNOWLEDGE = {
       isCorporeal: false,
       sarira: "None (partless, no atoms)",
       indriya: "Śrotra (Auditory) — ether enclosed in the ear-cavity",
-      visaya: "Substratum of all sound (established by pariśeṣa inference)",
-      classNote: "આકાશમાં પરમાણુ નથી; એક જ, સર્વવ્યાપક (વિભુ), નિત્ય — અનિત્ય આકાશ છે જ નહીં"
+      visaya: "Substratum of all sound (established by pariśeṣa inference)"
     },
     {
       id: "kala",
@@ -189,8 +177,7 @@ window.NYAYA_KNOWLEDGE = {
       isCorporeal: false,
       sarira: "None",
       indriya: "None (inferred)",
-      visaya: "General efficient cause of all produced effects; divisions via upādhis",
-      classNote: "થઈ ગયું, થાય છે, થશે એવા વ્યવહારનો હેતુ; એક જ છે, ઉપાધિ બદલાય એટલે ભૂત-વર્તમાન નામ પડે"
+      visaya: "General efficient cause of all produced effects; divisions via upādhis"
     },
     {
       id: "dik",
@@ -206,8 +193,7 @@ window.NYAYA_KNOWLEDGE = {
       isCorporeal: false,
       sarira: "None",
       indriya: "None (inferred)",
-      visaya: "Objective ground of spatial directions; ten directions arise via solar upādhis",
-      classNote: "પ્રાચી (પૂર્વ), પ્રતીચી (પશ્ચિમ), અવાચી (દક્ષિણ) — દિશા એક જ, સૂર્યની ઉપાધિથી ભેદ"
+      visaya: "Objective ground of spatial directions; ten directions arise via solar upādhis"
     },
     {
       id: "atman",
@@ -223,8 +209,7 @@ window.NYAYA_KNOWLEDGE = {
       isCorporeal: false,
       sarira: "Distinct Jīvātman per body",
       indriya: "Perceived internally via Manas (mānasa-pratyakṣa)",
-      visaya: "Substratum of 8 specific qualities (buddhi, sukha, duḥkha, icchā, dveṣa, prayatna, dharma, adharma)",
-      classNote: "જ્ઞાનનું અધિકરણ; પરમાત્મા (૧ - સર્વજ્ઞ ઈશ્વર) અને જીવાત્મા (પ્રતિશરીર ભિન્ન, અનંત, વિભુ, નિત્ય)"
+      visaya: "Substratum of 8 specific qualities (buddhi, sukha, duḥkha, icchā, dveṣa, prayatna, dharma, adharma)"
     },
     {
       id: "manas",
@@ -240,8 +225,7 @@ window.NYAYA_KNOWLEDGE = {
       isCorporeal: true,
       sarira: "Bound to each individual soul",
       indriya: "Antarindriya (Internal sense organ)",
-      visaya: "Proved atomic by non-simultaneity of cognitions (yugapajjñānānutpatti)",
-      classNote: "સુખ-દુઃખનો અનુભવ કરાવતી આંતરિક ઇન્દ્રિય; પરમાણુ રૂપ હોવાથી એક સમયે એક જ ઇન્દ્રિય સાથે જોડાય"
+      visaya: "Proved atomic by non-simultaneity of cognitions (yugapajjñānānutpatti)"
     }
   ],
 
@@ -280,8 +264,7 @@ window.NYAYA_KNOWLEDGE = {
       english: "Over-extension",
       formula: "Alakṣye lakṣaṇasya vartanam",
       meaning: "The definition extends beyond the target class to non-targets.",
-      example: "Defining a cow by 'having horns' (śṛṅgitva) — also applies to buffaloes and deer.",
-      classNote: "જેની વાત નથી કરતા તેમાં લક્ષણ જાય (શિંગડા ભેંસમાં પણ હોય; રૂપમાં 'માત્ર' ન હોય તો સંખ્યામાં અતિવ્યાપ્તિ!)"
+      example: "Defining a cow by 'having horns' (śṛṅgitva) — also applies to buffaloes and deer."
     },
     {
       id: "avyapti",
@@ -290,8 +273,7 @@ window.NYAYA_KNOWLEDGE = {
       english: "Under-extension",
       formula: "Lakṣyaikadeśāvṛttitvam",
       meaning: "The definition fails to cover a portion of the target class.",
-      example: "Defining a cow by 'being tawny/brown' (kapilatva) — excludes white and black cows.",
-      classNote: "લક્ષ્યના એક દેશમાં લક્ષણ ના રહે (સફેદ ગાયમાં કપિલત્વ નથી)"
+      example: "Defining a cow by 'being tawny/brown' (kapilatva) — excludes white and black cows."
     },
     {
       id: "asambhava",
@@ -300,8 +282,7 @@ window.NYAYA_KNOWLEDGE = {
       english: "Impossibility / Non-occurrence",
       formula: "Lakṣyamātrāvṛttitvam",
       meaning: "The definition is absent from EVERY member of the target class.",
-      example: "Defining a cow by 'having an uncloven hoof' (ekaśaphavattva) — no cow has a single solid hoof.",
-      classNote: "એકેય લક્ષ્યમાં ના મળે (બધી ગાયને બે ખરી હોય, એક નહીં)"
+      example: "Defining a cow by 'having an uncloven hoof' (ekaśaphavattva) — no cow has a single solid hoof."
     }
   ],
 

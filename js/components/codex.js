@@ -29,15 +29,13 @@
     const sutras = window.NYAYA_SUTRAS || [];
     const q = searchQuery.trim().toLowerCase();
     return sutras.filter(s => {
-      if (realmFilter === "notes" && (!s.classNotes || s.classNotes.length === 0)) return false;
       if (realmFilter === "padaccheda" && !(window.NYAYA_PADACCHEDA && window.NYAYA_PADACCHEDA[s.id])) return false;
-      if (realmFilter !== "all" && realmFilter !== "notes" && realmFilter !== "padaccheda" && s.realmId !== realmFilter) return false;
+      if (realmFilter !== "all" && realmFilter !== "padaccheda" && s.realmId !== realmFilter) return false;
       if (!q) return true;
       const hay = [
         s.label, s.iastTitle, s.englishTitle, s.sanskrit,
         s.translation, s.perspective,
-        ...(s.perspectivePoints || []),
-        ...(s.classNotes || [])
+        ...(s.perspectivePoints || [])
       ].join(" ").toLowerCase();
       return hay.includes(q);
     });
@@ -72,14 +70,6 @@
                   ${s.perspectivePoints.map(pt => `<li>${esc(pt)}</li>`).join("")}
                 </ul>
               ` : ""}
-              ${s.classNotes && s.classNotes.length ? `
-                <div class="class-note-box codex-cn">
-                  <div class="class-note-header"><span>✦</span><span>Personal Class Notes</span></div>
-                  <ul class="cn-list gujarati-text">
-                    ${s.classNotes.map(n => `<li>${esc(n)}</li>`).join("")}
-                  </ul>
-                </div>
-              ` : ""}
             </article>
           `;
         }).join("")}
@@ -91,7 +81,6 @@
     const filters = [
       { id: "all", label: "सर्वम् · All (72)" },
       { id: "padaccheda", label: "पदच्छेदः · Word-Split (72)" },
-      { id: "notes", label: "✦ Class Notes (23)" },
       { id: "realm1", label: "I · पदार्थ" },
       { id: "realm2", label: "II · द्रव्य" },
       { id: "realm3", label: "III · गुण" },
@@ -106,7 +95,7 @@
         <div class="codex-search-wrap">
           <span class="search-icon">⌕</span>
           <input type="search" id="codex-search-input" class="codex-search"
-                 placeholder="Search संस्कृतम्, IAST, Sūtra #, English, or ગુજરાતી notes…"
+                 placeholder="Search संस्कृतम्, IAST, Sūtra #, or English…"
                  value="${esc(searchQuery)}" />
         </div>
         <div class="codex-filter-row">
@@ -144,12 +133,6 @@
             <div class="tree-children">
               ${p.children.map(ch => `<span class="tree-leaf">${esc(ch)}</span>`).join("")}
             </div>
-            ${p.classNote ? `
-              <div class="class-note-box">
-                <div class="class-note-header"><span>✦</span><span>Class Note</span></div>
-                <div class="class-note-body gujarati-text">${esc(p.classNote)}</div>
-              </div>
-            ` : ""}
           </div>
         `).join("")}
       </div>
@@ -214,7 +197,7 @@
     return `
       <div class="codex-section-intro">
         <strong class="dev-primary" style="font-size:1.05rem;">लक्षणदोषाः (३)</strong>
-        <span class="eng-helper"> — Three Defects of a Definition (Class Notes, Sūtra 19)</span>
+        <span class="eng-helper"> — Three Defects of a Definition (Sūtra 19)</span>
       </div>
       <div class="ref-card-stack">
         ${dosas.map(d => `
@@ -227,10 +210,6 @@
             <div class="ref-formula iast-text">${esc(d.formula)}</div>
             <p class="eng-helper">${esc(d.meaning)}</p>
             <p class="ref-ex eng-helper"><strong>Example:</strong> ${esc(d.example)}</p>
-            <div class="class-note-box">
-              <div class="class-note-header"><span>✦</span><span>Class Note</span></div>
-              <div class="class-note-body gujarati-text">${esc(d.classNote)}</div>
-            </div>
           </div>
         `).join("")}
       </div>

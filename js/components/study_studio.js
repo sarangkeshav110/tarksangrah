@@ -98,7 +98,7 @@
   const studyState = loadStudyState();
   let sidebarFilter = "all"; // "all" | "flagged" | "unstudied"
   let mobileSidebarOpen = false;
-  // Per-sutra ephemeral revealed layers: { [sutraId]: { padaccheda, english, gujarati, iast, maskLevel (0|50|100), activeWordIdx } }
+  // Per-sutra ephemeral revealed layers: { [sutraId]: { padaccheda, english, iast, maskLevel (0|50|100), activeWordIdx } }
   const openLayers = {};
 
   function saveStudyState() {
@@ -112,7 +112,6 @@
       openLayers[sutraId] = {
         padaccheda: false,
         english: false,
-        gujarati: false,
         iast: false,
         maskLevel: 0,
         activeWordIdx: -1
@@ -167,7 +166,6 @@
   function renderSutraCard(sutra, isFocusedMode) {
     const ls = getLayerState(sutra.id);
     const padData = window.NYAYA_PADACCHEDA && window.NYAYA_PADACCHEDA[sutra.id];
-    const hasNotes = sutra.classNotes && sutra.classNotes.length > 0;
     const isStudied = !!studyState.studied[sutra.id];
     const isFlagged = !!studyState.flagged[sutra.id];
 
@@ -205,11 +203,6 @@
           <button type="button" class="layer-pill ${ls.english ? 'active' : ''}" data-layer="english" data-sid="${sutra.id}">
             English Meaning
           </button>
-          ${hasNotes ? `
-            <button type="button" class="layer-pill ${ls.gujarati ? 'active' : ''}" data-layer="gujarati" data-sid="${sutra.id}">
-              ✦ ગુજરાતી Class Notes
-            </button>
-          ` : ""}
           ${padData ? `
             <button type="button" class="layer-pill ${ls.iast ? 'active' : ''}" data-layer="iast" data-sid="${sutra.id}">
               IAST Transliteration
@@ -259,15 +252,6 @@
                 ${sutra.perspectivePoints.map(pt => `<li>${esc(pt)}</li>`).join("")}
               </ul>
             ` : ""}
-          </div>
-        ` : ""}
-
-        ${ls.gujarati && hasNotes ? `
-          <div class="study-drawer-box study-guj-box glass-reveal">
-            <div class="study-box-kicker" style="color:var(--accent-secondary);">✦ Personal Class Notes (ગુજરાતી)</div>
-            <ul class="study-guj-list gujarati-text">
-              ${sutra.classNotes.map(n => `<li>${esc(n)}</li>`).join("")}
-            </ul>
           </div>
         ` : ""}
       </article>

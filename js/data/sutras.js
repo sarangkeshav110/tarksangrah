@@ -1,5 +1,6 @@
 // Auto-extracted from Tarkasamgraha - With English Notes v3.docx
-// Contains all 70 Sutras + Mangalacharana + Upasamhara + 23 Class Notes tables
+// Sanskrit Mula text & line breaks aligned verbatim to Tark-Sangrah_Mulmatram.docx
+// Contains all 70 Sutras + Mangalacharana + Upasamhara
 window.NYAYA_SUTRAS = [
   {
     "id": 0,
@@ -11,14 +12,7 @@ window.NYAYA_SUTRAS = [
     "sanskrit": "निधाय हृदि विश्वेशं विधाय गुरुवन्दनम्।\nबालानां सुखबोधाय क्रियते तर्कसंग्रहः॥",
     "translation": "Having enshrined the Lord of the Universe in my heart and having offered salutations to my preceptor, this Tarkasaṃgraha is composed for the easy comprehension of beginners.",
     "perspective": "In the Nyāya tradition, performing an auspicious invocation (Maṅgalācaraṇa) at the beginning of a treatise removes obstacles and ensures the uninterrupted completion of the text. By bowing to the Supreme Lord (Viśveśa) and the Guru, Annambhaṭṭa states the Anubandha-catuṣṭaya (the four prerequisites of a philosophical text): the subject matter (Nyāya-Vaiśeṣika categories), the intended audience (bālāḥ—students new to logic), the purpose (sukhabodha—easy comprehension), and the relation between the text and its goal.",
-    "perspectivePoints": [],
-    "classNotes": [
-      "'તર્ક - સંગ્રહ'",
-      "-\tઅન્નમ્ ભટ્ટ - આંધ્ર પ્રદેશના",
-      "બાળકો - કોને ઉદ્દેશીને લખેલો",
-      "→\tअधीतव्याकरण-काव्यकोशः, अनधीतन्यायशास्त्रः",
-      "इह बालः, न तु स्तनंधयः"
-    ]
+    "perspectivePoints": []
   },
   {
     "id": 1,
@@ -27,32 +21,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "The Seven Categories",
     "section": "I. OVERVIEW OF CATEGORIES (PADĀRTHAS)",
     "realmId": "realm1",
-    "sanskrit": "द्रव्यगुणकर्मसामान्यविशेषसमवायाऽभावाः सप्तपदार्थाः ॥१॥",
+    "sanskrit": "द्रव्यगुणकर्मसामान्यविशेषसमवायाऽभावाः सप्त पदार्थाः।",
     "translation": "Substance (dravya), quality (guṇa), action (karma), generality (sāmānya), particularity (viśeṣa), inherence (samavāya), and non-existence (abhāva) are the seven categories (padārthas).",
     "perspective": "While Gautama’s Nyāyasūtra enumerates sixteen dialectical categories (pramāṇa, prameya, etc.) centered on epistemology and debate, syncretic Nyāya (Navya-Nyāya / Nyāya-Vaiśeṣika) adopts the seven ontological categories (padārthas—literally, \"the referents of words\") to classify all knowable objects (prameyas). Every object of valid cognition (pramā) falls under one of these seven headings.",
-    "perspectivePoints": [],
-    "classNotes": [
-      "→\tઆ દુનિયા કેટલા પદાર્થોથી બની = 7",
-      "•\tદ્રવ્ય  ગુણ  કર્મ  સામાન્ય",
-      "વિશેષ  સમવાય  અભાવ",
-      "(1)\tદ્રવ્ય → જે વસ્તુ દેખાય (Glass)",
-      "(2)\tગુણ → વસ્તુ સાથે જોડાયેલું (Ex. Glassનો રંગ)",
-      "•\tનોખા ના પાડી શકો, એના વગર",
-      "•\tશબ્દ, સ્પર્શ, રૂપ, રસ, ગંધ ⇒ ગુણ",
-      "•\t(Ex. બે પુસ્તક) → સંખ્યા પણ ગુણ",
-      "(3)\tકર્મ → વિવિધ કર્મો",
-      "(4)\tસામાન્ય → (સમાનતા)",
-      "Ex. માનવ-તા : અનેક વસ્તુઓમાં રહેવાવાળો એક ધર્મ (i.e. મનુષ્યત્વ)",
-      "(5)\tવિશેષ - કંઈક છે",
-      "(6)\tસમવાય → ક્યારેય છૂટા ના પડતા હોય તેવા સંબંધ",
-      "(7)\tઅભાવ - જે નથી એ છે - absence",
-      "શાસ્ત્ર કઈ રીતે બને છે (Writing style)",
-      "(1)\tउद्देशः - नाम्ना पदार्थसंकीर्तनम् उद्देशः",
-      "(ઉલ્લેખ) (no further explanation)",
-      "(2)\tलक्षणम् - એ શું? (Description",
-      "explanation)",
-      "(3)\tપરીક્ષા - Proving it"
-    ]
+    "perspectivePoints": []
   },
   {
     "id": 2,
@@ -61,22 +33,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "The Nine Substances",
     "section": "I. OVERVIEW OF CATEGORIES (PADĀRTHAS)",
     "realmId": "realm1",
-    "sanskrit": "तत्र द्रव्याणि पृथिव्यप्तेजोवाय्वाकाशाकालदिगात्ममनांसि नवैव ॥२॥",
+    "sanskrit": "तत्र द्रव्याणि पृथिव्यप्तेजोवाय्वाकाशकालदिगात्ममनांसि नवैव।",
     "translation": "Among them, the substances are only nine: earth (pṛthivī), water (ap), light/fire (tejas), air (vāyu), ether (ākāśa), time (kāla), space (dik), soul/self (ātman), and mind (manas).",
     "perspective": "Substance (dravya) is defined in Nyāya as the substratum of qualities (guṇāśraya) and the inherent cause (samavāyikāraṇa) of all composite effects. Limiting substances strictly to nine rejects materialist (Cārvāka) reductionism (which accepts only four) as well as idealistic monism, establishing a pluralistic realism where both physical elements and non-physical entities (time, space, soul, mind) are objectively real.",
-    "perspectivePoints": [],
-    "classNotes": [
-      "द्रव्याणि - 9",
-      "-\tપૃથ્વી",
-      "આપ (પાણી)",
-      "તેજ",
-      "વાયુ",
-      "આકાશ",
-      "કાલ",
-      "દિશા",
-      "આત્મા",
-      "मनांसि"
-    ]
+    "perspectivePoints": []
   },
   {
     "id": 3,
@@ -85,31 +45,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "The Twenty-Four Qualities",
     "section": "I. OVERVIEW OF CATEGORIES (PADĀRTHAS)",
     "realmId": "realm1",
-    "sanskrit": "रूपरसगन्धस्पर्शसंख्यापरिमाणपृथक्त्व संयोगविभागपरत्वाऽपरत्व गुरुत्वद्रवत्वस्नेहशब्दबुद्धिसुखदुःखेच्छाद्वेषप्रयत्न धर्माऽधर्मसंस्काराः चतुर्विंशतिर्गुणाः ॥३॥",
+    "sanskrit": "रुपरसगन्धस्पर्शसङ्ख्यापरिमाणपृथक्त्व-\nसंयोगविभागपरत्वाऽपरत्व-\nगुरुत्वद्रवत्वस्नेहशब्दबुद्धिसुखदुःखेच्छाद्वेषप्रयत्न-\nधर्माऽधर्मसंस्काराश्चतुर्विंशतिर्गुणाः।",
     "translation": "Color (rūpa), taste (rasa), smell (gandha), touch (sparśa), number (saṃkhyā), dimension (parimāṇa), separateness (pṛthaktva), conjunction (saṃyoga), disjunction (vibhāga), remoteness (paratva), proximity (aparatva), heaviness (gurutva), fluidity (dravatva), viscidity (sneha), sound (śabda), cognition/intellect (buddhi), pleasure (sukha), pain (duḥkha), desire (icchā), aversion (dveṣa), volition/effort (prayatna), merit (dharma), demerit (adharma), and faculty/impression (saṃskāra) are the twenty-four qualities.",
     "perspective": "A quality (guṇa) is a dependent reality that inheres in a substance without itself possessing qualities or motion. For Nyāya epistemology, qualities like buddhi (cognition), icchā (desire), dveṣa (aversion), and prayatna (volition) are crucial because they prove the existence of the Soul (Ātman) as their necessary substratum and explain human agency and moral responsibility (dharma-adharma).",
-    "perspectivePoints": [],
-    "classNotes": [
-      "गुणाः - 24",
-      "-\tરૂપ, રસ, ગંધ, સ્પર્શ, સંખ્યા (#)",
-      "-\tપરિમાણ = માપ (અણુ",
-      "ઊંડુ",
-      "હ્રસ્વ",
-      "દીર્ઘ ...)",
-      "-\tપૃથક્ત્વ = જુદાપણું",
-      "-\tસંયોગ = ભેગા થવું",
-      "-\tવિભાગ = છૂટા પડવું",
-      "-\tપરત્વ = દૂર ⎫ (1) દિક્કૃત = જગ્યાની દ્રષ્ટિએ",
-      "-\tઅપરત્વ = નજીક ⎭ (2) કાલકૃત = સમયની દ્રષ્ટિએ",
-      "-\tગુરુત્વ = Gravity (આ શબ્દ જ તેમાંથી બન્યો)",
-      "-\tદ્રવત્વ = Liquidity",
-      "-\tસ્નેહ = ચીકાશ (સ્નિગ્ધતા)",
-      "-\tશબ્દ",
-      "-\t[આત્માના ગુણો] : બુદ્ધિ - સુખ - દુઃખ - ઇચ્છા",
-      "દ્વેષ - પ્રયત્ન (effort) - ધર્મ (પુણ્ય) - અધર્મ (પાપ)",
-      "સંસ્કાર (પાછા અલગ કંઈક ઉમેરો)",
-      "*\tપ્રયત્ન ≠ ક્રિયા (જડ સાથે સંબંધ), પ્રયત્ન સાથે હેતુ (ઈચ્છા) જોડાયેલ"
-    ]
+    "perspectivePoints": []
   },
   {
     "id": 4,
@@ -118,18 +57,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "The Five Actions",
     "section": "I. OVERVIEW OF CATEGORIES (PADĀRTHAS)",
     "realmId": "realm1",
-    "sanskrit": "उत्क्षेपणाऽपक्षेपणाऽऽकुञ्चनप्रसारणगमनानि पञ्च कर्माणि ॥४॥",
+    "sanskrit": "उत्क्षेपणाऽपक्षेपणाऽऽकुञ्चनप्रसारणगमनानि पञ्च कर्माणि।",
     "translation": "Throwing upward (utkṣepaṇa), throwing downward (apakṣepaṇa), contraction (ākuñcana), expansion (prasāraṇa), and locomotion/going (gamana) are the five actions.",
     "perspective": "Action (karma) is the dynamic cause of conjunction (saṃyoga) and disjunction (vibhāga). Unlike qualities, which are static, actions are momentary and reside only in corporeal (mūrta) substances of limited dimension. In Nyāya causal theory, motion is never self-initiated by inert matter; it always requires an external or volitional efficient cause (nimitta-kāraṇa).",
-    "perspectivePoints": [],
-    "classNotes": [
-      "કર્મ - 5",
-      "-\tઉત્ક્ષેપણ - ઉપર બાજુ ફેંકવું",
-      "-\tઅપક્ષેપણ - નીચે",
-      "-\tઆકુંચન - સંકોચાય",
-      "-\tપ્રસારણ - પહોળું",
-      "-\tગમન - એક જગ્યાએથી બીજી જગ્યાએ જવું"
-    ]
+    "perspectivePoints": []
   },
   {
     "id": 5,
@@ -138,18 +69,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Two Kinds of Generality",
     "section": "I. OVERVIEW OF CATEGORIES (PADĀRTHAS)",
     "realmId": "realm1",
-    "sanskrit": "परमपरं चेति द्विविधं सामान्यम् ॥५॥",
+    "sanskrit": "परमपरञ्चेति द्विविधं सामान्यम्।",
     "translation": "Generality (sāmānya) is of two kinds: higher (para) and lower (apara).",
     "perspective": "Universals (sāmānya or jāti) are real, eternal class-essences that explain why we apply a single concept or word to multiple distinct individuals (e.g., \"cowness\" in all cows). Nyāya rejects the Buddhist nominalist (Apoha) view that universals are mere mental constructs; instead, sāmānya is an objective ontological reality grasped directly by perception.",
-    "perspectivePoints": [],
-    "classNotes": [
-      "सामान्यम् - 2 [જાતિ]",
-      "-\tपरम् = વધારે દેશોમાં રહેતું હોય",
-      "(अधिकदेशवृत्ति)",
-      "-\tअपरम् = न्यूनदेशवृत्ति",
-      "Ex. પરજાતિ = પૃથ્વીત્વ (Earthness)",
-      "અપરજાતિ = ઘટત્વ"
-    ]
+    "perspectivePoints": []
   },
   {
     "id": 6,
@@ -158,14 +81,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Infinite Particularities",
     "section": "I. OVERVIEW OF CATEGORIES (PADĀRTHAS)",
     "realmId": "realm1",
-    "sanskrit": "नित्यद्रव्यवृत्तयो विशेषास्त्वनन्ता एव ॥६॥",
+    "sanskrit": "नित्यद्रव्यवृत्तयो विशेषास्त्वनन्ता एव।",
     "translation": "Particularities (viśeṣas), which reside in eternal substances, are indeed infinite.",
     "perspective": "Particularity (viśeṣa) solves the logical problem of individuation among eternal, partless entities (such as two atoms of earth or two individual souls). Since composite objects are distinguished by their differing parts, eternal partless substances require an intrinsic, ultimate differentiator (viśeṣa) so that even an omniscient Yogi can perceive them as distinct.",
-    "perspectivePoints": [],
-    "classNotes": [
-      "વિશેષ -",
-      "-\tनित्यद्रव्य (પરમાણુ) + वृत्तयः (તેમાં રહેવાવાળું)"
-    ]
+    "perspectivePoints": []
   },
   {
     "id": 7,
@@ -174,13 +93,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "The One Inherence",
     "section": "I. OVERVIEW OF CATEGORIES (PADĀRTHAS)",
     "realmId": "realm1",
-    "sanskrit": "समवायस्त्वेक एव ॥७॥",
+    "sanskrit": "समवायस्त्वेक एव।",
     "translation": "Inherence (samavāya) is only one.",
     "perspective": "Inherence (samavāya) is the permanent, internal relation that binds inseparable entities (ayutasiddha), such as a quality to a substance or a whole (avayavī) to its parts (avayavas). Nyāya insists that samavāya is a single, eternal relation; if it were multiple, each relation would require another relation to connect it to its relata, leading to the logical fallacy of infinite regress (anavasthā).",
-    "perspectivePoints": [],
-    "classNotes": [
-      "સમવાય - (એક સંબંધનું નામ) - 1 જ છે"
-    ]
+    "perspectivePoints": []
   },
   {
     "id": 8,
@@ -189,28 +105,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Four Kinds of Non-Existence",
     "section": "I. OVERVIEW OF CATEGORIES (PADĀRTHAS)",
     "realmId": "realm1",
-    "sanskrit": "अभावश्चतुर्विधः प्रागभावः प्रध्वंसाभावः अत्यन्ताभावः अन्योन्याभावश्चेति ॥८॥",
+    "sanskrit": "अभावश्चतुर्विधः – प्रागभावः प्रध्वंसाभावोऽत्यन्ताभावोऽन्योन्याभावश्चेति।",
     "translation": "Non-existence (abhāva) is of four kinds: antecedent non-existence (prāgabhāva), emergent/posterior non-existence (pradhvaṃsābhāva), absolute non-existence (atyantābhāva), and mutual non-existence (anyonyābhāva).",
     "perspective": "Nyāya is staunchly realistic about negation: when we perceive \"there is no pot on the floor,\" absence (abhāva) is not a mere mental inference or lack of perception (as Mīmāṃsā holds), but an objective feature of reality. Categorizing non-existence into four types explains causality (an effect exists in its prāgabhāva prior to production), destruction (pradhvaṃsa), impossibility (atyantābhāva), and distinctness of identity (anyonyābhāva).",
-    "perspectivePoints": [],
-    "classNotes": [
-      "અભાવ - 4 - Non-existence",
-      "-\tપ્રાગભાવ - પહેલાં",
-      "↳\tઉત્પત્તિની પૂર્વે",
-      "-\tપ્રધ્વંસાભાવ - નાશ પછી (destruction)",
-      "↳\tઉત્પત્તિ સાથે જોડાયેલું - આ પછી જ નાશ થાય",
-      "-\tઅત્યંત અભાવ - ત્રૈકાલિકમાં",
-      "•\tત્યાં હતો, છે, હશે નહીં",
-      "•\tAbsence during existence (અહીં છે, પણ ત્યાં નથી.)",
-      "•\tએ વસ્તુની અસંભવિત હોય",
-      "-\tઅન્યોન્યાભાવ (Differentiation)",
-      "કોઈ વસ્તુ નથી",
-      "•\tપુસ્તક ઘટ નથી - ભેદ",
-      "ભિન્નતા",
-      "•\t('હું કેશવજીવન સ્વામી નથી.')",
-      "•\tભિન્ન = વિશેષણ છે",
-      "↳\tકેમ? તેમાં ભિન્નતા (ભેદ) રહેલો છે"
-    ]
+    "perspectivePoints": []
   },
   {
     "id": 9,
@@ -219,39 +117,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Earth",
     "section": "II. DETAILED EXAMINATION OF THE NINE SUBSTANCES (DRAVYAS)",
     "realmId": "realm2",
-    "sanskrit": "तत्र गन्धवती पृथिवी। सा द्विविधानित्याऽनित्या च। नित्याः परमाणुरूपाः।\nअनित्याः कार्यरूपाः। पुनस्त्रिविधाः शरीरेन्द्रियविषयभेदात्। शरीरमस्मदादीनाम्।\nइन्द्रियं गन्द्धग्राहकं घ्राणम्। तच्च नासाऽग्रवर्ति। विषयो मृत्पाषाणादिः ॥९॥",
+    "sanskrit": "तत्र गन्धवती पृथिवी।\nसा द्विविधा – नित्याऽनित्या च। नित्या परमाणुरूपा। अनित्या कार्यरूपा।\nपुनस्त्रिविधा शरीरेन्द्रियविषयभेदात्।\nशरीरमस्मदादीनाम्।\nइन्द्रियं गन्धग्राहकं घ्राणं नासाऽग्रवर्ति।\nविषयो मृत्पाषाणादिः।",
     "translation": "Among them, earth (pṛthivī) is that which possesses smell. It is of two kinds: eternal and non-eternal. The eternal ones are in the form of atoms (paramāṇu). The non-eternal ones are in the form of effects (kārya). Again, [the non-eternal earth] is of three kinds due to the division into body (śarīra), sense organ (indriya), and object (viṣaya). The body is that of beings like us. The sense organ is the olfactory organ (ghrāṇa) that apprehends smell, and it resides at the tip of the nose. The objects are clay, stones, and the like.",
     "perspective": "Nyāya defines each substance by its unique, differentiating property (asādhāraṇa dharma)—for earth, it is smell (gandha). By distinguishing atomic (paramāṇu) causes from composite (kārya) effects, Nyāya establishes its theory of Asatkāryavāda (or Ārambhavāda): a composite object (like a pot or a physical body) is a brand-new whole distinct from its constituent atoms, serving as the locus of experience (śarīra), instrument of cognition (indriya), or object of experience (viṣaya).",
-    "perspectivePoints": [],
-    "classNotes": [
-      "લક્ષણાનિ",
-      "→\tદ્રવ્ય (કઈ ગુણવાળા હોય)",
-      "(1)\tપૃથ્વી",
-      "•\tગંધ ગુણવાળી પૃથ્વી છે (गन्धवती पृथिवी)",
-      "(Contains - वत् → one which contains smell)",
-      "•\tબે પ્રકાર : નિત્ય + અનિત્ય (द्विविधा)",
-      "(Eternal - imperishable",
-      "perishable)",
-      "•\tનિત્ય = પરમાણુ (Last atom) - परमाणुरूपा",
-      "which cannot be divided",
-      "•\tઅનિત્ય = કાર્યરૂપ (બનાવેલી, ઉત્પન્ન કરેલી) - कार्यरूपा",
-      "द्व्यणुक (દ્વિ + અ + ણુ) ણુક",
-      "= Made of two પરમાણુ",
-      "↳\t3 द्व्यणुक ભેગા થાય ત્યારે",
-      "त्र्यणुक (6 પરમાણુ)",
-      "↳\tએવા 4 = चतुरणुक (24 પરમાણુ)",
-      "(આંખોથી દેખાય એવા અણુક કરી શકો છો → જાતિ ત્રુટિ)",
-      "•\tકાર્યરૂપના 3 પ્રકાર (पुनस्त्रिविधा)",
-      "•\tપૃથ્વી - શરીરરૂપ, ઇન્દ્રિયરૂપ, વિષયરૂપ હોય છે",
-      "अस्मद् + आदि (પશુ, પક્ષી) ...",
-      "↳\tશરીર = આપણા શરીરો - शरीरमस्मदादीनाम्",
-      "(પાર્થિવ શરીર - Made of earth)",
-      "↳\tઇન્દ્રિય (પાર્થિવ) = ગંધનું ગ્રહણ કરનારી - गन्धग्राहकं घ्राणं नासाग्रवर्ति",
-      "•\tનાસિકાના અગ્ર ભાગમાં રહેલી",
-      "↳\tપાર્થિવ વિષય = મૃદ્ (માટી) + પાષાણાદિ - मृत्पाषाणादिः",
-      "(પથ્થર આદિ)",
-      "↳\tબ્રહ્માંડમાં જે દેખાય"
-    ]
+    "perspectivePoints": []
   },
   {
     "id": 10,
@@ -260,22 +129,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Water",
     "section": "II. DETAILED EXAMINATION OF THE NINE SUBSTANCES (DRAVYAS)",
     "realmId": "realm2",
-    "sanskrit": "शीतस्पर्शवत्यः आपः। ता द्विविधाः नित्या अनित्याश्च। नित्याः परमाणुरूपाः। अनित्याः कार्यरूपाः। पुनस्त्रिविधा शरीरेन्द्रियविषयभेदात्। शरीरं वरुणलोके। इन्द्रियं रसग्राहकं रसनं जिह्वाग्रवर्ति। विषयः सरित्समुद्रादिः ॥१०॥",
+    "sanskrit": "शीतस्पर्शवत्य आपः।\nता द्विविधाः – नित्या अनित्याश्च। नित्याः परमाणुरूपाः। अनित्याः कार्यरूपाः।\nपुनस्त्रिविधाः शरीरेन्द्रियविषयभेदात्।\nशरीरं वरुणलोके।\nइन्द्रियं रसग्राहकं रसनं जिह्वाग्रवर्ति।\nविषयः सरित्समुद्रादिः।",
     "translation": "Water (ap) is that which possesses cool touch. It is of two kinds: eternal and non-eternal. The eternal ones are in the form of atoms. The non-eternal ones are in the form of effects. Again, it is of three kinds due to the division into body, sense organ, and object. The body exists in the realm of Varuṇa. The sense organ is the gustatory organ (rasana) that apprehends taste, residing at the tip of the tongue. The objects are rivers, oceans, and the like.",
     "perspective": "Natural cool touch (śīta-sparśa) serves as the logical definition (lakṣaṇa) that distinguishes water from all other substances. In Nyāya epistemology, sense organs (indriyas) are strictly material and share the exact elemental nature of the quality they apprehend; hence, the gustatory organ (rasana) is composed of water atoms so that it can manifest and grasp taste (rasa).",
-    "perspectivePoints": [],
-    "classNotes": [
-      "(2)\tआपः (પાણી) - શીત સ્પર્શવાળા (शीतस्पर्शवत्यः)",
-      "•\tCold touch",
-      "•\t2 પ્રકાર : નિત્ય",
-      "અનિત્ય",
-      "•\tशरीरं - वरुणलोके (વરુણ લોકમાં)",
-      "•\tTasteનું ગ્રહણ કરે - રસના - रसग्राहकं रसनं जिह्वाग्रवर्ति",
-      "•\tઇન્દ્રિયની size = બિંદુ",
-      "•\tવિષય - सरित्समुद्रादिः - નદી",
-      "સમુદ્ર",
-      "etc."
-    ]
+    "perspectivePoints": []
   },
   {
     "id": 11,
@@ -284,19 +141,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Light / Fire",
     "section": "II. DETAILED EXAMINATION OF THE NINE SUBSTANCES (DRAVYAS)",
     "realmId": "realm2",
-    "sanskrit": "उष्णस्पर्शवत्तेजः। तच्च द्विविधं नित्यमनित्यं च। नित्यं परमाणुरूपम्। अनित्यं कार्यरूपम्। पुनस्त्रिविधं शरीरेन्द्रियविषयभेदात्। शरीरमादित्यलोके प्रसिद्धम्। इन्द्रियं रूपग्राहकं चक्षुः कृष्णताराग्रवर्ति। विषयश्चतुर्विधः भौमदिव्यौदर्याकरजभेदात्। भौमं वह्न्यादिकम्। अबिन्धनं दिव्यं विद्युदादि। भुक्तस्य परिणामहेतुरौदर्यम्। आकरजं सुवर्णादि ॥११॥",
+    "sanskrit": "उष्णस्पर्शवत्तेजः।\nतच्च द्विविधम् – नित्यमनित्यं च। नित्यं परमाणुरूपम्। अनित्यं कार्यरूपम्।\nपुनस्त्रिविधं शरीरेन्द्रियविषयभेदात्।\nशरीरमादित्यलोके प्रसिद्धम्।\nइन्द्रियं रूपग्राहकं चक्षुः कृष्णताराग्रवर्ति।\nविषयश्चतुर्विधो - भौमदिव्यौदर्याकरजभेदात्।\nभौमं वह्न्यादिकम्। अबिन्धनं दिव्यं विद्युदादि।\nभुक्तस्य परिणामहेतुरौदर्यम्। आकरजं सुवर्णादि।",
     "translation": "Light/fire (tejas) is that which possesses hot touch. It is of two kinds: eternal and non-eternal. The eternal is in the form of atoms; the non-eternal is in the form of effects. Again, it is of three kinds due to the division into body, sense organ, and object. Its body is well-known to exist in the solar realm (Ādityaloka). The sense organ is the visual organ (cakṣus) that apprehends color, residing at the tip of the dark pupil. The object is of four kinds due to the division into earthly (bhauma), celestial (divya), gastric (audarya), and mineral (ākaraja). Earthly is fire and the like; celestial, having water as its fuel, is lightning and the like; gastric is the cause of digestion of eaten food; and mineral is gold and the like.",
     "perspective": "Hot touch is the defining mark of tejas (fire/light). The visual organ (cakṣus) is composed of tejas; according to Nyāya optics, subtle visual rays (nayana-raśmi) travel outward from the pupil to make physical contact (sannikarṣa) with external objects, enabling perception at a distance. Gold is classified under mineral tejas because it retains its luster and never loses weight even under extreme heat.",
-    "perspectivePoints": [],
-    "classNotes": [
-      "(3)\tતેજ",
-      "-\tभुक्तस्य - જમેલું અન્ન",
-      "↳\tજેને જ પચાવે છે",
-      "[જઠરાગ્નિ - ઉદર (પેટમાં) રહેલો અગ્નિ]",
-      "-\tआकरजं (Mines) → આકર = ખાણ,",
-      "જ = તેમાં જન્મેલું",
-      "•\tસુવર્ણ"
-    ]
+    "perspectivePoints": []
   },
   {
     "id": 12,
@@ -305,33 +153,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Air",
     "section": "II. DETAILED EXAMINATION OF THE NINE SUBSTANCES (DRAVYAS)",
     "realmId": "realm2",
-    "sanskrit": "रूपरहीतः स्पर्शवान्वायुः। स द्विविधः नित्योऽनित्यश्च। नित्यः परमाणुरूपः। अनित्यः कार्यरूपः। पुनस्त्रिविधः शरीरेन्द्रियविषयभेदात्। शरीरं वायुलोके। इन्द्रियं स्पर्शग्राहकं त्वक्सर्वशरीरवर्ति। विषयो वृक्षादिकम्पनहेतुः ॥१२॥",
+    "sanskrit": "रूपरहितस्पर्शवान् वायुः।\nस द्विविधः – नित्योऽनित्यश्च। नित्यः परमाणुरूपः। अनित्यः कार्यरूपः।\nपुनस्त्रिविधः – शरीरेन्द्रिय विषयभेदात्।\nशरीरं वायुलोके।\nइन्द्रियं स्पर्शग्राहकं त्वक् सर्वशरीरवर्ति।\nविषयो वृक्षादिकम्पनहेतुः।",
     "translation": "Air (vāyu) is devoid of color and possesses touch. It is of two kinds: eternal and non-eternal. The eternal is in the form of atoms; the non-eternal is in the form of effects. Again, it is of three kinds due to the division into body, sense organ, and object. The body exists in the realm of Vāyu. The sense organ is the tactile organ (tvak) that apprehends touch, pervading the entire body. The object is that which causes the shaking of trees and the like.",
     "perspective": "Air is defined as possessing touch while lacking color (rūpa). In early Vaiśeṣika, air was considered purely inferable (anumeya) from touch and the rustling of leaves because visual perception requires manifest color (udbhūta-rūpa); however, Navya-Nyāya holds that air is directly perceptible (pratyakṣa) through the tactile organ (tvak), as manifest touch alone suffices for tactile perception.",
-    "perspectivePoints": [],
-    "classNotes": [
-      "(4)\tवायुः",
-      "•\tશરીર - वायुलोके",
-      "-\tरूपरहित : આંખથી જોઈ ના શકો",
-      "+ स्पर्शवान् = રૂપ નામનો ગુણ નથી",
-      "ને સ્પર્શ થઈ શકે",
-      "(જેમ દૂધના એક ગ્લાસના - ભાગ",
-      "રૂપરહિત અવયવના છે; સ્પર્શ પણ,",
-      "તેજ પણ છે ...)",
-      "(જે જોયું ફક્ત એટલું દેખાતા બીજું",
-      "પ્રત્યક્ષ નહીં થાય)",
-      "*\tरूपरहितत्वम् (વાયુના ગતિમાંથી)",
-      "*\tનૈયાયિકો ચાર વસ્તુમાં પરમાણુ છે",
-      "•\tપૃથ્વી - જલ - તેજ - વાયુ",
-      "↳\tઆકાશમાં પરમાણુ નથી માનતા",
-      "•\tસ્પર્શ → त्वक्ઇન્દ્રિય (ચામડી ઉપર ...) - स्पर्शग्राहकं त्वक् सर्वशरीरवर्ति",
-      "↳\tક્યાં રહે = સમગ્ર શરીરમાં",
-      "*\tપેટમાં દુઃખે = સ્પર્શનો અનુભવ થાય છે",
-      "•\tવિષય : વૃક્ષાદિ - કંપન - હેતુ (वृक्षादिकम्पनहेतुः)",
-      "(વૃક્ષાદિ ને હિલાવવાનો હેતુ છે ...)",
-      "↳\tમાણસ ગાડીમાં હોય, તેની વાત નથી",
-      "પણ વૃક્ષ, ડાળ, ઘરનું છાપરું (Tornado)"
-    ]
+    "perspectivePoints": []
   },
   {
     "id": 13,
@@ -340,21 +165,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Vital Breath",
     "section": "II. DETAILED EXAMINATION OF THE NINE SUBSTANCES (DRAVYAS)",
     "realmId": "realm2",
-    "sanskrit": "शरीरान्तःसंचारी वयुः प्राणः। स च एकोऽप्युपाधिभेदात्प्राणापानादिसंज्ञां लभते ॥१३॥",
+    "sanskrit": "शरीरान्तःसञ्चारी वायुः प्राणः।\nस चैकोऽप्युपाधिभेदात् प्राणापानादिसंज्ञां लभते।",
     "translation": "The air circulating inside the body is vital breath (prāṇa). Though it is one, it acquires designations such as prāṇa, apāna, etc., owing to the difference in limiting adjuncts (upādhis).",
     "perspective": "Vital breath (prāṇa) is not an independent metaphysical substance (contra certain Sāṃkhya or Vedāntic interpretations), nor is it multiple substances. Nyāya applies the principle of parsimony (lāghava): it is a single internal air substance designated differently (prāṇa, apāna, vyāna, udāna, samāna) solely due to its different locations and physiological functions within the body.",
-    "perspectivePoints": [],
-    "classNotes": [
-      "•\tशरीरान्तःसंचारी वायुः प्राणः ફરે છે",
-      "•\tશરીરની અંદર જે સંચાર કરે છે",
-      "(પ્રાણ - અપાન ... વાયુના પ્રકાર છે)",
-      "•\tહાથ વગેરે ઉંચા કરીએ એ પ્રાણ (હવાનું)",
-      "or pressure (વાયુમાં દબાણ = pressure)",
-      "-\tવાયુ તો એક જ, પણ उपाधिभेदात्",
-      "•\tઉપાધિ = નિમિત્ત (જગ્યાએ - હૃદય, વગેરે;",
-      "ઉદાન = મુખ ઉપર - મગજ; અપાન =",
-      "પેટ (નાભિની નીચે ... વ્યાન = આખા શરીરે)"
-    ]
+    "perspectivePoints": []
   },
   {
     "id": 14,
@@ -363,26 +177,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Ether",
     "section": "II. DETAILED EXAMINATION OF THE NINE SUBSTANCES (DRAVYAS)",
     "realmId": "realm2",
-    "sanskrit": "शब्दगुणकमाकाशम्। तच्चैकं विभु नित्यञ्च ॥१४॥",
+    "sanskrit": "शब्दगुणकमाकाशम्। तच्चैकं विभु नित्यं च।",
     "translation": "Ether (ākāśa) is that which has sound as its quality. It is one, all-pervading (vibhu), and eternal.",
     "perspective": "Ether (ākāśa) is established purely through inference (anumāna) via the method of elimination (pariśeṣa): sound is a quality, and every quality must inhere in a substance; since sound cannot belong to the four corporeal elements, space, time, soul, or mind, a ninth substance—ākāśa—must exist as its inherent substratum. Being partless, it is eternal and all-pervading (vibhu).",
-    "perspectivePoints": [],
-    "classNotes": [
-      "(5)\tઆકાશ",
-      "•\tશબ્દ જેનો ગુણ છે તે",
-      "Ex. શબ્દ આકાશનો ભાગ,",
-      "PSMT પણ સમજવાના",
-      "•\tવ્યુત્પત્તિ કરવાની 'વત્' રીત",
-      "शब्दः यस्य गुणः",
-      "•\tतच्चैकं - એક જ",
-      "•\tविभु - સર્વવ્યાપક (All-pervading)",
-      "•\tनित्यं च (ઉત્પત્તિ",
-      "નાશ નથી)",
-      "↳\tબધે જ, બધી વસ્તુની અંદર",
-      "બહાર",
-      "•\tઆમાં અનિત્ય આકાશ છે જ નહીં",
-      "હંમેશા રહે જ છે"
-    ]
+    "perspectivePoints": []
   },
   {
     "id": 15,
@@ -391,21 +189,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Time",
     "section": "II. DETAILED EXAMINATION OF THE NINE SUBSTANCES (DRAVYAS)",
     "realmId": "realm2",
-    "sanskrit": "अतीतादिव्यवहारहेतुः कालः। स चैको विभुर्नित्यश्च ॥१५॥",
+    "sanskrit": "अतीतादिव्यवहारहेतुः कालः। स चैको विभुर्नित्यश्च।",
     "translation": "Time (kāla) is the cause of usages such as \"past,\" etc. It is one, all-pervading, and eternal.",
     "perspective": "Time (kāla) is an objective, unified reality inferred from universal temporal judgments such as \"past,\" \"present,\" \"future,\" \"simultaneous,\" and \"slow.\" In Nyāya cosmology, time serves as a general instrumental cause (sādhāraṇa-nimitta-kāraṇa) for every produced effect in the universe, yet it remains one and indivisible; divisions like hours or years arise only through external limiting adjuncts (upādhis) like solar motion.",
-    "perspectivePoints": [],
-    "classNotes": [
-      "(6)\tकालः",
-      "•\tઅતીત વગેરે વ્યવહારનો હેતુ (કારણ)",
-      "(થઈ ગયું, થાય છે, થશે ...)",
-      "•\tક્રિયા અલગ વસ્તુ, પણ સમયનો નિર્દેશ",
-      "•\tએક જ છે",
-      "(ઉપાધિ બદલાય એટલે નામ બદલે વગેરે",
-      "ભૂતકાળ, વર્તમાન આદિ)",
-      "•\tविभु - એક વ્યાપક ⎫ Time is one,",
-      "•\tनित्यं च ⎭ different tenses ..."
-    ]
+    "perspectivePoints": []
   },
   {
     "id": 16,
@@ -414,19 +201,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Space / Direction",
     "section": "II. DETAILED EXAMINATION OF THE NINE SUBSTANCES (DRAVYAS)",
     "realmId": "realm2",
-    "sanskrit": "प्राच्यादिव्यवहारहेतुर्दिक्। सा चैका विभ्वी नित्या च ॥१६॥",
+    "sanskrit": "प्राच्यादिव्यवहारहेतुर्दिक्। सा चैका नित्या विभ्वी च।",
     "translation": "Space (dik) is the cause of usages such as \"east,\" etc. It is one, all-pervading, and eternal.",
     "perspective": "Space (dik) is inferred as the objective ground for directional judgments such as \"east,\" \"west,\" \"far,\" and \"near.\" Like time, space is a single, all-pervading, eternal substance and a universal efficient cause of all spatial effects; the ten conventional directions are merely conceptual divisions imposed by the sun’s relative positions.",
-    "perspectivePoints": [],
-    "classNotes": [
-      "(7)\tदिक् - Directions",
-      "•\tप्राच्यादि(East) - પૂર્વ દિશા (સૂર્ય ઉગે) ... આદિ",
-      "व्यवहारहेतु કારણ",
-      "•\tએક જ છે (ઉપાધિ ભેદથી ભેદ)",
-      "•\tप्राची - प्रतीचि (પશ્ચિમ) अवाचि - દક્ષિણ,",
-      "-\tविभु",
-      "•\tनित्या"
-    ]
+    "perspectivePoints": []
   },
   {
     "id": 17,
@@ -435,24 +213,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Soul / Self",
     "section": "II. DETAILED EXAMINATION OF THE NINE SUBSTANCES (DRAVYAS)",
     "realmId": "realm2",
-    "sanskrit": "ज्ञानाऽधिकरणमात्मा। स द्विविधः परमात्मा जीवात्मा च। तत्रेश्वरः सर्वज्ञः परमात्मैक एव। जीवात्मा प्रतिशरीरं भिन्नो विभुर्नित्यश्च ॥१७॥",
+    "sanskrit": "ज्ञानाऽधिकरणमात्मा। स द्विविधः – जीवात्मा परमात्मा चेति।\nतत्रेश्वरः सर्वज्ञः परमात्मा एक एव।\nजीवस्तु प्रतिशरीरं भिन्नो विभुर्नित्यश्च।",
     "translation": "The soul/self (ātman) is the substratum of cognition. It is of two kinds: the Supreme Soul (Paramātman) and the individual soul (Jīvātman). Of these, the omniscient Lord (Īśvara) is the Supreme Soul, who is only one. The individual soul is distinct in each body, all-pervading, and eternal.",
     "perspective": "The Soul (Ātman) is the fundamental locus of consciousness (jñānādhikaraṇa). Nyāya rejects both the Cārvāka view (that consciousness is a byproduct of the body) and the Advaita view (that the Soul is pure consciousness); in Nyāya, consciousness is an adventitious quality (āgantuka-guṇa) that arises in the Soul through mind-sense-object contact. Īśvara (the Supreme Soul) is proved via cosmological inference as the omniscient Creator (nimitta-kāraṇa) who combines atoms according to the karma of individual souls (Jīvātmans), which are infinite in number and all-pervading.",
-    "perspectivePoints": [],
-    "classNotes": [
-      "(8)\tઆત્મા - જ્ઞાનનું અધિકરણ (જેમાં રહે છે) - ज्ञानाधिकरणम्",
-      "↳\tજ્ઞાનના આધાર (જ્ઞાન ક્યાંક રહેતું)",
-      "(જેનાથી ક્યારેય જુદું પડે નહીં)",
-      "→\tજેના વડે જ્ઞાન કરે (Awareness, consciousness)",
-      "•\tબે પ્રકારના આત્મા (1) જીવાત્મા (અનંત) (2) પરમાત્મા (1 - સર્વજ્ઞ - ઈશ્વર)",
-      "↳\tનૈયાયિકો આસ્તિક છે તે સ્પષ્ટ થાય",
-      "(ભગવાન સિવાય 4 પ્રકારના આત્મા)",
-      "•\tतत्र ईश्वरः - બધાનું શાસન કરે છે",
-      "•\tજીવાત્મા → એ પરમાત્માથી જુદુ પડે",
-      "•\tપ્રત્યેક શરીરમાં ભિન્ન - અનેક છે",
-      "•\t(નૈયાયિકો) विभु માને - પરમાત્મા + આત્મા",
-      "•\tનિત્ય"
-    ]
+    "perspectivePoints": []
   },
   {
     "id": 18,
@@ -461,26 +225,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Mind",
     "section": "II. DETAILED EXAMINATION OF THE NINE SUBSTANCES (DRAVYAS)",
     "realmId": "realm2",
-    "sanskrit": "सुखाद्युपलब्धिसाधनमिन्द्रियं मनः। तच्च प्रत्यात्मनियतत्वादनन्तं परमाणुरूपं नित्यं च ॥१८॥",
+    "sanskrit": "सुखाद्युपलब्धिसाधनमिन्द्रियं मनः। तच्च प्रत्यात्मनियतत्वादनन्तं परमाणुरूपं नित्यं च।",
     "translation": "Mind (manas) is the internal sense organ that serves as the instrument for the perception of pleasure and the like. Because it is fixed to each individual soul, it is infinite in number, atomic in form, and eternal.",
     "perspective": "Mind (manas) is an internal sense organ (antarindriya), not the conscious self itself. Its atomic (aṇu) size is proved by a classic Nyāya inference: even when all five external senses are in contact with objects simultaneously, cognitions arise sequentially, never simultaneously (yugapajjñānānutpatti). Because an atomic mind can connect with only one sense organ at a single instant, it acts as the bottleneck regulating attention.",
-    "perspectivePoints": [],
-    "classNotes": [
-      "(9)\tमनांसि",
-      "-\tસુખાદિની ઉપલબ્ધિ - એ જેનાથી થાય",
-      "(સુખ-દુઃખ) (અનુભવ) એવી ઇન્દ્રિય મન છે",
-      "-\tતે પ્રત્યેક આત્મા [સાથે] નિયમિત જોડાયેલું છે",
-      "नियत = નિયમથી (प्रत्यात्मनियतत्वात्)",
-      "↳\tદરેક આત્મા પાસે મન હોય જ",
-      "= મન → અનંત , નિત્ય",
-      "*\t'त्वात्' - હેતુ પંચમી",
-      "-\tSize : પરમાણુ રૂપ (No particles)",
-      "(Can only do one at a time સાંભળવું",
-      "જોવું - પણ મનની ગતિ એટલી વધુ",
-      "કે એવો અનુભવ થાય કે બંને સાથે કરી રહ્યું)",
-      "[ 10 ઇન્દ્રિયો [કરણ - External source organ",
-      "4 અંતઃકરણ - Internal source organ ]"
-    ]
+    "perspectivePoints": []
   },
   {
     "id": 19,
@@ -489,55 +237,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Color",
     "section": "III. DETAILED EXAMINATION OF THE TWENTY-FOUR QUALITIES (GUṆAS)",
     "realmId": "realm3",
-    "sanskrit": "चक्षुर्मात्रग्राह्यो गुणो रूपम्। तच्च शुक्लनीलपीतरक्तहरितकपिशचिन्न भेदात्सप्तविधम्। पृथिवीजलतेजोवृत्ति। तत्र पृथिव्यां सप्तविधम्। अभास्वरशुक्लं जले। भास्वरशुक्लं तेजसि ॥१९॥",
+    "sanskrit": "चक्षुर्मात्रग्राह्यो गुणो रूपम्।\nतच्च शुक्लनीलपीतरक्तहरितकपिशचित्रभेदात् सप्तविधम्।\nपृथिवीजलतेजोवृत्ति।\nतत्र पृथिव्यां सप्तविधम्।\nअभास्वरशुक्लं जले।\nभास्वरशुक्लं तेजसि।",
     "translation": "Color (rūpa) is the quality apprehended solely by the visual organ. It is of seven kinds due to the division into white, blue, yellow, red, green, brown, and variegated (citra). It resides in earth, water, and light/fire. Among them, it is of all seven kinds in earth; non-luminous white in water; and luminous white in light/fire.",
     "perspective": "Color (rūpa) is defined by its exclusive perceptibility through the eye, excluding qualities like number or dimension which are grasped by both sight and touch. In Nyāya aesthetics and ontology, variegated color (citra-rūpa)—such as on a peacock feather or a woven tapestry —is treated as a distinct, single seventh color inhering in the composite whole (avayavī), rather than a mere collection of parts.",
-    "perspectivePoints": [],
-    "classNotes": [
-      "→\tગુણ (લક્ષણ ગ્રન્થ)",
-      "1\tકેવળ(માત્ર) ચક્ષુથી જ ગ્રહણ થઈ શકે = રૂપ",
-      "•\tમાત્ર પદ ના વાપરો તો સંખ્યા",
-      "પરત્વ",
-      "અપરત્વ પણ ... (સંખ્યા ચક્ષુ ગ્રાહ્ય છે, પણ માત્ર ✗ - સ્પર્શથી પણ ...)",
-      "-\tલક્ષણના 3 દોષ છે (ટીકામાં આવશે)",
-      "(1)\tअतिव्याप्तिः - अलक्ष्ये लक्षणस्य वर्तनम्",
-      "↳\tજેની વાત નથી કરતા, તેમાં લક્ષણ જાય",
-      "(2)\tअव्याप्तिः - लक्ष्यैकदेशावृत्तित्वम् अव्याप्तिः",
-      "•\tલક્ષ્યનાં લક્ષણ એક દેશમાં ના રહેતું હોય (i.e. yellow cow)",
-      "(3)\tअसंभवः - ક્યાંય જ નહીં, એકેયમાં (બંને હાથ) - लक्ष्यमात्रावृत्तित्वम् असंभवः (i.e. cow)",
-      "[લક્ષણનું લક્ષણ શું]",
-      "एतद्दूषणत्रयरहितधर्मो लक्षणम्",
-      "↳\tજવાબ",
-      "-\tઅતિવ્યાપ્તિ ના થાય એટલે માત્ર પદ",
-      "-\tकपिलत्वं गोः लक्षणम्",
-      "(1)\tપીળા પદાર્થમાં જાય : અતિવ્યાપ્તિ",
-      "(2)\tપીળા ગાય સિવાય, સફેદ ગાય =",
-      "અવ્યાપ્તિ = લક્ષણ પૂરી વ્યાપતી",
-      "-\tएकशफवत्त्वं गोः लक्षणम्",
-      "•\tજેને એક ખરી (Cloven hoof) હોય.",
-      "↳\tતો બધા ગાયને બે હોય, એક ✗",
-      "= એકેય ગાયમાં ના મળે",
-      "(અસંભવ = लक्ष्यमात्रावृत्तित्वम् →",
-      "सकललक्ष्येषु च न वर्तते)",
-      "અતિવ્યાપ્તિ માટે",
-      "शृङ्गित्वं गोः लक्षणम्",
-      "•\tશિંગડા હોય તે ગાય",
-      "↳\tપણ ભેંસ આદિમાં પણ મળે",
-      "*\tજે ઇન્દ્રિયથી ગુણનું ગ્રહણ, એ જ ઇ.થી અભાવનું પણ ગ્રહણ થાય",
-      "જો લક્ષણમાં ગુણપદ ના હોય તો રૂપાભાવમાં અતિવ્યાપ્તિ થાય",
-      "*\tગુણ શબ્દ કેમ?",
-      "•\tचक्षुर्मात्रग्राह्यो गुणः रूपम् — તો અભાવ પણ ગ્રહણ થઈ શકે; (અભાવ ભિન્ન પદાર્થ છે)",
-      "•\tअभावे अतिव्याप्तिः।",
-      "↳\tસંસ્કૃત નિયમ : Screenshot : यो गुणो येन इन्द्रियेण गृह्यते, तस्य अभावः अपि तेन इन्द्रियेण गृह्यते।",
-      "☐\t7 પ્રકારના રૂપ (Colors)",
-      "•\tશુક્લ, નીલ, પીત, રક્ત, હરિત, કપિશ, ચિત્ર",
-      "•\tત્રણમાં જ રહે : પૃથ્વી - જલ - તેજ (पृथिवीजलतेजोवृत्तिः)",
-      "•\tપૃથ્વીમાં 7 ; જલમાં off-white (non-luminous) - अभास्वरशुक्लं,",
-      "તેજમાં luminous-white - भास्वरशुक्लं",
-      "•\tજલનું શુદ્ધ રૂપ white",
-      "दृष्टान्त रूपगुणः चक्षुरिन्द्रियेण गृह्यते।",
-      "अतः रूपस्य अभावः अपि चक्षुरिन्द्रियेण गृह्यते।"
-    ]
+    "perspectivePoints": []
   },
   {
     "id": 20,
@@ -546,16 +249,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Taste",
     "section": "III. DETAILED EXAMINATION OF THE TWENTY-FOUR QUALITIES (GUṆAS)",
     "realmId": "realm3",
-    "sanskrit": "रसनग्राह्यो गुणो रसः। स च मधुराऽम्ललवणकटुकषायतिक्तभेदात् षड्विधः। पृथिवीजलवृत्तिः। तत्र पृथिव्यां षड्विधः। जले मधुर एव ॥२०॥",
+    "sanskrit": "रसनाग्राह्यो गुणो रसः।\nस च मधुराऽम्ललवणकटुकषायतिक्तभेदात् षड्विधः।\nपृथिवीजलवृत्तिः।\nतत्र पृथिव्यां षड्विधः। जले मधुर एव।",
     "translation": "Taste (rasa) is the quality apprehended by the gustatory organ. It is of six kinds due to the division into sweet, sour, saline, pungent, astringent, and bitter. It resides in earth and water. Among them, it is of all six kinds in earth, and only sweet in water.",
     "perspective": "Taste (rasa) is strictly defined as the quality apprehended solely by the gustatory sense (rasana). According to Nyāya chemistry, pure water inherently possesses only a sweet taste; when water tastes sour (like lemon juice) or salty (like seawater), it is due to the admixture of minute earthy particles (pārthiva-avayavas).",
-    "perspectivePoints": [],
-    "classNotes": [
-      "→\tરસ = રસનાથી જે ગ્રહાય",
-      "रसनग्राह्यः (ગ્રહણ કરવા યોગ્ય)",
-      "•\t(સ્વાદ) 6 પ્રકાર : મધુર, અમ્લ(ખાટું), લવણ(ખારું), કટુ(કડવું), કષાય(તૂરો), તિક્ત(તીખું)",
-      "•\tક્યાં રહે? पृथिवीजलवृत्तिः (1) પૃથ્વી (6 રસ), (2) જલ (મધુર જ)"
-    ]
+    "perspectivePoints": []
   },
   {
     "id": 21,
@@ -564,16 +261,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Smell",
     "section": "III. DETAILED EXAMINATION OF THE TWENTY-FOUR QUALITIES (GUṆAS)",
     "realmId": "realm3",
-    "sanskrit": "घ्राणग्राह्यो गुणो गन्धः। स द्विविधः सुरभिरसुरभिश्च। पृथिवीमात्रवृत्तिः ॥२१॥",
+    "sanskrit": "घ्राणग्राह्यो गुणो गन्धः।\nस द्विविधः – सुरभिरसुरभिश्च।\nपृथिवीमात्रवृत्तिः।",
     "translation": "Smell (gandha) is the quality apprehended by the olfactory organ. It is of two kinds: fragrant and non-fragrant (foul). It resides solely in earth.",
     "perspective": "Smell (gandha) is the exclusive differentiating quality (vyāvartaka-dharma) of earth. When we smell fragrance in water or air, Nyāya explains it as a perceptual illusion or association caused by microscopic earthy particles suspended in the water or carried by the wind.",
-    "perspectivePoints": [],
-    "classNotes": [
-      "→\tगन्धः - घ्राणेन ग्राह्यः",
-      "•\t2 પ્રકાર : સુગંધ",
-      "દુર્ગંધ",
-      "•\tપૃથ્વીમાં જ રહે"
-    ]
+    "perspectivePoints": []
   },
   {
     "id": 22,
@@ -582,26 +273,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Touch",
     "section": "III. DETAILED EXAMINATION OF THE TWENTY-FOUR QUALITIES (GUṆAS)",
     "realmId": "realm3",
-    "sanskrit": "त्वगिन्द्रियमात्रग्राह्यो गुणः स्पर्शः। स च त्रिविधः शीतोष्णानुष्णाऽशीतभेदात्। पृथिव्यप्तेजोवायुवृत्तिः। तत्र शीतो जले। उष्णस्तेजसि। अनुष्णाऽशीतः पृथिवीवाय्वोः ॥२२॥",
+    "sanskrit": "त्वगिन्द्रियमात्रग्राह्यो गुणः स्पर्शः।\nस च त्रिविधः – शीतोष्णानुष्णाऽशीतभेदात्।\nपृथिव्यप्तेजोवायुवृत्तिः।\nतत्र शीतो जले, उष्णस्तेजसि, अनुष्णाऽशीतः पृथिवीवाय्वोः।",
     "translation": "Touch (sparśa) is the quality apprehended solely by the tactile organ. It is of three kinds due to the division into cool, hot, and neither-hot-nor-cool (anuṣṇāśīta). It resides in earth, water, light/fire, and air. Among them, cool is in water; hot is in light/fire; and neither-hot-nor-cool is in earth and air.",
     "perspective": "Touch (sparśa) is defined as the quality grasped exclusively by the tactile sense (tvak), which rules out qualities like conjunction or separation that are also perceived by touch alongside sight. The tactile sensation of lukewarm water is explained by Nyāya as a combination of water’s inherent cool touch and the hot touch of infused fire particles (tejas).",
-    "perspectivePoints": [],
-    "classNotes": [
-      "→\tत्वगिन्द्रियमात्रग्राह्यो गुणः स्पर्शः - કેવળ ત્વક્ ઇન્દ્રિયથી ગ્રહણ થાય",
-      "↳\tમાત્ર વિના સંખ્યા પણ ગ્રાહ્ય (સ્પર્શ)",
-      "↳\tગુણ ના હોય તો [નિયમ]",
-      "•\tસ્પર્શ પ્રકાર : शीतः, उष्णः, अनुष्णाशीतः (Warm) not hot",
-      "not cold",
-      "•\tક્યાં રહે :- પૃથ્વી, જલ, તેજ, વાયુમાં",
-      "•\tજલમાં શીત, ઉષ્ણ તેજમાં",
-      "•\tઅનુ... પૃથ્વી",
-      "વાયુમાં",
-      "*\tબાકી પૃથ્વી",
-      "વાયુ ઠંડુ",
-      "ગરમ લાગે",
-      "એ જલ",
-      "તેજના યોગને લીધે"
-    ]
+    "perspectivePoints": []
   },
   {
     "id": 23,
@@ -610,11 +285,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Heat-Produced vs. Eternal Atomic Qualities",
     "section": "III. DETAILED EXAMINATION OF THE TWENTY-FOUR QUALITIES (GUṆAS)",
     "realmId": "realm3",
-    "sanskrit": "रूपादिचतुष्टयं पृथिव्यां पाकजमनित्यं च। अन्यत्र अपाकजं नित्यमनित्यं च। नित्यगतं नित्यम्। अनित्यगतमनित्यम् ॥२३॥",
+    "sanskrit": "रूपादिचतुष्टयं पृथिव्यां पाकजमनित्यं च।\nअन्यत्राऽपाकजं नित्यमनित्यं च। नित्यगतं नित्यम्। अनित्यगतमनित्यम्।",
     "translation": "The tetrad beginning with color (color, taste, smell, and touch) in earth is produced by heat/baking (pākaja) and is non-eternal. Elsewhere (in water, fire, and air), it is not produced by heat (apākaja) and is both eternal and non-eternal: what inheres in eternal things (atoms) is eternal, and what inheres in non-eternal things (composite products) is non-eternal.",
     "perspective": "This verse presents the Nyāya doctrine of chemical transformation (Pīlupākavāda). When an unbaked clay pot is fired in a kiln, heat (tejas) destroys the old composite pot down to its individual atoms (pīlu), alters the black color of each atom to red, and recombines them into a baked red pot. Thus, in earth, color, taste, smell, and touch are non-eternal even in atoms, whereas in water, fire, and air, atomic qualities remain eternal.",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 24,
@@ -623,11 +297,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Number",
     "section": "III. DETAILED EXAMINATION OF THE TWENTY-FOUR QUALITIES (GUṆAS)",
     "realmId": "realm3",
-    "sanskrit": "एकत्वादिव्यवहारहेतुः संख्या। सा नवद्रव्यवृत्तिः एकत्वादिपरार्धपर्यन्ता। एकत्वं नित्यमनित्यं च। नित्यगतं नित्यम्। अनित्यगतमनित्यम्। द्वित्वादिकं तु सर्वत्राऽनित्यमेव ॥२४॥",
+    "sanskrit": "एकत्वादिव्यवहारहेतुः सङ्ख्या।\nसा नवद्रव्यवृत्तिः, एकत्वादिपरार्धपर्यन्ता।\nएकत्वं नित्यमनित्यं च। नित्यगतं नित्यम्। अनित्यगतमनित्यम्।\nद्वित्वादिकं तु सर्वत्राऽनित्यमेव।",
     "translation": "Number (saṃkhyā) is the cause of usages such as \"oneness,\" etc. It resides in all nine substances and extends from unity (ekatva) up to parārdha (1017). Unity is both eternal and non-eternal: that residing in eternal things is eternal, and that residing in non-eternal things is non-eternal. Duality (dvitva) and higher numbers, however, are everywhere non-eternal.",
     "perspective": "Nyāya holds that numbers are objective qualities inhering in substances, not mere subjective mental labels. While \"oneness\" (ekatva) is an intrinsic, eternal quality of eternal substances like atoms and souls, higher numbers like duality (dvitva) are produced by a subjective cognitive act of the observer called apekṣābuddhi (enumerative cognition: \"this is one, and this is one\") and vanish as soon as that cognition ceases.",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 25,
@@ -636,11 +309,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Dimension",
     "section": "III. DETAILED EXAMINATION OF THE TWENTY-FOUR QUALITIES (GUṆAS)",
     "realmId": "realm3",
-    "sanskrit": "मानव्यवहाराऽसाधारणकारणं परिमाणम्। नवद्रव्यवृत्तिः। तच्चतुर्विधम्। अनु महद्दीर्घं हृस्वं चेति ॥२५॥",
+    "sanskrit": "मानव्यवहाराऽसाधारणं कारणं परिमाणम्। नवद्रव्यवृत्ति।\nतच्चतुर्विधम् – अणु महद् दीर्धं ह्रस्वं चेति।",
     "translation": "Dimension (parimāṇa) is the special (uncommon) cause of the usage of measurement. It resides in all nine substances. It is of four kinds: atomic/minute (aṇu), large/great (mahat), long (dīrgha), and short (hrasva).",
     "perspective": "Dimension (parimāṇa) is the objective basis for measurements of size and length. In Nyāya atomism, eternal atoms (paramāṇus) possess infinitesimal dimension (pārimāṇḍalya / aṇu), whereas all-pervading substances (ākāśa, kāla, dik, ātman) possess infinite magnitude (parama-mahat). When two infinitesimal atoms combine to form a dyad (dvyaṇuka), the resulting dimension is still minute; macroscopic size (mahat) emerges only at the triad (tryaṇuka) stage due to the plurality (bahutva) of its constituent parts.",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 26,
@@ -649,11 +321,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Separateness",
     "section": "III. DETAILED EXAMINATION OF THE TWENTY-FOUR QUALITIES (GUṆAS)",
     "realmId": "realm3",
-    "sanskrit": "पृथग्व्यवहाराऽसाधारणकारणं पृथक्त्वम्। सर्वद्रव्यवृत्तिः ॥२६॥",
+    "sanskrit": "पृथग्व्यवहाराऽसाधारणं कारणं पृथक्त्वम्। सर्वद्रव्यवृत्ति।",
     "translation": "Separateness (pṛthaktva) is the special cause of the usage \"separate.\" It resides in all substances.",
     "perspective": "Separateness (pṛthaktva) is an objective quality that grounds judgments like \"this pot is separate from that cloth.\" Nyāya carefully distinguishes pṛthaktva (a positive quality) from anyonyābhāva (mutual non-existence, \"a pot is not a cloth\"): anyonyābhāva denies identity, whereas pṛthaktva affirms spatial/numerical distinctness as a positive attribute.",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 27,
@@ -662,11 +333,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Conjunction",
     "section": "III. DETAILED EXAMINATION OF THE TWENTY-FOUR QUALITIES (GUṆAS)",
     "realmId": "realm3",
-    "sanskrit": "संयुक्तव्यवहारहेतुः संयोगः। सर्वद्रव्यवृत्तिः ॥२७॥",
+    "sanskrit": "संयुक्तव्यवहारहेतुः संयोगः। सर्वद्रव्यवृत्तिः।",
     "translation": "Conjunction (saṃyoga) is the cause of the usage \"conjoined.\" It resides in all substances.",
     "perspective": "Conjunction (saṃyoga) is an external, temporary relation (classified as a quality) between two previously separate substances that come into contact. Unlike inherence (samavāya), which binds inseparable entities, conjunction is non-pervasive (avyāpyavṛtti—a monkey sits on a branch, not on the entire tree) and is destroyed by disjunction.",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 28,
@@ -675,11 +345,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Disjunction",
     "section": "III. DETAILED EXAMINATION OF THE TWENTY-FOUR QUALITIES (GUṆAS)",
     "realmId": "realm3",
-    "sanskrit": "संयोगनाशको गुणो विभागः। सर्वद्रव्यवृत्तिः ॥२८॥",
+    "sanskrit": "संयोगनाशको गुणो विभागः। सर्वद्रव्यवृत्तिः।",
     "translation": "Disjunction (vibhāga) is the quality that destroys conjunction. It resides in all substances.",
     "perspective": "Disjunction (vibhāga) is not merely the absence of conjunction; Nyāya posits it as a positive quality produced by motion (karma) that actively terminates an existing conjunction between two substances before they separate in space.",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 29,
@@ -688,11 +357,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Remoteness & Proximity",
     "section": "III. DETAILED EXAMINATION OF THE TWENTY-FOUR QUALITIES (GUṆAS)",
     "realmId": "realm3",
-    "sanskrit": "पराऽपरव्यवहाराऽसाधारणकारणे परत्वाऽपरत्वे। पृथिव्यादिचतुष्टय मनोवृत्तिनी। ते द्विविधे दिक्कृते कालकृते च। दूरस्ते दिक्कृतं परत्वम्। समीपस्थे दिक्कृतमपरत्वम्। ज्येष्ठे कालकृतं परत्वम्। कनिष्ठे कालकृतमपरत्वम् ॥२९॥",
+    "sanskrit": "पराऽपरव्यवहाराऽसाधारणकारणे परत्वाऽपरत्वे।\nपृथिव्यादिचतुष्टयमनोवृत्तिनी।\nते द्विविधे – दिक्कृते कालकृते च।\nदूरस्थे दिक्कृतं परत्वम्। समीपस्थे दिक्कृतमपरत्वम्।\nज्येष्ठे कालकृतं परत्वम्। कनिष्ठे कालकृतमपरत्वम्।",
     "translation": "Remoteness (paratva) and proximity (aparatva) are the special causes of the usages \"remote\" and \"proximate.\" They reside in the four substances beginning with earth (earth, water, fire, air) and in the mind. Each is of two kinds: spatial (dikkṛta) and temporal (kālakṛta). Spatial remoteness belongs to what is situated at a distance; spatial proximity belongs to what is situated nearby. Temporal remoteness belongs to the older; temporal proximity belongs to the younger.",
     "perspective": "Remoteness (paratva) and proximity (aparatva) are objective qualities generated in finite substances through the medium of Space (dik) or Time (kāla), aided by the observer's comparative cognition (apekṣābuddhi). They reside only in the four corporeal elements and the mind because all-pervading substances cannot be \"far\" or \"near.\"",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 30,
@@ -701,11 +369,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Heaviness",
     "section": "III. DETAILED EXAMINATION OF THE TWENTY-FOUR QUALITIES (GUṆAS)",
     "realmId": "realm3",
-    "sanskrit": "आद्यपतनाऽसमवायिकारणं गुरुत्वम्। पृथिवीजलवृत्ति ॥३०॥",
+    "sanskrit": "आद्यपतनाऽसमवायिकारणं गुरुत्वम्। पृथिवीजलवृत्ति।",
     "translation": "Heaviness (gurutva) is the non-inherent cause (asamavāyikāraṇa) of the initial falling motion. It resides in earth and water.",
     "perspective": "Heaviness (gurutva) is an imperceptible (atīndriya) quality inferred from the downward fall of objects. In Nyāya mechanics, heaviness causes only the first instant of falling (ādyapatana); the subsequent accelerated instants of falling are caused by the momentum (vega) generated by that initial fall.",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 31,
@@ -714,11 +381,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Fluidity",
     "section": "III. DETAILED EXAMINATION OF THE TWENTY-FOUR QUALITIES (GUṆAS)",
     "realmId": "realm3",
-    "sanskrit": "आद्यस्यन्दनाऽसमवायिकारणं द्रवत्वम्। पृथिव्यप्तेजोवृत्ति। तद्द्विविधं सांसिद्धिकं नैमित्तिकं च। सांसिद्धिकं जले। नैमित्तिकं पृथिवीतेजसोः। पृथिव्यां घृतादावग्नि संयोगजं द्रवत्वम्। तेजसि सुवर्णादौ ॥३१॥",
+    "sanskrit": "आद्यस्यन्दनाऽसमवायिकारणं द्रवत्वम्। पृथिव्यप्तेजोवृत्ति।\nतद् द्विविधं-सांसिद्धिकं नैमित्तिकं च।\nसांसिद्धिकं जले, नैमित्तिकं पृथिवीतेजसोः।\nपृथिव्यां घृतादावग्निसंयोगजं द्रवत्वं, तेजसि सुवर्णादौ।",
     "translation": "Fluidity (dravatva) is the non-inherent cause of initial flowing. It resides in earth, water, and light/fire. It is of two kinds: natural (sāṃsiddhika) and induced (naimittika). Natural fluidity resides in water; induced fluidity resides in earth and light/fire. In earth, fluidity arises in clarified butter (ghṛta) and the like through conjunction with fire; in light/fire, it arises in gold and the like.",
     "perspective": "Fluidity (dravatva) explains the physical phenomenon of flowing (syandana). Like heaviness, it acts as the non-inherent cause (asamavāyikāraṇa) of the very first moment of flow, while momentum (vega) sustains continuous flow. Distinguishing natural (sāṃsiddhika) from heat-induced (naimittika) fluidity allows Nyāya to explain phase transitions (melting of ghee or gold) without abandoning the permanence of elemental natures.",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 32,
@@ -727,11 +393,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Viscidity",
     "section": "III. DETAILED EXAMINATION OF THE TWENTY-FOUR QUALITIES (GUṆAS)",
     "realmId": "realm3",
-    "sanskrit": "चूर्णादिपिण्डीभावहेतुर्गुणः स्नेहः। जलमात्रवृत्तिः ॥३२॥",
+    "sanskrit": "चूर्णादिपिण्डीभावहेतुर्गुणः स्नेहः। जलमात्रवृत्तिः।",
     "translation": "Viscidity (sneha) is the quality that causes powders and the like to cohere into a lump. It resides solely in water.",
     "perspective": "Viscidity (sneha) is the cohesive quality unique to water that binds dry particles (like flour or dust) into a solid lump. When oil or ghee binds flour, Nyāya infers the presence of subtle water particles (ap-avayavas) within the oil as the actual cause of cohesion.",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 33,
@@ -740,11 +405,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Sound",
     "section": "III. DETAILED EXAMINATION OF THE TWENTY-FOUR QUALITIES (GUṆAS)",
     "realmId": "realm3",
-    "sanskrit": "श्रोत्रग्राह्यो गुणः शब्दः आकाशमात्रवृत्तिः। स द्विविधः ध्वन्यात्मकः वर्णात्मकश्च। तत्र ध्वन्यात्मकः भेर्यादौ। वर्णात्मकः संस्कृतभाषादिरूपः ॥३३॥",
+    "sanskrit": "श्रोत्रग्राह्यो गुणः शब्दः। आकाशमात्रवृत्तिः।\nस द्विविधः – ध्वन्यात्मको वर्णात्मकश्च।\nतत्र ध्वन्यात्मको भेर्यादौ।\nवर्णात्मकः संस्कृतभाषादिरूपः।",
     "translation": "Sound (śabda) is the quality apprehended by the auditory organ, residing solely in ether. It is of two kinds: inarticulate noise (dhvanyātmaka) and articulate letters (varṇātmaka). Of these, the inarticulate is in drums and the like, while the articulate is in the form of the Sanskrit language and the like.",
     "perspective": "Sound (śabda) is a momentary quality inhering in ether (ākāśa), propagated through the air in concentric waves (like ripples in water—vīcitaraṅganyāya) until it reaches the ether enclosed within the ear-cavity (śrotra). Crucially, Nyāya opposes the Mīmāṃsā doctrine of the eternity of phonemes (varṇas): for Nyāya, all sounds, including Vedic syllables, are produced and non-eternal, though their validity rests on the infallibility of their speaker (Īśvara).",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 34,
@@ -753,11 +417,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Cognition: Smṛti, Pramā & Apramā",
     "section": "IV. NYĀYA EPISTEMOLOGY: COGNITION (BUDDHI) & THE FOUR PRAMĀṆAS",
     "realmId": "realm4",
-    "sanskrit": "सर्वव्यवहारहेतुर्गुणो बुद्धिर्ज्ञानम्। सा द्विविधा स्मृतिरनुभवश्च। संस्कारमात्रजन्यं ज्ञानं स्मृतिः।\nतद्भिन्नं ज्ञानमनुभवः। स द्विविधः यथार्थोऽयथार्थश्च। तद्वति तत्प्रकारकोऽनुभवो यथार्थः।\nयथा रजते इदं रजतमिति ज्ञानम्। सैव प्रमेत्युच्यते।\nतदभाववति तत्प्रकारकोऽनुभवोऽयथार्थः। यथा शुक्ताविदंरजतमिति ज्ञानम्। सैव अप्रमेत्युच्यते ॥३४॥",
+    "sanskrit": "सर्वव्यवहारहेतुर्गुणो बुद्धिर्ज्ञानम्।\nसा द्विविधा - स्मृतिरनुभवश्च।\nसंस्कारमात्रजन्यं ज्ञानं स्मृतिः।\nतद्भिन्नं ज्ञानमनुभवः। स द्विविधः - यथार्थोऽयथार्थश्च।\nतद्वति तत्प्रकारकोऽनुभवो यथार्थः।\nयथा रजते इदं रजतमिति ज्ञानम्। सैव प्रमेत्युच्यते।\nतदभाववति तत्प्रकारकोऽनुभवोऽयथार्थः।\nयथा शुक्ताविदं रजतमिति ज्ञानम्। सैवाऽप्रमेत्युच्यते।",
     "translation": "Cognition/intellect (buddhi or jñāna) is the quality that is the cause of all worldly communication/activity. It is of two kinds: memory (smṛti) and apprehension/experience (anubhava). Cognition produced solely by a latent impression (saṃskāra) is memory. Cognition distinct from that is apprehension. Apprehension is of two kinds: valid (yathārtha) and invalid (ayathārtha). Apprehension that has a qualifier (prakāra) pertaining to something that actually possesses that qualifier is valid—for example, the cognition \"this is silver\" in respect of actual silver. That itself is called valid knowledge (pramā). Apprehension that has a qualifier pertaining to something that lacks that qualifier is invalid—for example, the cognition \"this is silver\" in respect of mother-of-pearl (śukti). That itself is called invalid knowledge (apramā).",
     "perspective": "This verse contains the foundational definition of truth in Nyāya epistemology (Correspondence Theory of Truth). Cognition (buddhi) is divided into memory (smṛti) and direct apprehension (anubhava). Valid apprehension (pramā) is defined with extreme logical precision: tadvati tatprakāraka—a cognition whose qualifier/predicate (prakāra, e.g., \"silverness\") actually resides in the qualificand/subject (viśeṣya, e.g., \"this object\"). Conversely, error (apramā / anyathākhyāti) occurs when a real qualifier (\"silverness\" recalled from memory) is misattributed to a substratum that lacks it (mother-of-pearl).",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 35,
@@ -766,11 +429,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Four Means of Valid Knowledge",
     "section": "IV. NYĀYA EPISTEMOLOGY: COGNITION (BUDDHI) & THE FOUR PRAMĀṆAS",
     "realmId": "realm4",
-    "sanskrit": "यथार्थाऽनुभवश्चतुर्विधः प्रत्यक्षाऽनुमित्युपमितिशाब्दभेदात्। तत्करणमपि चतुर्विधं प्रत्यक्षाऽनुमानोपमानशब्दाभेदात् ॥३५॥",
+    "sanskrit": "यथार्थाऽनुभवश्चतुर्विधः – प्रत्यक्षाऽनुमित्युपमितिशाब्दभेदात्।\nतत्करणमपि चतुर्विधं – प्रत्यक्षाऽनुमानोपमानशब्दभेदात्।",
     "translation": "Valid apprehension is of four kinds due to the division into perception (pratyakṣa), inference (anumiti), comparison/identification (upamiti), and verbal comprehension (śābda). Its instrumental causes (karaṇas) are also of four kinds: perception (pratyakṣa), inference (anumāna), comparison (upamāna), and verbal testimony (śabda).",
     "perspective": "Nyāya accepts strictly four independent means of valid knowledge (pramāṇas): perception, inference, comparison, and verbal testimony. It rejects the Cārvāka claim that perception is the sole pramāṇa, the Buddhist/Vaiśeṣika reduction of all pramāṇas to perception and inference, and the Mīmāṃsā/Advaita addition of presumption (arthāpatti) and non-apprehension (anupalabdhi), subsuming the latter two under inference and perception respectively.",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 36,
@@ -779,11 +441,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Instrument, Cause & Effect",
     "section": "IV. NYĀYA EPISTEMOLOGY: COGNITION (BUDDHI) & THE FOUR PRAMĀṆAS",
     "realmId": "realm4",
-    "sanskrit": "असाधारणं कारणं करणम्। कार्यनियतपूर्ववृत्ति कारणम्। कार्यं प्रागभावप्रतियोगि ॥३६॥",
+    "sanskrit": "असाधारणं कारणं करणम्।\nकार्यनियतपूर्ववृत्ति कारणम्।\nकार्यं प्रागभावप्रतियोगि।",
     "translation": "An instrumental cause (karaṇa) is the uncommon (special) cause. A cause (kāraṇa) is that which invariably precedes an effect (kārya) [and is not irrelevant]. An effect is the counter-positive (pratiyogī) of its antecedent non-existence.",
     "perspective": "Nyāya’s theory of causation (Asatkāryavāda) defines a cause (kāraṇa) by two strict criteria: invariable antecedence (niyatapūrvavṛttitva) and causal relevance (ananyathāsiddhatva—excluding coincidental antecedents like a donkey passing by before a pot is made). An effect (kārya) is defined as the counter-positive (pratiyogī) of its prior non-existence (prāgabhāva), meaning the effect is a genuinely new creation that did not pre-exist in its material cause (contra Sāṃkhya Satkāryavāda).",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 37,
@@ -792,11 +453,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Three Kinds of Cause",
     "section": "IV. NYĀYA EPISTEMOLOGY: COGNITION (BUDDHI) & THE FOUR PRAMĀṆAS",
     "realmId": "realm4",
-    "sanskrit": "कारणं त्रिविधं समवाय्यसमवायिनिमित्तभेदात्। यत्समवेतं कार्यमुत्पद्यते तत्समवायिकारणम्। यथा तंतवः पटस्य पटश्च स्वगतरूपादेः।\nकार्येण कारणेन वा सहैकस्मिन्नर्थे समवेतत्वे सति यत्कारणं तदसमवायिकारणम्। यथा तंतुसंयोगः पटस्य तन्तुरूपं पटरूपस्य।\nतदुभयभिन्नं कारणं निमित्तकारणम्। यथा तुरीवेमादिकं पटस्य। तदेतत्त्रिविधकारणमध्ये यदसाधारणं कारणं तदेव करणम् ॥३७॥",
+    "sanskrit": "कारणं त्रिविधं – समवाय्यसमवायिनिमित्तभेदात्।\n• यत्समवेतं कार्यमुत्पद्यते तत्समवायिकारणम्।\nयथा तन्तवः पटस्य, पटश्च स्वगतरूपादेः।\n• कार्येण कारणेन वा सहैकस्मिन्नर्थे समवेतं सद् यत्कारणं तदसमवायिकारणम्।\nयथा तन्तुसंयोगः पटस्य, तन्तुरूपं पटरूपस्य।\n• तदुभयभिन्नं कारणं निमित्तकारणम्।\nयथा तुरीवेमादिकं पटस्य।\nतदेतत्त्रिविधकारणमध्ये यदसाधारणं कारणं तदेव करणम्।",
     "translation": "Cause is of three kinds due to the division into inherent (samavāyī), non-inherent (asamavāyī), and efficient (nimitta) causes. That in which an effect arises by inherence is the inherent cause—for example, threads are the inherent cause of cloth, and cloth is the inherent cause of its own color and the like. That cause which inheres in one and the same substratum along with either the effect or the inherent cause is the non-inherent cause—for example, the conjunction of threads is the non-inherent cause of cloth, and the color of the threads is the non-inherent cause of the color of the cloth. A cause distinct from both of these is the efficient cause—for example, the shuttle, loom, and the like are the efficient causes of cloth. Among these three kinds of causes, whichever is the uncommon (special) cause is the instrumental cause (karaṇa).",
     "perspective": "Every produced effect requires a triad of causes: the inherent cause (samavāyikāraṇa, the material substratum like threads), the non-inherent cause (asamavāyikāraṇa, the structural arrangement or quality like the conjunction of threads), and the efficient cause (nimittakāraṇa, the external agent and instruments like the weaver and loom). Within this causal complex, the karaṇa is the unique, decisive trigger (vyāpāravat asādhāraṇa kāraṇa) whose operation immediately yields the effect.",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 38,
@@ -805,14 +465,13 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Perception: Nirvikalpaka & Savikalpaka",
     "section": "IV. NYĀYA EPISTEMOLOGY: COGNITION (BUDDHI) & THE FOUR PRAMĀṆAS",
     "realmId": "realm4",
-    "sanskrit": "तत्र प्रत्यक्षज्ञानकरणं प्रत्यक्षम्। इन्द्रियार्थसंनिकर्षजन्यं ज्ञानं प्रत्यक्षम्।\nतद्द्विविधं निर्विकल्पकं सविकल्पकं चेति। तत्र निष्प्रकारणं ज्ञानं निर्विकल्पकं यथेदं किञ्चित्। सप्रकारकं ज्ञानं सविकल्पकं यथा डित्थोऽयं ब्राह्मणोऽयं श्यामोऽयं पाचकोऽयमिति ॥३८॥",
+    "sanskrit": "तत्र प्रत्यक्षज्ञानकरणं प्रत्यक्षम्।\nइन्द्रियार्थसन्निकर्षजन्यं ज्ञानं प्रत्यक्षम्। (ज्ञानाऽकरणकं ज्ञानं प्रत्यक्षम्)।\nतद् द्विविधं - निर्विकल्पकं सविकल्पकं चेति।\nतत्र निष्प्रकारकं ज्ञानं निर्विकल्पकम्।\nयथा किञ्चिदिदमिति।\nसप्रकारकं ज्ञानं सविकल्पकम्। यथा डित्थोऽयं, ब्राह्मणोऽयं, श्यामोऽयमिति।",
     "translation": "Among them, perception (pratyakṣa) is the instrumental cause of perceptual cognition. Perceptual cognition is that which is produced by the contact (sannikarṣa) of a sense organ with an object. It is of two kinds: indeterminate (nirvikalpaka) and determinate (savikalpaka). Of these, cognition devoid of a qualifier (prakāra) is indeterminate—such as \"this is something.\" Cognition possessing a qualifier is determinate—such as \"this is Ḍittha,\" \"this is a Brāhmaṇa,\" \"this is dark,\" \"this is a cook.\"",
     "perspective": "Perception (pratyakṣa) is the primary pramāṇa (jyeṣṭha-pramāṇa) upon which all other means of knowledge depend. Nyāya analyzes perception into two chronological stages:",
     "perspectivePoints": [
       "Nirvikalpaka (indeterminate): an immediate, non-relational, pre-linguistic sensory grasp of an object and its universals without synthesizing them into a subject-predicate structure; it is imperceptible itself (atīndriya) and inferred as the logical precondition for determinate perception.",
       "Savikalpaka (determinate): relational, conceptual cognition where the mind synthesizes substance (viśeṣya), universal (jāti), quality (guṇa), action (karma), and name (saṃjñā) into a propositional judgment (\"This is Ḍittha\")."
-    ],
-    "classNotes": []
+    ]
   },
   {
     "id": 39,
@@ -821,7 +480,7 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Six Sense-Object Contacts",
     "section": "IV. NYĀYA EPISTEMOLOGY: COGNITION (BUDDHI) & THE FOUR PRAMĀṆAS",
     "realmId": "realm4",
-    "sanskrit": "प्रत्यक्षज्ञानहेतुरिन्द्रियाऽर्थसंनिकर्षः षड्विधः। संयोगः संयुक्तसमवायः संयुक्तसमवेतसमवायः समवायः समवेतसमवायः विशेषणविशेष्यभावश्चेति। चक्षुषा घटप्रत्यक्षजनने संयोगः संनिकर्षः।\nघटरूपप्रत्यक्षजनने संयुक्तसमवायः संनिकर्षः। चक्षुः संयुक्ते घटे रूपस्य समवायात्। रूपत्वसामान्यप्रत्यक्षे संयुक्तसमवेतसमवायः संनिकर्षः।\nचक्षुः संयुक्ते घटे रूपं समवेतं तत्र रूपत्वस्य समवायात्। श्रोत्रेण शब्दसाक्षात्कारे समवायः संनिकर्षः कर्णविवरवर्त्याकाशस्य श्रोत्रत्वात् शब्दस्याकाशगुणत्वाद्गुणगुणिनोश्च समवायात्।\nशब्दत्वसाक्षात्कारे समवेतसमवायः संनिकर्षः श्रोत्रसमवेते शब्दे शब्दत्वस्य समवायात्। अभावप्रत्यक्षे विशेषणविशेष्यभावः संनिकर्षः घटाऽभाववद्भूतलमित्यत्र चक्षुः संयुक्ते भूतले घटाऽभावस्य विशेषणत्वात्। एवं संनिकर्षषट्कजन्यं ज्ञानं प्रत्यक्षं तत्करणमिन्द्रियं तस्मातिन्द्रियं प्रत्यक्षप्रमाणमिति सिद्धम् ॥३९॥",
+    "sanskrit": "प्रत्यक्षज्ञानहेतुरिन्द्रियाऽर्थसन्निकर्षः षड्विधः – संयोगः, संयुक्तसमवायः, संयुक्तसमवेतसमवायः, समवायः, समवेतसमवायो विशेषणविशेष्यभावश्चेति।\nचक्षुषा घटप्रत्यक्षजनने संयोगः सन्निकर्षः।\nघटरूपप्रत्यक्षजनने संयुक्तसमवायः सन्निकर्षः, चक्षुःसंयुक्ते घटे रूपस्य समवायात्।\nरूपत्वसामान्यप्रत्यक्षे संयुक्तसमवेतसमवायः सन्निकर्षः, चक्षुःसंयुक्ते घटे रूपं समवेतं, तत्र रूपत्वस्य समवायात्।\nश्रोत्रेण शब्दसाक्षात्कारे समवायः सन्निकर्षः। कर्णविवरवर्त्याकाशस्य श्रोत्रत्वाच्छब्दस्याकाशगुणत्वाद् गुणगुणिनोश्च समवायात्।\nशब्दत्वसाक्षात्कारे समवेतसमवायः सन्निकर्षः। श्रोत्रसमवेते शब्दे शब्दत्वस्य समवायात्।\nअभावप्रत्यक्षे विशेषणविशेष्यभावः सन्निकर्षः। घटाऽभाववद् भूतलमित्यत्र चक्षुःसंयुक्ते भूतले घटाऽभावस्य विशेषणत्वात्।\nएवं सन्निकर्षषट्कजन्यं ज्ञानं प्रत्यक्षं, तत्करणमिन्द्रियं, तस्मादिन्द्रियं प्रत्यक्षप्रमाणमिति सिद्धम्।",
     "translation": "The sense-object contact that causes perceptual cognition is of six kinds: conjunction (saṃyoga), inherence in the conjoined (saṃyukta-samavāya), inherence in what inheres in the conjoined (saṃyukta-samaveta-samavāya), inherence (samavāya), inherence in the inherent (samaveta-samavāya), and the relation of qualifier and qualificand (viśeṣaṇa-viśeṣya-bhāva). In producing the perception of a pot by the eye, the contact is conjunction. In producing the perception of the color of the pot, the contact is inherence in the conjoined, because color inheres in the pot which is conjoined with the eye. In perceiving the universal \"colorness\" (rūpatva), the contact is inherence in what inheres in the conjoined, because color inheres in the pot conjoined with the eye, and colorness inheres in that color. In the direct perception of sound by the auditory organ, the contact is inherence, because the auditory organ is the ether within the ear-cavity, sound is a quality of ether, and there is inherence between a quality and its possessor. In the perception of \"soundness\" (śabdatva), the contact is inherence in the inherent, because soundness inheres in sound which inheres in the auditory organ. In the perception of non-existence, the contact is the qualifier-qualificand relation, because in the cognition \"the ground possesses the non-existence of a pot,\" the non-existence of the pot is a qualifier of the ground conjoined with the eye. Thus, cognition produced by these six contacts is perceptual cognition, its instrumental cause is the sense organ, and therefore it is established that the sense organ is the means of valid perception (pratyakṣa-pramāṇa).",
     "perspective": "Because Nyāya is a direct realist system holding that sense organs must physically reach or link with their objects (prāpyakāritva), it maps six exact ontological pathways (laukika-sannikarṣas) connecting the sense organ to different categories:",
     "perspectivePoints": [
@@ -830,8 +489,7 @@ window.NYAYA_SUTRAS = [
       "Universals of qualities/actions (e.g., \"colorness\") are grasped via a double chain of inherence (saṃyukta-samaveta-samavāya).",
       "Sound is grasped directly via inherence (samavāya) because the ear-cavity is ether, and \"soundness\" via samaveta-samavāya.",
       "Non-existence (abhāva) is directly perceived via the qualifier-qualificand relation (viśeṣaṇa-viśeṣya-bhāva), proving that absence is perceived by the senses rather than inferred."
-    ],
-    "classNotes": []
+    ]
   },
   {
     "id": 40,
@@ -840,11 +498,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Inference, Vyāpti & Pakṣadharmatā",
     "section": "IV. NYĀYA EPISTEMOLOGY: COGNITION (BUDDHI) & THE FOUR PRAMĀṆAS",
     "realmId": "realm5",
-    "sanskrit": "अनुमितिकरणमनुमानम्। परामर्शजन्यं ज्ञानमनुमितिः।\nव्याप्तिविशिष्टपक्षधर्मताज्ञानम्। यथा वह्निव्याप्यधूमवानयं पर्वत इति ज्ञानं परामर्शः। तज्जन्यं पर्वतो वह्निमानिति ज्ञानमनुमितिः।\nयत्र यत्र धूमस्तत्र तत्राऽग्निरिति साहचर्यनियमो व्याप्तिः। व्याप्यस्य पर्वतादिवृत्तित्वं पक्षधर्मता ॥४०॥",
+    "sanskrit": "अनुमितिकरणमनुमानम्।\nपरामर्शजन्यं ज्ञानमनुमितिः।\nव्याप्तिविशिष्टपक्षधर्मताज्ञानं परामर्शः।\nयथा वह्निव्याप्यधूमवानयं पर्वत इति ज्ञानं परामर्शः। तज्जन्यं पर्वतो वह्निमानिति ज्ञानमनुमितिः।\nयत्र यत्र धूमस्तत्र तत्राऽग्निरिति साहचर्यनियमो व्याप्तिः।\nव्याप्यस्य पर्वतादिवृत्तित्वं पक्षधर्मता।",
     "translation": "Inference (anumāna) is the instrumental cause of inferential cognition (anumiti). Inferential cognition is knowledge produced by consideration/subsumptive reflection (parāmarśa). Parāmarśa is the cognition of the presence of the probans (hetu) in the subject (pakṣa) as qualified by invariable concomitance (vyāpti). For example, the cognition \"this mountain possesses smoke which is invariably pervaded by fire\" is parāmarśa. The cognition produced therefrom, \"the mountain possesses fire,\" is anumiti. Invariable concomitance (vyāpti) is the rule of co-existence: \"wherever there is smoke, there is fire.\" Subject-adjunctness (pakṣadharmatā) is the presence of the pervaded mark (smoke) in the subject (the mountain, etc.).",
     "perspective": "Inference (anumāna) is mediate knowledge grounded in the logical nexus of vyāpti (invariable, unconditional concomitance between the middle term hetu and major term sādhya). Nyāya’s unique contribution to Indian logic is parāmarśa (subsumptive reflection)—the synthetic cognition that links the universal rule (vyāpti) to the particular case (pakṣadharmatā) in a single unified judgment (\"This mountain possesses smoke, which is invariably pervaded by fire\"), immediately triggering the conclusion (anumiti).",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 41,
@@ -853,11 +510,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Inference for Oneself & for Others",
     "section": "IV. NYĀYA EPISTEMOLOGY: COGNITION (BUDDHI) & THE FOUR PRAMĀṆAS",
     "realmId": "realm5",
-    "sanskrit": "अनुमानं द्विविधं स्वार्थं परार्थं च। तत्र स्वार्थं स्वानुमितिहेतुः तथाहि स्वायमेव भूयोदर्शनेन यत्र यत्र धूमस्तत्र तत्राग्निरिति महानसादौ व्याप्तिं गृहीत्वा पर्वतसमीपं गतः तद्गते चाग्नौ सन्दिहानः पर्वते धूमं पश्यन्व्याप्तिं स्मरति यत्र यत्र धूमस्तत्र तत्राग्निरिति। तदनन्तरं वह्निव्याप्यधुमवानयं पर्वत इति ज्ञानमुत्पद्यते अयमेव लिङ्गपरामर्श इत्युच्यते।\nतस्मात्पर्वतो वह्निमानिति ज्ञानमनुमितिः उत्पद्यते। तदेतत्स्वार्थानुमानम्।\nयत्तु स्वयं धुमाग्निमनुमाय परंप्रतिबोधयितुं पञ्चावयव वाक्यं प्रयुज्यते तत्परार्थानुमानम्। यथा पर्वतो वह्निमान्धूमत्वाद्यो यो धूमवान्स वह्निमान्यथा महानसः तथा चाऽयं तस्मात्तथेति। अनेन प्रतिपादिताल्लिङ्गात्परोऽप्यग्निं प्रतिपद्यते ॥४१॥",
+    "sanskrit": "अनुमानं द्विविधं - स्वार्थं परार्थं च।\nतत्र स्वार्थं स्वानुमितिहेतुः।\nतथा हि स्वयमेव भूयो दर्शनेन यत्र यत्र धूमस्तत्र तत्राग्निरिति महानसादौ व्याप्तिं गृहीत्वा पर्वतसमीपं गतस्तद्गते चाग्नौ सन्दिहानः पर्वते धूमं पश्यन् व्याप्तिं स्मरति ‘यत्र यत्र धूमस्तत्र तत्राग्निः’ इति। तदनन्तरं ‘वह्निव्याप्यधूमवानयं पर्वत’ इति ज्ञानमुत्पद्यते। अयमेव लिङ्गपरामर्श इत्युच्यते। तस्मात्पर्वतो वह्निमान् इति ज्ञानमनुमितिरुत्पद्यते। तदेतत्स्वार्थानुमानम्।\nयत्तु स्वयं धूमादग्निमनुमाय परं प्रति बोधयितुं पञ्चावयववाक्यं प्रयुज्यते तत् परार्थानुमानम्।\nयथा पर्वतो वह्निमान्,\nधूमवत्त्वात्,\nयो यो धूमवान् स स वह्निमान्; यथा महानसम्,\nतथा चाऽयम्,\nतस्मात्तथेति। अनेन प्रतिपादिताल्लिङ्गात्परोऽप्यग्निं प्रतिपद्यते।",
     "translation": "Inference is of two kinds: for oneself (svārtha) and for others (parārtha). Of these, inference for oneself is the cause of one's own inferential cognition. For instance, a person, having himself grasped through repeated observation in a kitchen and elsewhere the invariable concomitance \"wherever there is smoke, there is fire,\" goes near a mountain, doubts whether there is fire on it, sees smoke on the mountain, and remembers the concomitance \"wherever there is smoke, there is fire.\" Immediately afterward arises the cognition \"this mountain has smoke which is pervaded by fire\"—this itself is called liṅgaparāmarśa. From that arises the inferential cognition \"the mountain has fire.\" This is inference for oneself. However, when having inferred fire from smoke for oneself, one employs a five-membered syllogism to convince another person, that is inference for others. For example: \"The mountain has fire, because it has smoke; whatever has smoke has fire, like a kitchen; this mountain is so (has smoke); therefore, it is so (has fire).\" From the probans thus communicated, the other person also comprehends the presence of fire.",
     "perspective": "Nyāya distinguishes between inference as a private psychological process (svārthānumāna) and inference as a public, formal demonstration (parārthānumāna). In svārtha, one grasps vyāpti not merely through repeated observation (bhūyodarśana), but by ruling out adventitious conditions (upādhi-nirāsa). In parārtha, the reasoner translates that internal cognitive sequence into a structured, five-membered verbal proof (nyāya-prayoga) designed to induce the exact same liṅgaparāmarśa in the listener's mind.",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 42,
@@ -866,11 +522,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "The Five-Membered Syllogism",
     "section": "IV. NYĀYA EPISTEMOLOGY: COGNITION (BUDDHI) & THE FOUR PRAMĀṆAS",
     "realmId": "realm5",
-    "sanskrit": "प्रतिज्ञाहेतूदाहरणोपनयनिगमनानि पञ्चावयवाः। पर्वतो वह्निमानिति प्रतिज्ञा।\nधूमवत्वादिति हेतुः। यो यो धूमवान्स वह्निमान्यथा महानस इत्युदाहरणम्।\nतथा चायमित्युपनयः। तस्मात्तथेति निगमनम् ॥४२॥",
+    "sanskrit": "प्रतिज्ञाहेतूदाहरणोपनयनिगमनानि पञ्चावयवाः।\n१. पर्वतो वह्निमानिति प्रतिज्ञा।\n२. धूमवत्त्वादिति हेतुः।\n३. यो यो धूमवान् स स वह्निमानित्युदाहरणम्, यथा महानसम्।\n४. तथा चायमित्युपनयः\n५. तस्मात्तथेति निगमनम्।",
     "translation": "Proposition (pratijñā), reason (hetu), example (udāharaṇa), application (upanaya), and conclusion (nigamana) are the five members. \"The mountain has fire\" is the proposition; \"because it has smoke\" is the reason; \"whatever has smoke has fire, like a kitchen\" is the example; \"and this mountain is so\" is the application; \"therefore, it is so\" is the conclusion.",
     "perspective": "The five-membered Nyāya syllogism (pañcāvayava-vākya) integrates both inductive and deductive logic into a single proof, avoiding the three-membered truncation of Aristotle or the Mīmāṃsakas: (1) Pratijñā states the thesis to be proved; (2) Hetu provides the logical ground; (3) Udāharaṇa states the universal rule (vyāpti) backed by an empirical instance (grounding logic in reality); (4) Upanaya applies the universal rule to the present subject (pakṣa); and (5) Nigamana reaffirms the thesis as an established, proven truth (siddhānta).",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 43,
@@ -879,11 +534,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "The True Karaṇa of Inference",
     "section": "IV. NYĀYA EPISTEMOLOGY: COGNITION (BUDDHI) & THE FOUR PRAMĀṆAS",
     "realmId": "realm5",
-    "sanskrit": "स्वार्थानुमितिपरार्थानुमित्योः लिङ्गपरामर्श एव करणम्। तस्माल्लिङ्गपरामर्शोऽनुमानम् ॥४३॥",
+    "sanskrit": "स्वार्थानुमितिपरार्थानुमित्योर्लिङ्गपरामर्श एव करणम्।\nतस्माल्लिङ्गपरामर्शोऽनुमानम्।",
     "translation": "In both inference for oneself and inference for others, liṅgaparāmarśa alone is the instrumental cause. Therefore, liṅgaparāmarśa is inference (anumāna).",
     "perspective": "Whether one infers privately or uses the five-membered verbal syllogism to convince another, the verbal sentences are merely auxiliary aids; the true, immediate instrumental cause (karaṇa) that generates inferential knowledge (anumiti) is always the mental act of liṅgaparāmarśa.",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 44,
@@ -892,15 +546,14 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Three Kinds of Inferential Mark",
     "section": "IV. NYĀYA EPISTEMOLOGY: COGNITION (BUDDHI) & THE FOUR PRAMĀṆAS",
     "realmId": "realm5",
-    "sanskrit": "लिङ्गं त्रिविधम्। अन्वयव्यतिरेकि केवलान्वयि केवलव्यतिरेकि चेति।\nअन्वयेन व्यतिरेकेण च व्याप्तिमदन्वयव्यतिरेकि। यथा वह्नौ साध्ये धूमवत्त्वम्।\nयत्र धूमस्तत्राग्निर्यथा महानस इत्यन्वयव्याप्तिः। यत्र वह्निर्नास्ति तत्र धूमोऽपि नास्ति यथा महाह्रिद इति व्यतिरेकव्याप्तिः।\nअन्वयमात्रव्याप्तिकं केवलान्वयि। यथा घटोऽभिधेयः प्रमेयत्वात्पटवत्।\nअत्र प्रमेयत्वाभिधेयत्वयोः व्यतिरेकव्याप्तिर्नास्ति सर्वस्यापि प्रमेयत्वादभिधेयत्वाच्च। व्यतिरेकमात्रव्याप्तिकं केवलव्यतिरेकि यथा पृथिवीतरेभ्यो भिद्यते गन्धवत्त्वात्।\nयदितरेभ्यो न भिद्यते न तद्गन्धवद्यथा जलम्। न चेयं तथा। तस्मान्न तथेति। अत्र यद्गन्धवत्तदितरभिन्नमित्यन्वयदृष्टान्तो नास्ति पृथिवीमात्रस्य पक्षत्वात् ॥४४॥",
+    "sanskrit": "लिङ्गं त्रिविधं – अन्वयव्यतिरेकि केवलान्वयि केवलव्यतिरेकि चेति।\nअन्वयेन व्यतिरेकेण च व्याप्तिमदन्वयव्यतिरेकि।\nयथा वह्नौ साध्ये धूमवत्त्वम्।\nयत्र धूमस्तत्राग्निर्यथा महानसमित्यन्वयव्याप्तिः।\nयत्र वह्निर्नास्ति तत्र धूमोऽपि नास्ति यथा महाह्रद इति व्यतिरेकव्याप्तिः।\nअन्वयमात्रव्याप्तिकं केवलान्वयि।\nयथा – घटोऽभिधेयः प्रमेयत्वात्, पटवत्।\nअत्र प्रमेयत्वाभिधेयत्वयोर्व्यतिरेकव्याप्तिर्नास्ति, सर्वस्यापि प्रमेयत्वादभिधेयत्वाच्च।\nव्यतिरेकमात्रव्याप्तिकं केवलव्यतिरेकि।\nयथा पृथिवीतरेभ्यो भिद्यते गन्धवत्त्वात्, यदितरेभ्यो न भिद्यते न तद् गन्धवत्, यथा जलं, न चेयं तथा, तस्मान्न तथेति।\nअत्र यद् गन्धवत् तदितरभिन्नमित्यन्वयदृष्टान्तो नास्ति, पृथिवीमात्रस्य पक्षत्वात्।",
     "translation": "The inferential mark/probans (liṅga) is of three kinds: positive-negative (anvayavyatireki), purely positive (kevalānvayi), and purely negative (kevalavyatireki). Anvayavyatireki is that which has concomitance both positively (anvaya) and negatively (vyatireka) —for example, having smoke when fire is to be proved. Positive concomitance is: \"where there is smoke, there is fire, as in a kitchen.\" Negative concomitance is: \"where there is no fire, there is no smoke either, as in a great lake.\" Kevalānvayi is that which has positive concomitance alone—for example, \"a pot is nameable (abhidheya), because it is knowable (prameya), like a cloth.\" Here, there is no negative concomitance between knowability and nameability, because everything is both knowable and nameable. Kevalavyatireki is that which has negative concomitance alone—for example, \"earth differs from all other things, because it possesses smell; whatever does not differ from others does not possess smell, like water; earth is not so; therefore, it is not so.\" Here, there is no positive example for \"whatever possesses smell differs from others,\" because earth in its entirety is the subject (pakṣa).",
     "perspective": "Nyāya classifies valid middle terms (hetus) based on how their invariable concomitance (vyāpti) is established across the universe of discourse:",
     "perspectivePoints": [
       "Anvayavyatireki: Verified by both positive co-presence (anvaya, where hetu is, sādhya is) and negative co-absence (vyatireka, where sādhya is absent, hetu is absent).",
       "Kevalānvayi: Used when the major term (sādhya, like \"knowable\" or \"nameable\") is universally present in all existing entities, leaving no dissimilar instance (vipakṣa) to test negative concomitance.",
       "Kevalavyatireki: Used to establish the unique defining mark (lakṣaṇa) of an entire class (like earth); since no similar instance (sapakṣa) exists outside the subject itself, concomitance can only be proved negatively by showing that everything other than the subject lacks the mark."
-    ],
-    "classNotes": []
+    ]
   },
   {
     "id": 45,
@@ -909,11 +562,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Subject, Similar & Dissimilar Instances",
     "section": "IV. NYĀYA EPISTEMOLOGY: COGNITION (BUDDHI) & THE FOUR PRAMĀṆAS",
     "realmId": "realm5",
-    "sanskrit": "सन्दिग्धसाध्यवान्पक्षः। यथा धूमवत्त्वे हेतौ पर्वतः। निश्चितसाध्यवान्सपक्षः यथा तत्रैव महानसम्। निश्चितसाध्याऽभाववान्विपक्षः यथा तत्रैव महाह्रदः ॥४५॥",
+    "sanskrit": "सन्दिग्धसाध्यवान् पक्षः। यथा धूमवत्त्वे हेतौ पर्वतः।\nनिश्चितसाध्यवान् सपक्षः। यथा तत्रैव महानसम्।\nनिश्चितसाध्याऽभाववान् विपक्षः। यथा तत्रैव महाह्रदः।",
     "translation": "The subject (pakṣa) is that in which the existence of the probandum (sādhya) is doubtful—for example, the mountain when having smoke is the probans. The similar instance (sapakṣa) is that in which the probandum is ascertained to exist—for example, a kitchen in the same case. The dissimilar instance (vipakṣa) is that in which the absence of the probandum is ascertained—for example, a great lake in the same case.",
     "perspective": "Inquiry and inference arise strictly from doubt (saṃśaya)—no one infers what is already certain or patently impossible. Thus, Nyāya defines the logical domain in three precise terms: pakṣa (the subject under investigation where the sādhya is doubted), sapakṣa (instances where the sādhya is already known to exist), and vipakṣa (instances where the sādhya is known to be absent). A valid hetu must be present in the pakṣa, present in sapakṣa, and completely absent from vipakṣa.",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 46,
@@ -922,7 +574,7 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "The Five Fallacies of Inference",
     "section": "IV. NYĀYA EPISTEMOLOGY: COGNITION (BUDDHI) & THE FOUR PRAMĀṆAS",
     "realmId": "realm5",
-    "sanskrit": "सव्यभिचारविरुद्धसत्प्रतिपक्षासिद्धबाधिताः पञ्च हेत्वाभासाः। सव्यभिचारोऽनैकान्तिकः। स त्रिविधः साधारणाऽसाधारणाऽनुपसंहारिभेदात्।\nतत्र साध्याऽभाववद्वृत्तिः साधारणोऽनैकान्तिकः यथा पर्वतो वह्निमान्प्रमेयत्वादिति। प्रमेयत्वस्य वह्न्यभाववति ह्रदे विद्यमानत्वात्। सर्वसपक्षविपक्षव्यावृत्तः पक्षमात्रवृत्तिः असाधारणः।\nयथा शब्दो नित्यः शब्दत्वादिति। शब्दत्वं हि सर्वेभ्यो नित्येभ्योऽनित्येभ्यश्च व्यावृत्तं शब्दमात्रवृत्तिः। अन्वयव्यतिरेकदृष्टान्तरहितोऽनुपसंहारी।\nयथा सर्वमनित्यं प्रमेयत्वादिति। अत्र सर्वस्यापि पक्षत्वाद्दृष्टान्तो नास्ति। साध्याऽभावव्याप्तो हेतुर्विरुद्धः।\nयथा शब्दो नित्यः कृतकत्वादिति। कृतकत्वं हि नित्यत्वाऽभावेनाऽनित्यत्वेन व्याप्तम्। यस्य साध्याऽभावसाधकं हेत्वन्तरं विद्यते स सत्प्रतिपक्षः।\nयथा शब्दो नित्यः श्रावणत्वाच्छब्दत्ववत्। शब्दोऽनित्यः कार्यत्वाद्घटवत्। असिद्धस्त्रिविधः आश्रयासिद्धः स्वरूपासिद्धो व्याप्यत्वासिद्धश्चेति।\nआश्रयासिद्धो यथा गगनारविन्दं सुरभि अरविन्दत्वात्सरोजाऽरविन्दवत्। अत्र गगनारविन्दमाश्रयः स च नास्त्येव।\nस्वरूपाऽसिद्धो यथा शब्दो गुणश्चाक्षुषत्वात्। अत्र चाक्षुषत्वं शब्दं नास्ति शब्दस्य श्रावणत्वात्। सोपाधिको हेतुः व्याप्यत्वासिद्धः।\nसाध्यव्यापकत्वे सति साधनाव्यापकत्वमुपाधिः। साध्यसमानाधिकरणात्यन्ताभावाप्रतियोगित्वं साध्यव्यापकत्वम्। साधनवन्निष्ठात्यन्ताभावप्रतियोगित्वं साधनाव्यापकत्वम्।\nपर्वतो धूमवान्वह्निमत्वादित्यत्राऽऽर्द्रेन्धनसंयोग उपाधिः। तथाहि। यत्र धूमस्तत्रार्द्रेन्धनसंयोग इति साध्यव्यापकता।\nयत्र वह्निस्तत्रार्द्रेन्धनसंयोगो नास्त्ययोगोलके आर्द्रेन्धनसंयोगाभावादिति साधनाव्यापकता। एवं साध्यव्यापकत्वे अस्ति साधनाव्यापकत्वार्द्रेन्धनसंयोग उपाधिः। सोपाधिकत्वाद्वह्निमत्त्वं व्याप्यत्वासिद्धम्।\nयस्य साध्याऽभावः प्रमाणान्तरेण निश्चितः स बाधितः। यथा वह्निरनुष्णो द्रव्यत्वाज्जलवत्। अत्राऽनुष्णत्वं साध्यं तदभाव उष्णत्वं स्पर्शनप्रत्यक्षेण गुह्यते इति बाधितत्वम् ॥४६॥",
+    "sanskrit": "सव्यभिचारविरुद्धसत्प्रतिपक्षासिद्धबाधिताः पञ्च हेत्वाभासाः।\nसव्यभिचारोऽनैकान्तिकः।\nस त्रिविधः - साधारणाऽसाधारणाऽनुपसंहारिभेदात्।\n• तत्र साध्याऽभाववद्वृत्तिः साधारणोऽनैकान्तिकः।\nयथा पर्वतो वह्निमान् प्रमेयत्वादिति।\nअत्र प्रमेयत्वस्य वह्न्यभाववति ह्रदे विद्यमानत्वात्।\n• सर्वसपक्षविपक्षव्यावृत्तः पक्षमात्रवृत्तिरसाधारणः।\nयथा शब्दो नित्यः शब्दत्वादिति।\nअत्र शब्दत्वं हि सर्वेभ्यो नित्येभ्योऽनित्येभ्यश्च व्यावृत्तं शब्दमात्रवृत्ति।\n• अन्वयव्यतिरेकदृष्टान्तरहितोऽनुपसंहारी।\nयथा सर्वमनित्यं प्रमेयत्वादिति।\nअत्र सर्वस्यापि पक्षत्वाद् दृष्टान्तो नास्ति।\nसाध्याऽभावव्याप्तो हेतुर्विरुद्धः।\nयथा शब्दो नित्यः कृतकत्वाद्, घटवदिति।\nअत्र कृतकत्वं हि नित्यत्वाऽभावेनाऽनित्यत्वेन व्याप्तम्।\nयस्य साध्याऽभावसाधकं हेत्वन्तरं विद्यते स सत्प्रतिपक्षः।\nयथा शब्दो नित्यः श्रावणत्वाच्छब्दत्ववत्। शब्दोऽनित्यः कार्यत्वाद् घटवत्।\nअसिद्धस्त्रिविधः – आश्रयासिद्धः स्वरूपासिद्धो व्याप्यत्वासिद्धश्चेति।\n• आश्रयासिद्धो\nयथा गगनारविन्दं सुरभि, अरविन्दत्वात् सरोजाऽरविन्दवत्।\nअत्र गगनारविन्दमाश्रयः, स नास्त्येव।\n• स्वरूपाऽसिद्धो\nयथा शब्दो गुणश्चाक्षुषत्वात्।\nअत्र चाक्षुषत्वं शब्दे नास्ति, शब्दस्य श्रावणत्वात्।\n• सोपाधिको हेतुर्व्याप्यत्वासिद्धः।\nसाध्यव्यापकत्वे सति साधनाव्यापकत्वमुपाधिः।\nसाध्यसमानाधिकरणात्यन्ताभावाप्रतियोगित्वं साध्यव्यापकत्वम्।\nसाधनवन्निष्ठात्यन्ताभावप्रतियोगित्वं साधनाव्यापकत्वम्।\nयथा पर्वतो धूमवान् वह्निमत्त्वादित्यत्राऽऽर्द्रेन्धनसंयोग उपाधिः।\nतथा हि यत्र धूमस्तत्रार्द्रेन्धनसंयोग इति साध्यव्यापकत्वम्।\nयत्र वह्निस्तत्रार्द्रेन्धनसंयोगाभाव इति साधनाव्यापकत्वम् ।\n(यत्र वह्निस्तत्रार्द्रेन्धनसंयोगो नास्ति, अयोगोलके आर्द्रेन्धनसंयोगाभावाद् इति साधनाव्यापकत्वम्)\nएवं साध्यव्यापकत्वे सति साधनाव्यापकत्वादार्द्रेन्धनसंयोग उपाधिः। सोपाधिकत्वाद्वह्निमत्त्वं व्याप्यत्वासिद्धम्।\nयस्य साध्याऽभावः प्रमाणान्तरेण पक्षे निश्चितः स बाधितः।\nयथा वह्निरनुष्णो द्रव्यत्वादिति।\nअत्राऽनुष्णत्वं साध्यं, तदभाव उष्णत्वं स्पार्शनप्रत्यक्षेण गृह्यते इति बाधितत्वम्।",
     "translation": "Fallacies of the probans (hetvābhāsas) are five: the irregular/straying (savyabhicāra), the contradictory (viruddha), the counterbalanced (satpratipakṣa), the unestablished (asiddha), and the sublated/contradicted (bādhita). Savyabhicāra is the inconclusive (anaikāntika), which is of three kinds: common (sādhāraṇa), uncommon (asādhāraṇa), and non-conclusive (anupasaṃhārī). Sādhāraṇa occurs in what possesses the absence of the probandum—e.g., \"the mountain has fire, because it is knowable,\" since knowability exists in a lake where fire is absent. Asādhāraṇa is excluded from all similar and dissimilar instances and resides solely in the subject—e.g., \"sound is eternal, because it has soundness,\" since soundness is excluded from all eternal and non-eternal things and resides only in sound. Anupasaṃhārī is devoid of both positive and negative examples—e.g., \"everything is non-eternal, because it is knowable,\" where no example exists because everything is the subject. Viruddha is a probans invariably pervaded by the absence of the probandum—e.g., \"sound is eternal, because it is produced (kṛtaka),\" since being produced is pervaded by non-eternity (the absence of eternity). Satpratipakṣa is a probans for which another probans exists proving the absence of the probandum—e.g., \"sound is eternal, because it is audible like soundness,\" counterbalanced by \"sound is non-eternal, because it is a product like a pot.\" Asiddha is of three kinds: unestablished in substratum (āśrayāsiddha), unestablished in nature (svarūpāsiddha), and unestablished in concomitance (vyāpyatvāsiddha). Āśrayāsiddha: e.g., \"the sky-lotus is fragrant, because it is a lotus, like a pond-lotus.\" Here the sky-lotus is the substratum, and it does not exist at all. Svarūpāsiddha: e.g., \"sound is a quality, because it is visible.\" Here visibility does not exist in sound, as sound is audible. Vyāpyatvāsiddha: a probans conditioned by an adventitious condition (sopādhika). An upādhi is that which pervades the probandum while failing to pervade the probans. Pervading the probandum means not being the counter-positive of an absolute non-existence co-located with the probandum; failing to pervade the probans means being the counter-positive of an absolute non-existence residing in the locus of the probans. In \"the mountain has smoke, because it has fire,\" contact with wet fuel (ārdrendhanasaṃyoga) is the upādhi. Because wherever there is smoke, there is contact with wet fuel (pervading the probandum), yet wherever there is fire, there is not always contact with wet fuel, as it is absent in a red-hot iron ball (failing to pervade the probans). Thus, being conditioned by an upādhi, \"having fire\" is unestablished in concomitance. Bādhita is a probans the absence of whose probandum is already ascertained by another valid means of knowledge—e.g., \"fire is cold, because it is a substance, like water.\" Here coldness is the probandum, and its absence, heat, is apprehended by tactile perception; hence it is sublated.",
     "perspective": "In Nyāya dialectics, fallacies (hetvābhāsas—literally \"pseudo-reasons\") are defects in the middle term that obstruct valid inference (anumiti-pratibandhaka). Identifying and naming these five fallacies is essential in formal Nyāya debate (vāda / jalpa) to refute an opponent's argument:",
     "perspectivePoints": [
@@ -931,8 +583,7 @@ window.NYAYA_SUTRAS = [
       "Satpratipakṣa (Counterbalanced): An equally valid counter-inference neutralizes the original inference, resulting in a logical deadlock (saṃśaya).",
       "Asiddha (Unestablished): The foundational premise fails—either because the subject itself is fictitious (āśrayāsiddha, like a sky-lotus), the hetu does not actually exist in the subject (svarūpāsiddha), or the universal concomitance is conditional upon an unstated external factor (upādhi) rather than natural necessity (vyāpyatvāsiddha).",
       "Bādhita (Sublated): The thesis is directly contradicted by a stronger, primary pramāṇa such as direct perception (e.g., claiming fire is cold when touch proves it is hot)."
-    ],
-    "classNotes": []
+    ]
   },
   {
     "id": 47,
@@ -941,11 +592,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Comparison / Identification",
     "section": "IV. NYĀYA EPISTEMOLOGY: COGNITION (BUDDHI) & THE FOUR PRAMĀṆAS",
     "realmId": "realm5",
-    "sanskrit": "उपमितिकरणमुपमानम्। संज्ञासंज्ञिसम्बन्धज्ञानमुपमितिः। तत्करणं सादृश्यज्ञानम्।\nअतिदेशवाक्यार्थस्मरणमवान्तर व्यापारः। तथा हि कश्चिद्गवयशब्दार्थमजानन्कुतश्चिदारण्यकपुरुषाद्गोसदृशो गवय इति श्रुत्वा वन गतो वाक्यार्थं स्मरन्गोसदृशं पिण्डं पश्यति। तदनन्तरमसौ गवयशब्दवाच्य इत्युपमितिरुत्पद्यते ॥४७॥",
+    "sanskrit": "उपमितिकरणमुपमानम्।\nसंज्ञा-संज्ञिसम्बन्धज्ञानम् उपमितिः।\nतत्करणं सादृश्यज्ञानम्।\nतथा हि कश्चिद् गवयपदार्थमजानन्कुतश्चिदारण्यकपुरुषात् ‘गोसदृशो गवय’ इति श्रुत्वा वनं गतो ‘गोसदृशो गवय’ इति वाक्यार्थं स्मरन् गोसदृशं पिण्डं पश्यति, तदनन्तरमसौ ‘अयं गवयशब्दवाच्य’ इत्युपमितिरुत्पद्यते।",
     "translation": "Comparison (upamāna) is the instrumental cause of identification/assimilative cognition (upamiti). Upamiti is the cognition of the relation between a name and the object denoted by that name. Its instrumental cause is the cognition of similarity, and the recollection of the meaning of the analogical statement is the intermediate operation (avāntara-vyāpāra). For example, someone not knowing the meaning of the word gavaya (wild ox), having heard from a forester that \"a gavaya is like a cow,\" goes to the forest, remembers the meaning of that statement, and sees an animal resembling a cow. Immediately thereafter arises the assimilative cognition: \"this is what is denoted by the word gavaya.\"",
     "perspective": "Nyāya defends Upamāna (comparison/identification) as an independent fourth pramāṇa against Vaiśeṣikas and Buddhists who attempt to reduce it to perception or inference. While perception grasps the animal's form and verbal testimony provides the forester's description, neither alone grasps the denotative relation (saṃjñā-saṃjñi-sambandha) between a new word (gavaya) and a newly encountered species. That specific linguistic-referential synthesis is the unique domain of upamāna.",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 48,
@@ -954,11 +604,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Verbal Testimony & Śakti",
     "section": "IV. NYĀYA EPISTEMOLOGY: COGNITION (BUDDHI) & THE FOUR PRAMĀṆAS",
     "realmId": "realm5",
-    "sanskrit": "आप्तवाक्यं शब्दः। आप्तस्तु यथार्थवक्ता। वाक्यं पदसमूहः।\nयथा गामानयेति। शक्तं पदम्। अस्मात्पदादयमर्थो बोद्धव्य इतीश्वरसंकेतः शक्तिः ॥४८॥",
+    "sanskrit": "आप्तवाक्यं शब्दः।\nआप्तस्तु यथार्थवक्ता।\nवाक्यं पदसमूहः, यथा गामानयेति।\nशक्तं पदम्।\nअस्मात्पदादयमर्थो बोद्धव्य इतीश्वरसङ्केतः शक्तिः।",
     "translation": "Verbal testimony (śabda) is the statement of a trustworthy person (āpta). A trustworthy person is one who speaks the truth as it is. A sentence (vākya) is a collection of words (padas), such as \"bring the cow.\" A word (pada) is that which possesses denotative potency (śakti). Denotative potency is the divine convention (Īśvara-saṃketa) of the form: \"from this word, this meaning is to be understood.\"",
     "perspective": "Unlike Mīmāṃsā, which treats words and their meanings as inherently eternal and self-validating (apauruṣeya), Nyāya holds that language is a conventional instrument whose validity depends entirely on the epistemic reliability of the speaker (āpta—one who directly knows the truth and intends to communicate it accurately). Furthermore, primary denotative power (śakti / abhidhā) is not an intrinsic physical property of sounds, but an established convention (saṃketa) originally instituted by God (Īśvara) for foundational words and by human usage for technical terms.",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 49,
@@ -967,15 +616,14 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Three Conditions of Sentence Meaning",
     "section": "IV. NYĀYA EPISTEMOLOGY: COGNITION (BUDDHI) & THE FOUR PRAMĀṆAS",
     "realmId": "realm5",
-    "sanskrit": "आकाङ्क्षा योग्यता संनिधिश्च वाक्यार्थज्ञानहेतुः पदस्य पदान्तरव्यतिरेकप्रयुक्ताऽन्वयाऽननुभावकत्वमाकाङ्क्षा। अर्थाबोधो योग्यता। पदानामविलम्बेनोच्चारणं संनिधिः ॥४९॥",
+    "sanskrit": "आकाङ्क्षा योग्यता सन्निधिश्च वाक्यार्थज्ञाने हेतुः।\nपदस्य पदान्तरव्यतिरेकप्रयुक्ताऽन्वयाऽननुभावकत्वमाकाङ्क्षा।\nअर्थाऽबाधो योग्यता।\nपदानामविलम्बेनोच्चारणं सन्निधिः।",
     "translation": "Syntactic expectancy (ākāṅkṣā), semantic compatibility (yogyatā), and contiguity (sannidhi) are the causes of comprehending the meaning of a sentence. Expectancy is the inability of a word to convey syntactic connection in the absence of another word. Compatibility is the non-contradiction of meaning. Contiguity is the utterance of words without undue delay.",
     "perspective": "In Nyāya philosophy of language (Śābdabodha), a sentence is more than an isolated string of word-meanings; it requires three linguistic conditions to generate unified propositional comprehension:",
     "perspectivePoints": [
       "Ākāṅkṣā (Syntactic expectancy): Grammatical interdependence (e.g., a transitive verb like \"bring\" demands an accusative object like \"cow\").",
       "Yogyatā (Semantic compatibility): Logical consistency among the concepts referred to by the words.",
       "Sannidhi (Contiguity): Temporal or spatial proximity of the words so they can be synthesized within a single cognitive span."
-    ],
-    "classNotes": []
+    ]
   },
   {
     "id": 50,
@@ -984,11 +632,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Invalid Sentences Lacking Conditions",
     "section": "IV. NYĀYA EPISTEMOLOGY: COGNITION (BUDDHI) & THE FOUR PRAMĀṆAS",
     "realmId": "realm5",
-    "sanskrit": "आकाङ्क्षादिरहितं वाक्यमप्रमाणम्। यथा गौरश्वः पुरुषो हस्तीति न प्रमाणमाकाङ्क्षाविरहात्। अग्निना सिञ्चेदिति न प्रमाणं योग्यताविरहात्। प्रहरे प्रहरेऽसहोच्चारितानि गामानयेत्यादिपदानि न प्रमाणं सांनिध्याऽभावात् ॥५०॥",
+    "sanskrit": "तथा च आकाङ्क्षादिरहितं वाक्यमप्रमाणम्।\nयथा गौरश्वः पुरुषो हस्तीति न प्रमाणम्, आकाङ्क्षाविरहात्।\nवह्निना सिञ्चतीति न प्रमाणं योग्यताविरहात्।\nप्रहरे प्रहरेऽसहोच्चारितानि गामानयेत्यादिपदानि न प्रमाणं, सान्निध्याऽभावात्।",
     "translation": "A sentence devoid of expectancy and the like is not a valid means of knowledge. For example, \"cow, horse, man, elephant\" is invalid due to the lack of syntactic expectancy; \"one should sprinkle with fire\" is invalid due to the lack of semantic compatibility; and words like \"bring the cow\" uttered separately at intervals of three hours (prahara) are invalid due to the lack of contiguity.",
     "perspective": "By demonstrating how the absence of any one of the three linguistic factors invalidates a sentence, Nyāya establishes strict criteria for meaningful discourse: a list of unrelated nouns fails syntactically (ākāṅkṣā-viraha); a category mistake like \"sprinkling with fire\" fails logically (yogyatā-viraha); and words separated by hours fail psychologically (sannidhi-abhāva).",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 51,
@@ -997,11 +644,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Vedic & Secular Sentences",
     "section": "IV. NYĀYA EPISTEMOLOGY: COGNITION (BUDDHI) & THE FOUR PRAMĀṆAS",
     "realmId": "realm5",
-    "sanskrit": "वाक्यं द्विविधम्। वैदिकं लौकिकं च।\nवैदिकमीश्वरोक्तत्वात्सर्वमेव प्रमाणम्। लौकिकं त्वाप्तोक्तं प्रमाणम्। अन्यदप्रमाणम् ॥५१॥",
+    "sanskrit": "वाक्यं द्विविधं – वैदिकं लौकिकं च।\nवैदिकमीश्वरोक्तत्वात्सर्वमेव प्रमाणम्।\nलौकिकं त्वाप्तोक्तं प्रमाणम्। अन्यदप्रमाणम्।",
     "translation": "Sentences are of two kinds: Vedic and secular (laukika). All Vedic sentences are valid without exception because they are uttered by the Supreme Lord (Īśvara). Among secular sentences, those uttered by a trustworthy person are valid, while others are invalid.",
     "perspective": "Nyāya upholds the absolute infallibility of the Vedas, but on purely rational-theistic grounds rather than Mīmāṃsā’s eternalism: because the Vedas are composed and uttered by Īśvara—who is omniscient and devoid of all cognitive defects like error, carelessness, or deceit—every Vedic statement is guaranteed to be āpta-vākya (authoritative testimony). Secular (laukika) statements, being human, are fallible and valid only when spoken by a trustworthy expert.",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 52,
@@ -1010,11 +656,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Verbal Comprehension",
     "section": "IV. NYĀYA EPISTEMOLOGY: COGNITION (BUDDHI) & THE FOUR PRAMĀṆAS",
     "realmId": "realm5",
-    "sanskrit": "वाक्यार्थज्ञानं शब्दज्ञानम्। तत्करणं शब्दः ॥५२॥",
+    "sanskrit": "वाक्यार्थज्ञानं शाब्दज्ञानम्। तत्करणं तु शब्दः।",
     "translation": "Verbal cognition (śābda-jñāna) is the comprehension of the meaning of a sentence, and its instrumental cause is verbal testimony (śabda).",
     "perspective": "Verbal comprehension (śābdabodha) is a distinct, irreducible mode of valid cognition (pramā) produced by the hearing or reading of words (śabda as the karaṇa), aided by the recollection of each word's conventional meaning (padārtha-smṛti) as its intermediate operation (vyāpāra).",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 53,
@@ -1023,15 +668,14 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Saṃśaya, Viparyaya & Tarka",
     "section": "IV. NYĀYA EPISTEMOLOGY: COGNITION (BUDDHI) & THE FOUR PRAMĀṆAS",
     "realmId": "realm4",
-    "sanskrit": "अयथार्थानुभवस्त्रिविधः संशयविपर्ययतर्कभेदात्। एकस्मिन्धर्मिणि विरुद्धनानाधर्मवैशिष्ट्यावगाहि ज्ञानं संशयः। यथा स्थाणुर्वा पुरुषो वेति।\nमिथ्याज्ञानं विपर्ययः। यथा शुक्तौ इदं रजतमिति। व्याप्यारोपेण व्यापकारोपस्तर्कः यथा यदि वह्निर्न स्यात्तर्हि धूमोऽपि न स्यादिति ॥५३॥",
+    "sanskrit": "अयथार्थानुभवस्त्रिविधः – संशयविपर्ययतर्कभेदात्।\nएकस्मिन्धर्मिणि विरुद्धनानाधर्मवैशिष्ट्यावगाहिज्ञानं संशयः।\nयथा स्थाणुर्वा पुरुषो वेति।\nमिथ्याज्ञानं विपर्ययः।\nयथा-शुक्तौ ‘रजतम्’ इति।\nव्याप्यारोपेण व्यापकारोपस्तर्कः।\nयथा यदि वह्निर्न स्यात्तर्हि धूमोऽपि न स्यादिति।",
     "translation": "Invalid apprehension is of three kinds due to the division into doubt (saṃśaya), error (viparyaya), and hypothetical reasoning/reductio (tarka). Doubt is cognition apprehending mutually incompatible characteristics in one and the same subject—for example, \"is this a post or a man?\" Error is false cognition—for example, \"this is silver\" in respect of mother-of-pearl. Hypothetical reasoning is the superimposition of the pervader through the superimposition of the pervaded—for example, \"if there were no fire, there would be no smoke either.\"",
     "perspective": "Nyāya analyzes non-valid cognitions (apramā) into three crucial epistemological categories:",
     "perspectivePoints": [
       "Saṃśaya (Doubt): Oscillation between two contradictory predicates in a single perceived object due to seeing shared features without distinguishing marks; it is the indispensable starting point of philosophical inquiry (vāda).",
       "Viparyaya (Error): Explained by the Nyāya theory of Anyathākhyāti (misapprehension)—the mind misattributes a real property remembered from elsewhere (\"silver\") onto a real perceived object (\"mother-of-pearl\").",
       "Tarka (Reductio ad absurdum): Though technically classified under invalid cognition because it deals with counterfactuals (\"if there were no fire...\"), tarka is an essential logical tool in Nyāya used to eliminate doubt and confirm vyāpti by showing that denying the major term leads to an absurdity."
-    ],
-    "classNotes": []
+    ]
   },
   {
     "id": 54,
@@ -1040,11 +684,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Valid & Invalid Memory",
     "section": "IV. NYĀYA EPISTEMOLOGY: COGNITION (BUDDHI) & THE FOUR PRAMĀṆAS",
     "realmId": "realm4",
-    "sanskrit": "स्मृतिरपि द्विविधा। यथार्थायथार्था च। प्रमाजन्या यथार्था। अप्रमाजन्याऽयथार्था ॥५४॥",
+    "sanskrit": "स्मृतिरपि द्विविधा – यथार्था अयथार्था च।\nप्रमाजन्या यथार्था, अप्रमाजन्या अयथार्था।",
     "translation": "Memory (smṛti) is also of two kinds: valid (yathārthā) and invalid (ayathārthā). That produced by valid cognition (pramā) is valid; that produced by invalid cognition (apramā) is invalid.",
     "perspective": "In Nyāya epistemology, memory (smṛti) is excluded from the primary definition of pramā (which applies strictly to novel, direct apprehension anubhava), because memory merely reproduces past experience without independently verifying reality. Consequently, memory inherits its truth-value entirely from its original source cognition: if derived from pramā, it is accurate; if derived from apramā, it is erroneous.",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 55,
@@ -1053,11 +696,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Pleasure",
     "section": "V. QUALITIES OF THE SOUL (ĀTMA-GUṆAS) & REMAINING CATEGORIES",
     "realmId": "realm3",
-    "sanskrit": "सर्वेषामनुकूलतया वेदनीयं सुखम् ॥५५॥",
+    "sanskrit": "सर्वेषामनुकूलवेदनीयं सुखम्।",
     "translation": "Pleasure (sukha) is that which is experienced by all as agreeable.",
     "perspective": "Pleasure (sukha) is an objective quality of the Soul (Ātman), not an external material object nor the mere absence of pain. It is universally experienced as agreeable (anukūla-vedanīya) and serves as a psychological motivator for human action (pravṛtti).",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 56,
@@ -1066,11 +708,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Pain",
     "section": "V. QUALITIES OF THE SOUL (ĀTMA-GUṆAS) & REMAINING CATEGORIES",
     "realmId": "realm3",
-    "sanskrit": "सर्वेषां प्रतिकूलतया वेदनीयं दुःखम् ॥५६॥",
+    "sanskrit": "प्रतिकूलवेदनीयं दुःखम्।",
     "translation": "Pain (duḥkha) is that which is experienced by all as disagreeable.",
     "perspective": "Pain (duḥkha) is a distinct positive quality inhering in the Soul, universally experienced as disagreeable (pratikūla-vedanīya). In Nyāya soteriology, worldly pleasure is inextricably mixed with pain; therefore, the ultimate goal of Nyāya (Apavarga / liberation) is the absolute, permanent cessation of all twenty-one kinds of duḥkha.",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 57,
@@ -1079,11 +720,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Desire",
     "section": "V. QUALITIES OF THE SOUL (ĀTMA-GUṆAS) & REMAINING CATEGORIES",
     "realmId": "realm3",
-    "sanskrit": "इच्छा कामः ॥५७॥",
+    "sanskrit": "इच्छा कामः।",
     "translation": "Desire (icchā) is longing/wish (kāma).",
     "perspective": "Desire (icchā) is a quality of the Soul arising from the cognition that a particular object is a means to achieving pleasure or avoiding pain (iṣṭasādhanatā-jñāna). In Nyāya psychology, cognition precedes desire, and desire precedes volitional action.",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 58,
@@ -1092,11 +732,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Aversion",
     "section": "V. QUALITIES OF THE SOUL (ĀTMA-GUṆAS) & REMAINING CATEGORIES",
     "realmId": "realm3",
-    "sanskrit": "क्रोधो द्वेषः ॥५८॥",
+    "sanskrit": "क्रोधो द्वेषः।",
     "translation": "Aversion (dveṣa) is anger/hostility (krodha).",
     "perspective": "Aversion (dveṣa) is a quality of the Soul arising from the cognition that an object is a cause of pain or harm (aniṣṭasādhanatā-jñāna), motivating avoidance or destructive action (nivṛtti).",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 59,
@@ -1105,11 +744,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Volition / Effort",
     "section": "V. QUALITIES OF THE SOUL (ĀTMA-GUṆAS) & REMAINING CATEGORIES",
     "realmId": "realm3",
-    "sanskrit": "कृतिः प्रयत्नः ॥५९॥",
+    "sanskrit": "कृतिः प्रयत्नः।",
     "translation": "Volition/effort (prayatna) is purposeful mental exertion (kṛti).",
     "perspective": "Volition/effort (prayatna) is the internal mental exertion of the Soul triggered by desire or aversion, which directly initiates physical motion (karma) in the body via mind-body conjunction (ātma-manaḥ-saṃyoga).",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 60,
@@ -1118,11 +756,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Merit",
     "section": "V. QUALITIES OF THE SOUL (ĀTMA-GUṆAS) & REMAINING CATEGORIES",
     "realmId": "realm3",
-    "sanskrit": "विहितकर्मजन्यो धर्मः ॥६०॥",
+    "sanskrit": "विहितकर्मजन्यो धर्मः।",
     "translation": "Merit (dharma) is that which is produced by enjoined (scripturally prescribed) actions.",
     "perspective": "Merit (dharma) is an imperceptible (atīndriya) moral quality produced in the Soul by performing actions enjoined by authoritative scripture (Veda). Because an action ceases immediately after it is performed, dharma acts as the enduring metaphysical bridge (adṛṣṭa) connecting a virtuous deed to its future pleasurable fruit.",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 61,
@@ -1131,11 +768,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Demerit",
     "section": "V. QUALITIES OF THE SOUL (ĀTMA-GUṆAS) & REMAINING CATEGORIES",
     "realmId": "realm3",
-    "sanskrit": "निषिद्धकर्मजन्यस्त्वधर्मः ॥६१॥",
+    "sanskrit": "निषिद्धकर्मजन्यस्त्वधर्मः।",
     "translation": "Demerit (adharma), on the other hand, is that which is produced by prohibited actions.",
     "perspective": "Demerit (adharma) is the imperceptible quality generated in the Soul by committing scripturally prohibited acts, serving as the moral-causal link that brings about future suffering (duḥkha) in accordance with the law of karma.",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 62,
@@ -1144,11 +780,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Eight Specific Qualities of the Soul",
     "section": "V. QUALITIES OF THE SOUL (ĀTMA-GUṆAS) & REMAINING CATEGORIES",
     "realmId": "realm3",
-    "sanskrit": "बुद्ध्यादयोऽष्टावात्ममात्रविशेषगुणाः ॥६२॥",
+    "sanskrit": "बुद्ध्यादयोऽष्टावात्ममात्रविशेषगुणाः।",
     "translation": "The eight qualities beginning with cognition (cognition, pleasure, pain, desire, aversion, volition, merit, and demerit) are the specific qualities (viśeṣaguṇas) residing solely in the soul (ātman).",
     "perspective": "These eight specific qualities (viśeṣaguṇas)—cognition, pleasure, pain, desire, aversion, volition, merit, and demerit—inhere exclusively in the Soul (Ātman) and never in material elements or the mind. By the logical rule of pariśeṣa (elimination), their direct internal perception (mānasa-pratyakṣa) proves the existence of an immaterial, enduring Soul as their necessary substratum.",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 63,
@@ -1157,11 +792,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Īśvara's Eternal vs. Jīva's Non-Eternal Qualities",
     "section": "V. QUALITIES OF THE SOUL (ĀTMA-GUṆAS) & REMAINING CATEGORIES",
     "realmId": "realm3",
-    "sanskrit": "बुद्धीच्छा प्रयत्ना द्विविधाः। नित्या अनित्याश्च। नित्या ईश्वरस्यानित्या जीवस्य ॥६३॥",
+    "sanskrit": "बुद्धीच्छाप्रयत्ना नित्या अनित्याश्च।\nनित्या ईश्वरस्य, अनित्या जीवस्य।",
     "translation": "Cognition, desire, and volition are each of two kinds: eternal and non-eternal. The eternal ones belong to the Supreme Lord (Īśvara), and the non-eternal ones belong to the individual soul (jīva).",
     "perspective": "This distinction provides the theological foundation of Nyāya: individual souls (jīvas) possess finite, produced, non-eternal cognition, desire, and effort dependent on sense organs and bodies, whereas Īśvara (God) possesses eternal, unproduced, omniscient cognition, eternal desire, and eternal creative effort, enabling Him to fashion the universe from eternal atoms without needing a physical body.",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 64,
@@ -1170,11 +804,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Vega, Bhāvanā & Sthitisthāpaka",
     "section": "V. QUALITIES OF THE SOUL (ĀTMA-GUṆAS) & REMAINING CATEGORIES",
     "realmId": "realm3",
-    "sanskrit": "संस्कारस्त्रिविधः। वेगो भावना स्थितिस्थापकश्चेति। वेगः पृथिव्यादिचतुष्टयमनोवृत्तिः।\nअनुभवजन्या स्मृतिहेतुर्भावना। आत्ममात्रवृत्तिः। अन्यथाकृतस्य पुनस्तदवस्थापकः स्थितिस्थापकः कटादिपृथिवीवृत्तिः ॥६४॥",
+    "sanskrit": "संस्कारस्त्रिविधः – वेगो भावना स्थितिस्थापकश्चेति।\nवेगः पृथिव्यादिचतुष्टयमनोवृत्तिः।\nअनुभवजन्या स्मृतिहेतुर्भावना, आत्ममात्रवृत्तिः।\nअन्यथाकृतस्य पुनस्तदवस्थापादकः स्थितिस्थापकः, कटादिपृथिवीवृत्तिः। इति गुणाः।",
     "translation": "Faculty/impression (saṃskāra) is of three kinds: momentum/speed (vega), mental impression (bhāvanā), and elasticity (sthitisthāpaka). Momentum resides in the four elements beginning with earth (earth, water, fire, air) and in the mind. Mental impression, produced by apprehension and causing memory, resides solely in the soul. Elasticity, which restores a disturbed object to its original state, resides in earthy substances such as a mat (kaṭa) and the like.",
     "perspective": "Under the single category of saṃskāra (latent disposition/faculty), Nyāya unifies physical inertia/momentum (vega), psychological memory-traces (bhāvanā), and physical elasticity (sthitisthāpaka). Epistemologically, bhāvanā is vital because it explains how a past experience (anubhava), though momentary, leaves a lasting impression in the Soul that can later be awakened by similarity or association to produce recollection (smṛti).",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 65,
@@ -1183,11 +816,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Five Kinds of Motion",
     "section": "V. QUALITIES OF THE SOUL (ĀTMA-GUṆAS) & REMAINING CATEGORIES",
     "realmId": "realm6",
-    "sanskrit": "चलनात्मकं कर्म। ऊर्ध्वदेशसंयोगहेतुरुत्क्षेपणम्।\nअधोदेशसंयोगहेतुरपक्षेपणम्। शरीरसंनिकृष्टसंयोगहेतुराकुञ्चनम्। विप्रकृष्टसंयोगहेतुः प्रसारणम्।\nअन्यत्सर्वं गमनम्। पृथिव्यादिचतुष्टयमनोमात्रवृत्ति ॥६५॥",
+    "sanskrit": "चलनात्मकं कर्म।\nऊर्ध्वदेशसंयोगहेतुरुत्क्षेपणम्।\nअधोदेशसंयोगहेतुरपक्षेपणम्।\nशरीरस्य सन्निकृष्टसंयोगहेतुराकुञ्चनम्।\nविप्रकृष्टसंयोगहेतुः प्रसारणम्।\nअन्यत् सर्वं गमनम्।",
     "translation": "Action (karma) is of the nature of motion. Throwing upward (utkṣepaṇa) is the cause of conjunction with an upper region; throwing downward (apakṣepaṇa) is the cause of conjunction with a lower region; contraction (ākuñcana) is the cause of conjunction close to the body; expansion (prasāraṇa) is the cause of conjunction distant from the body; all other motion is locomotion (gamana). Action resides solely in the four elements beginning with earth and in the mind.",
     "perspective": "Action (karma) is strictly restricted to finite, corporeal substances (the four elements and the atomic mind) because motion requires changing spatial relations—something impossible for all-pervading (vibhu) substances like ākāśa or Ātman. Thus, Nyāya refutes the view that the Soul moves during transmigration; the Soul is static and omnipresent, while only the atomic mind (manas) and subtle body migrate.",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 66,
@@ -1196,11 +828,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Para (Sattā) & Apara Universals",
     "section": "V. QUALITIES OF THE SOUL (ĀTMA-GUṆAS) & REMAINING CATEGORIES",
     "realmId": "realm6",
-    "sanskrit": "नित्यमेकमनेकानुगतं सामान्यं द्रव्यगुणकर्मवृत्ति। तद्द्विविधं पराऽपरभेदात्। परं सत्ता। अपरं द्रव्यत्वादिः ॥६६॥",
+    "sanskrit": "नित्यमेकमनेकानुगतं सामान्यम्।\nद्रव्यगुणकर्मवृत्ति।\nतद् द्विविधं पराऽपरभेदात्।\nपरं सत्ता, अपरं द्रव्यत्वादि।",
     "translation": "Generality (sāmānya) is eternal, one, and inherent in many individuals; it resides in substance, quality, and action. It is of two kinds due to the division into higher (para) and lower (apara). The higher is existence/being (sattā); the lower is substanceness (dravyatva) and the like.",
     "perspective": "Nyāya constructs a strict ontological hierarchy of universals (jāti) governed by logical rules (jātibādhakas) to prevent infinite regress: universals inhere only in substances, qualities, and actions—never in another universal, particularity, inherence, or non-existence. Sattā (Existence/Being) is the highest universal (para-sāmānya) unifying all three positive categories, while dravyatva (substanceness) and lower species (gotva, cowness) form descending tiers of classification.",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 67,
@@ -1209,11 +840,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Ultimate Differentiators",
     "section": "V. QUALITIES OF THE SOUL (ĀTMA-GUṆAS) & REMAINING CATEGORIES",
     "realmId": "realm6",
-    "sanskrit": "नित्यद्रव्यवृत्तयो व्यावर्तका विशेषाः ॥६७॥",
+    "sanskrit": "नित्यद्रव्यवृत्तयो व्यावर्तका विशेषाः।",
     "translation": "Particularities (viśeṣas) are the ultimate differentiators residing in eternal substances.",
     "perspective": "In Nyāya realism, every real distinction in our cognition must have an objective ontological ground. Since two earth atoms or two liberated souls share identical qualities and universals, viśeṣa functions as the self-differentiating ultimate principle (svato-vyāvartaka) that keeps eternal entities numerically distinct without needing a further differentiator.",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 68,
@@ -1222,11 +852,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Eternal Relation & Ayutasiddha Pairs",
     "section": "V. QUALITIES OF THE SOUL (ĀTMA-GUṆAS) & REMAINING CATEGORIES",
     "realmId": "realm6",
-    "sanskrit": "नित्यसम्बन्धः समवायः। अयुतसिद्धवृत्तिः। ययोर्द्वयोर्मध्ये एकमविनश्यदपराऽश्रितमेवाऽवतिष्ठते तावयुतसिद्धौ यथा अवयवाऽवयविनौ क्रियाक्रियावन्तौ जातिव्यक्ती विशेषनित्यद्रव्ये चेति ॥६८॥",
+    "sanskrit": "नित्यसम्बन्धः समवायः।\nअयुतसिद्धवृत्तिः।\nययोर्द्वयोर्मध्ये एकमविनश्यदवस्थमपराश्रितमेवाऽवतिष्ठते तावयुतसिद्धौ।\nयथा अवयवाऽवयविनौ, गुणगुणिनौ, क्रियाक्रियावन्तौ, जातिव्यक्ती, विशेषनित्यद्रव्ये चेति।",
     "translation": "Inherence (samavāya) is an eternal relation. It subsists between things that are inseparable (ayutasiddha). Two things are called inseparable when, between them, one exists only as dependent upon the other so long as it is not destroyed—for example, parts and the whole, action and the agent/substance possessing action, universal and individual, and particularity and eternal substance.",
     "perspective": "Samavāya is the logical cement of Nyāya pluralism. Because Nyāya treats the whole (avayavī, e.g., a cloth) as a completely new entity distinct from its parts (avayavas, e.g., threads), and a quality as distinct from its substance, samavāya is required to bind them into a unified, experienced object without collapsing their ontological distinctness.",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 69,
@@ -1235,7 +864,7 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Four Types of Non-Existence",
     "section": "V. QUALITIES OF THE SOUL (ĀTMA-GUṆAS) & REMAINING CATEGORIES",
     "realmId": "realm6",
-    "sanskrit": "अनादिः साऽन्तः प्रागभावः। उत्पत्तेः पूर्वं कार्यस्य। सादिरनन्तः प्रध्वंसः।\nउत्पत्यनन्तरं कार्यस्य। त्रैकालिकसंसर्गाऽवच्छिन्नप्रतियोगिताकोऽत्यन्ताभावः।\nयथा भूतले घटो नास्तीति। तादात्म्यसम्बन्धाऽवच्छिन्नप्रतियोगिताकोऽन्योन्याभावः। यथा घटः पटो नेति ॥६९॥",
+    "sanskrit": "अनादिः साऽन्तः प्रागभावः। उत्पत्तेः पूर्वं कार्यस्य।\nसादिरनन्तः प्रध्वंसः। उत्पत्त्यनन्तरं कार्यस्य।\nत्रैकालिकसंसर्गाऽवच्छिन्नप्रतियोगिताकोऽत्यन्ताभावः।\nयथा भूतले घटो नास्तीति।\nतादात्म्यसम्बन्धाऽवच्छिन्नप्रतियोगिताकोऽन्योन्याभावः।\nयथा घटः पटो नेति।",
     "translation": "Antecedent non-existence (prāgabhāva) is beginningless (anādi) and has an end (sānta); it exists prior to the production of an effect. Emergent/posterior non-existence (pradhvaṃsa) has a beginning (sādi) and is endless (ananta); it exists after the destruction of an effect. Absolute non-existence (atyantābhāva) is that whose counter-positiveness is delimited by a relation across all three times (past, present, and future)—for example, \"there is no pot on the ground.\" Mutual non-existence (anyonyābhāva) is that whose counter-positiveness is delimited by the relation of identity (tādātmya)—for example, \"a pot is not a cloth.\"",
     "perspective": "Navya-Nyāya achieves extraordinary logical precision in analyzing negation by defining each type of absence through its counter-positive (pratiyogī) and limiting relation (avacchedaka):",
     "perspectivePoints": [
@@ -1243,8 +872,7 @@ window.NYAYA_SUTRAS = [
       "Pradhvaṃsa (begun by destruction, endless) proves that a destroyed object never returns as the exact same numerical entity.",
       "Atyantābhāva denies a connection (saṃsarga) across past, present, and future (e.g., lack of color in air, or temporary absence of a pot on a spot).",
       "Anyonyābhāva denies identity (tādātmya), protecting the distinct essence of every category and object (\"A is not B\")."
-    ],
-    "classNotes": []
+    ]
   },
   {
     "id": 70,
@@ -1253,11 +881,10 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Metaphysical Closure of Seven Categories",
     "section": "V. QUALITIES OF THE SOUL (ĀTMA-GUṆAS) & REMAINING CATEGORIES",
     "realmId": "realm6",
-    "sanskrit": "सर्वेषां पदार्थानां यथायथमुक्तेष्वन्तर्भावात्सप्तैव पदार्था इति सिद्धम् ॥७०॥",
+    "sanskrit": "सर्वेषां पदार्थानां यथायथमुक्तेष्वन्तर्भावात्सप्तैव पदार्था इति सिद्धम्।",
     "translation": "Since all entities are duly included within those enumerated above, it is established that there are only seven categories (padārthas).",
     "perspective": "By demonstrating that every conceivable object of knowledge—including Nyāya's sixteen dialectical topics (pramāṇa, saṃśaya, prayojana, hetvābhāsa, etc.)—can be systematically subsumed under these seven ontological categories, Annambhaṭṭa achieves complete metaphysical closure and logical parsimony (lāghava).",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   },
   {
     "id": 71,
@@ -1266,10 +893,9 @@ window.NYAYA_SUTRAS = [
     "englishTitle": "Colophon",
     "section": "VI. COLOPHON (UPASAṂHĀRA)",
     "realmId": "realm6",
-    "sanskrit": "कणादन्यायमतयोर्बालव्युत्पत्तिसिद्धये। अन्नंभट्टेन विदुषा रचितस्तर्कसंग्रहः ॥ इति श्रीमहामहोपाध्याय अन्नंभट्टविरचिततर्कसंग्रहः समाप्तः ॥",
+    "sanskrit": "काणादन्यायमतयोर्बालव्युत्पत्तिसिद्धये।\nअन्नम्भट्टेन विदुषा रचितस्तर्कसङ्ग्रहः।\nइति श्रीमहामहोपाध्यायाऽन्नम्भट्टविरचितस्तर्कसंग्रहः समाप्तः।",
     "translation": "For the attainment of proficiency by beginners in the doctrines of Kaṇāda (Vaiśeṣika) and Nyāya, this Tarkasaṃgraha has been composed by the scholar Annambhaṭṭa. Thus concludes the Tarkasaṃgraha composed by Śrī Mahāmahopādhyāya Annambhaṭṭa.",
     "perspective": "In the colophon, Annambhaṭṭa explicitly affirms the syncretic harmony (samānatantra) between the schools of Kaṇāda (Vaiśeṣika ontology) and Gautama (Nyāya epistemology and logic). By mastering these seven categories and the four means of valid knowledge, a student gains the analytical rigor required to attain Tattva-jñāna (knowledge of reality as it is), which dispels false notions (mithyā-jñāna) and leads to supreme liberation (Niḥśreyasa / Apavarga).",
-    "perspectivePoints": [],
-    "classNotes": []
+    "perspectivePoints": []
   }
 ];

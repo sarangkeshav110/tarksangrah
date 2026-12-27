@@ -652,7 +652,6 @@ window.NYAYA_SANSKRIT_UI = {
     sanskritFirst: { dev: "संस्कृतमुख्यम्", iast: "Saṃskṛta-Mukhyam", eng: "Sanskrit-First Mode" },
     showIast: { dev: "लिप्यन्तरणम् (IAST)", iast: "Lipyantaranam (IAST)", eng: "English Transliteration (IAST)" },
     showEnglish: { dev: "आङ्गलार्थसहायकः", iast: "Āṅgalārtha-Sahāyakaḥ", eng: "English Meaning Helpers" },
-    showClassNotes: { dev: "कक्षाटिप्पणी", iast: "Kakṣā-Ṭippaṇī", eng: "Class Notes (Gujarati)" },
     showPadaccheda: { dev: "पदच्छेदसहायकः", iast: "Padaccheda-Sahāyakaḥ", eng: "Interactive Padaccheda" }
   },
 

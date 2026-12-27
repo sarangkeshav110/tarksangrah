@@ -40,7 +40,6 @@
       theme: "nilakantha-obsidian",
       showIAST: true,
       showEnglish: true,
-      showClassNotes: true,
       progressiveHints: false,
       progress: {}
     };
@@ -58,7 +57,6 @@
           const v1 = JSON.parse(rawV1);
           loaded = {
             ...defaults,
-            showClassNotes: v1.showClassNotes !== undefined ? v1.showClassNotes : true,
             progress: v1.progress || {}
           };
         }
@@ -169,7 +167,6 @@
     document.body.classList.toggle("show-iast", state.showIAST);
     document.body.classList.toggle("hide-iast", !state.showIAST);
     document.body.classList.toggle("show-english", state.showEnglish);
-    document.body.classList.toggle("show-class-notes", state.showClassNotes);
     document.body.classList.toggle("progressive-hints", state.progressiveHints);
   }
 
@@ -842,21 +839,10 @@
           <button type="button" role="switch" aria-checked="${state.showEnglish}" class="switch-btn ${state.showEnglish ? 'on' : ''}" id="sw-english"></button>
         </div>
 
-        <div class="setting-row">
-          <div class="setting-row-text">
-            <strong>Personal Class Notes (ગુજરાતી)</strong>
-            <span>Show Gujarati analogies &amp; Lakṣaṇa-doṣa notes</span>
-          </div>
-          <button type="button" role="switch" aria-checked="${state.showClassNotes}" class="switch-btn ${state.showClassNotes ? 'on' : ''}" id="sw-notes"></button>
-        </div>
-
         <div class="live-script-preview">
           <div class="dev-primary" style="font-size:1.22rem;">गन्धवती पृथिवी</div>
           <div class="iast-text" style="font-size:0.88rem;">Gandhavatī pṛthivī</div>
           <div class="eng-helper" style="font-size:0.8rem;color:var(--text-muted);">Earth is that which possesses smell.</div>
-          <div class="class-note-box" style="margin-top:0.5rem;">
-            <div class="class-note-body gujarati-text" style="font-size:0.8rem;">✦ ગંધ ગુણવાળી પૃથ્વી છે ('વત્' = ધરાવનાર)</div>
-          </div>
         </div>
       </section>
 
@@ -908,13 +894,6 @@
 
     body.querySelector("#sw-english").addEventListener("click", () => {
       state.showEnglish = !state.showEnglish;
-      saveState();
-      applyPreferencesToDOM();
-      renderSettingsDrawer();
-    });
-
-    body.querySelector("#sw-notes").addEventListener("click", () => {
-      state.showClassNotes = !state.showClassNotes;
       saveState();
       applyPreferencesToDOM();
       renderSettingsDrawer();
