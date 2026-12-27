@@ -796,10 +796,10 @@
 
     body.innerHTML = `
       <section>
-        <h3 class="settings-group-title">भाषा-विन्यासः · Language &amp; Script Layers</h3>
+        <h3 class="settings-group-title">Language &amp; Script Layers</h3>
 
         <div class="primary-script-pill">
-          <span>देवनागरी संस्कृतम् · Original Sanskrit</span>
+          <span>Original Sanskrit (Devanāgarī)</span>
           <span>PRIMARY</span>
         </div>
 
@@ -827,7 +827,7 @@
       </section>
 
       <section>
-        <h3 class="settings-group-title">अभ्यास-विकल्पाः · Study Preferences</h3>
+        <h3 class="settings-group-title">Study Preferences</h3>
 
         <div class="setting-row">
           <div class="setting-row-text">
@@ -841,17 +841,17 @@
           <div><kbd>1–9</kbd> Pick option / medallion</div>
           <div><kbd>Enter</kbd> Verify / Next</div>
           <div><kbd>H</kbd> Reveal hint</div>
-          <div><kbd>C</kbd> Toggle Sūtra Codex</div>
+          <div><kbd>C</kbd> Toggle Codex</div>
+          <div><kbd>?</kbd> Toggle Guide</div>
           <div><kbd>,</kbd> Toggle Settings</div>
-          <div><kbd>Esc</kbd> Close drawer</div>
         </div>
 
         <button type="button" class="btn-secondary" id="btn-settings-landing" style="width:100%;margin-bottom:0.6rem;">
-          ✦ Revisit Maṅgalācaraṇa Landing Page
+          Revisit Landing Page
         </button>
 
         ${!confirmResetStep ? `
-          <button type="button" class="danger-zone-btn" id="btn-reset-step1">Reset All Quest Progress</button>
+          <button type="button" class="danger-zone-btn" id="btn-reset-step1">Reset All Progress</button>
         ` : `
           <div style="display:flex;gap:0.5rem;">
             <button type="button" class="btn-secondary" id="btn-reset-cancel" style="flex:1;">Cancel</button>
@@ -921,7 +921,114 @@
     const dr = document.getElementById("settings-drawer");
     if (ov) ov.classList.remove("open");
     if (dr) dr.classList.remove("open");
-    if (!window.NYAYA_CODEX.isOpen()) document.body.classList.remove("drawer-open");
+    if (!window.NYAYA_CODEX.isOpen() && !isGuideOpen()) document.body.classList.remove("drawer-open");
+  }
+
+  // =========================================================================
+  // PLATFORM GUIDE POP-UP MODAL
+  // =========================================================================
+  function renderGuideModal() {
+    const body = document.getElementById("guide-body");
+    if (!body) return;
+    body.innerHTML = `
+      <div class="guide-intro-card">
+        <strong>Welcome to Tarksangrah!</strong> This platform is designed to take you from reading and memorizing the original Sanskrit text of Annambhaṭṭa’s <em>Tarkasaṃgraha</em> to mastering its logic, categories, and definitions through interactive practice.
+      </div>
+
+      <div class="guide-grid">
+        <section class="guide-card">
+          <div class="guide-card-head">
+            <span class="guide-num">1</span>
+            <h3>Study Room</h3>
+          </div>
+          <p class="guide-purpose"><strong>Purpose:</strong> Read, listen to, and memorize all 70 Sūtras in order across the 6 classical Prakaraṇas.</p>
+          <ul class="guide-list">
+            <li><strong>Focused vs. Scroll Mode:</strong> Study one Sūtra at a time (<code>←</code>/<code>→</code>) or read an entire Prakaraṇa continuously with Next/Previous Prakaraṇa buttons.</li>
+            <li><strong>Pronunciation Audio:</strong> Play the exact Sanskrit audio for any single Sūtra, toggle <strong>Loop</strong> for repetition, adjust speed (<code>0.75× / 1× / 1.25×</code>), or play the full Prakaraṇa.</li>
+            <li><strong>On-Demand Layers:</strong> Reveal <em>Padaccheda</em> (word-by-word split), English meaning, IAST transliteration, or an interactive <strong>Visual Diagram</strong> whenever you need help.</li>
+            <li><strong>Recite Mask (50% / 100%):</strong> Blur half or all of the Sanskrit words to test verbatim memorization—tap any blurred word to peek.</li>
+            <li><strong>Study Tracking:</strong> Mark Sūtras as <strong>Studied</strong> to track progress, or click <strong>Ask in Class</strong> to bookmark tough Sūtras under the Flagged filter.</li>
+          </ul>
+        </section>
+
+        <section class="guide-card">
+          <div class="guide-card-head">
+            <span class="guide-num">2</span>
+            <h3>Nyay Quest &amp; Review</h3>
+          </div>
+          <p class="guide-purpose"><strong>Purpose:</strong> Turn passive reading into active mastery through interactive logic games.</p>
+          <ul class="guide-list">
+            <li><strong>6 Open Realms (18 Stages):</strong> Progress through categories, substances, qualities, perception, inference, fallacies, and absence across 10 mini-game formats.</li>
+            <li><strong>Star Mastery:</strong> Earn up to 3 stars per stage to measure how well you recall definitions, classifications, and Nyāya reasoning.</li>
+            <li><strong>Review (Mistake Vault):</strong> Every question you miss in Nyay Quest is automatically saved to the <strong>Review</strong> tab in the top bar so you can drill your weak spots until they stick.</li>
+          </ul>
+        </section>
+
+        <section class="guide-card">
+          <div class="guide-card-head">
+            <span class="guide-num">3</span>
+            <h3>Codex (Quick Reference Desk)</h3>
+          </div>
+          <p class="guide-purpose"><strong>Purpose:</strong> An always-available pocket reference (press <code>C</code> anytime) that slides open without losing your place.</p>
+          <ul class="guide-list">
+            <li><strong>Sūtras Search:</strong> Instantly search all 72 entries by Sanskrit, IAST, English keyword, or Sūtra number.</li>
+            <li><strong>7 Padārthas:</strong> Bird’s-eye hierarchy of all 7 categories and their exact subdivisions.</li>
+            <li><strong>24×9 Matrix:</strong> Interactive grid showing which of the 24 Guṇas reside in which of the 9 Dravyas.</li>
+            <li><strong>Lakṣaṇa &amp; Sannikarṣa:</strong> Cheat sheet for the 3 definition defects and 6 sensory contact chains.</li>
+            <li><strong>5 Hetvābhāsas:</strong> Side-by-side summary of all 5 inference fallacies and their subtypes.</li>
+            <li><strong>Visual Atlas (8 Diagrams):</strong> All 8 interactive concept simulators (Ontology Flow, Venn Simulator, Ray Chains, Anumāna Radar, Kiln Firing, Causal Triad, Abhāva Timeline, and Samavāya Test) in one hub.</li>
+          </ul>
+        </section>
+
+        <section class="guide-card">
+          <div class="guide-card-head">
+            <span class="guide-num">4</span>
+            <h3>Landing Page, Settings &amp; Shortcuts</h3>
+          </div>
+          <p class="guide-purpose"><strong>Purpose:</strong> Tailor how much English/transliteration support you see and navigate quickly.</p>
+          <ul class="guide-list">
+            <li><strong>Maṅgalācaraṇa Splash:</strong> Hover or tap any word in the opening ślokas to inspect its meaning and compound word split (<em>samāsa</em>).</li>
+            <li><strong>Settings (<code>⚙</code>):</strong> Toggle IAST transliteration, English helper text, or Progressive Hints, revisit the landing page, or reset your local progress.</li>
+            <li><strong>Keyboard Shortcuts:</strong> Press <code>C</code> for Codex, <code>?</code> for this Guide, <code>,</code> for Settings, <code>←</code>/<code>→</code> in Study Room, <code>1–9</code> in Quest games, and <code>Esc</code> to close any window.</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="guide-routine-box">
+        <div class="guide-routine-title">Recommended Study Flow</div>
+        <div class="guide-routine-steps">
+          <span><strong>Step 1:</strong> Listen &amp; read a Prakaraṇa in <strong>Study Room</strong></span>
+          <span>→</span>
+          <span><strong>Step 2:</strong> Open <strong>Padaccheda</strong> &amp; <strong>Visual Diagrams</strong> for hard concepts</span>
+          <span>→</span>
+          <span><strong>Step 3:</strong> Practice recall with <strong>Recite Mask</strong></span>
+          <span>→</span>
+          <span><strong>Step 4:</strong> Test yourself in <strong>Nyay Quest</strong> &amp; clear your <strong>Review</strong> vault</span>
+        </div>
+      </div>
+    `;
+  }
+
+  function isGuideOpen() {
+    const d = document.getElementById("guide-drawer");
+    return !!(d && d.classList.contains("open"));
+  }
+
+  function openGuide() {
+    renderGuideModal();
+    const ov = document.getElementById("guide-overlay");
+    const dr = document.getElementById("guide-drawer");
+    if (ov) ov.classList.add("open");
+    if (dr) dr.classList.add("open");
+    document.body.classList.add("drawer-open");
+  }
+
+  function closeGuide() {
+    const ov = document.getElementById("guide-overlay");
+    const dr = document.getElementById("guide-drawer");
+    if (ov) ov.classList.remove("open");
+    if (dr) dr.classList.remove("open");
+    if (!window.NYAYA_CODEX.isOpen() && !isSettingsOpen()) document.body.classList.remove("drawer-open");
   }
 
   // =========================================================================
@@ -1021,11 +1128,31 @@
 
     document.getElementById("btn-open-codex").addEventListener("click", () => {
       closeSettings();
+      closeGuide();
       window.NYAYA_CODEX.open();
     });
 
+    const guideBtn = document.getElementById("btn-open-guide");
+    if (guideBtn) {
+      guideBtn.addEventListener("click", () => {
+        window.NYAYA_CODEX.close();
+        closeSettings();
+        openGuide();
+      });
+    }
+
+    const closeGuideBtn = document.getElementById("btn-close-guide");
+    if (closeGuideBtn) closeGuideBtn.addEventListener("click", closeGuide);
+    const guideOverlay = document.getElementById("guide-overlay");
+    if (guideOverlay) {
+      guideOverlay.addEventListener("click", (e) => {
+        if (e.target.id === "guide-overlay") closeGuide();
+      });
+    }
+
     document.getElementById("btn-open-settings").addEventListener("click", () => {
       window.NYAYA_CODEX.close();
+      closeGuide();
       openSettings();
     });
 
@@ -1065,23 +1192,30 @@
     document.addEventListener("keydown", (e) => {
       const tag = (e.target && e.target.tagName || "").toLowerCase();
       if (tag === "input" || tag === "textarea") {
-        if (e.key === "Escape") { window.NYAYA_CODEX.close(); closeSettings(); }
+        if (e.key === "Escape") { window.NYAYA_CODEX.close(); closeSettings(); closeGuide(); }
         return;
       }
       if (e.key === "Escape") {
         window.NYAYA_CODEX.close();
         closeSettings();
+        closeGuide();
+        return;
+      }
+      if (e.key === "?" && !e.metaKey && !e.ctrlKey) {
+        e.preventDefault();
+        if (isGuideOpen()) closeGuide();
+        else { window.NYAYA_CODEX.close(); closeSettings(); openGuide(); }
         return;
       }
       if (e.key === "," && !e.metaKey && !e.ctrlKey) {
         e.preventDefault();
         if (isSettingsOpen()) closeSettings();
-        else { window.NYAYA_CODEX.close(); openSettings(); }
+        else { window.NYAYA_CODEX.close(); closeGuide(); openSettings(); }
         return;
       }
       if ((e.key === "c" || e.key === "C") && !e.metaKey && !e.ctrlKey) {
         if (window.NYAYA_CODEX.isOpen()) window.NYAYA_CODEX.close();
-        else { closeSettings(); window.NYAYA_CODEX.open(); }
+        else { closeSettings(); closeGuide(); window.NYAYA_CODEX.open(); }
         return;
       }
       if ((e.key === "h" || e.key === "H") && currentView === "stage") {
@@ -1089,13 +1223,13 @@
         if (hintBtn) hintBtn.click();
         return;
       }
-      if (currentView === "study" && !splashActive && !window.NYAYA_CODEX.isOpen() && !isSettingsOpen()) {
+      if (currentView === "study" && !splashActive && !window.NYAYA_CODEX.isOpen() && !isSettingsOpen() && !isGuideOpen()) {
         const main = document.getElementById("app-main");
         if (e.key === "ArrowLeft" && window.NYAYA_STUDY) window.NYAYA_STUDY.step(-1, main, { onPracticeRealm: openRealm });
         else if (e.key === "ArrowRight" && window.NYAYA_STUDY) window.NYAYA_STUDY.step(1, main, { onPracticeRealm: openRealm });
         return;
       }
-      if (currentView === "stage" && !window.NYAYA_CODEX.isOpen() && !isSettingsOpen()) {
+      if (currentView === "stage" && !window.NYAYA_CODEX.isOpen() && !isSettingsOpen() && !isGuideOpen()) {
         if (/^[1-9]$/.test(e.key)) {
           const target = document.querySelector(`[data-key-idx="${e.key}"]:not(:disabled)`);
           if (target) target.click();

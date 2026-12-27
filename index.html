@@ -54,7 +54,11 @@
             <span class="iast-text" style="font-style:normal;font-size:0.78rem;">Codex</span>
           </button>
 
-          <button type="button" class="glass-pill-btn glass-icon-btn" id="btn-open-settings" title="Settings & Glass Themes (Shortcut: ,)" aria-label="Open Settings">
+          <button type="button" class="glass-pill-btn glass-icon-btn" id="btn-open-guide" title="Platform Guide &amp; Features (Shortcut: ?)" aria-label="Open Platform Guide">
+            i
+          </button>
+
+          <button type="button" class="glass-pill-btn glass-icon-btn" id="btn-open-settings" title="Settings (Shortcut: ,)" aria-label="Open Settings">
             ⚙
           </button>
         </div>
@@ -98,13 +102,27 @@
     </aside>
   </div>
 
+  <!-- Glass Platform Guide Centered Modal -->
+  <div id="guide-overlay" class="drawer-overlay settings-modal-overlay" role="dialog" aria-modal="true" aria-label="Platform Guide">
+    <aside id="guide-drawer" class="glass-drawer settings-modal guide-modal">
+      <div class="drawer-header">
+        <div>
+          <h2 class="modal-title-en">Platform Guide</h2>
+          <p>How to use every section and feature to master Tarkasaṃgraha</p>
+        </div>
+        <button type="button" class="btn-close-drawer" id="btn-close-guide" aria-label="Close Guide">✕</button>
+      </div>
+      <div id="guide-body" class="settings-body guide-body"></div>
+    </aside>
+  </div>
+
   <!-- Glass Settings Centered Modal -->
   <div id="settings-overlay" class="drawer-overlay settings-modal-overlay" role="dialog" aria-modal="true" aria-label="Settings">
     <aside id="settings-drawer" class="glass-drawer settings-drawer settings-modal">
       <div class="drawer-header">
         <div>
-          <h2>विन्यासः <span class="iast-text" style="font-size:0.95rem;font-weight:500;">· Settings</span></h2>
-          <p>Customize Sanskrit script layers, hints &amp; study preferences</p>
+          <h2 class="modal-title-en">Settings</h2>
+          <p>Customize script layers, hints &amp; study preferences</p>
         </div>
         <button type="button" class="btn-close-drawer" id="btn-close-settings" aria-label="Close Settings">✕</button>
       </div>
