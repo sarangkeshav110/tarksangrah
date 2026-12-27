@@ -162,22 +162,19 @@
     return null;
   }
 
+  function syncSectionTheme() {
+    const activeTheme = (splashActive || currentView === "study")
+      ? "nilakantha-obsidian"
+      : "ganges-twilight";
+    document.documentElement.dataset.theme = activeTheme;
+  }
+
   function applyPreferencesToDOM() {
-    document.documentElement.dataset.theme = state.theme;
+    syncSectionTheme();
     document.body.classList.toggle("show-iast", state.showIAST);
     document.body.classList.toggle("hide-iast", !state.showIAST);
     document.body.classList.toggle("show-english", state.showEnglish);
     document.body.classList.toggle("progressive-hints", state.progressiveHints);
-  }
-
-  function setTheme(themeId) {
-    state.theme = themeId;
-    saveState();
-    applyPreferencesToDOM();
-    // Sync active highlights in Landing strip and Settings drawer without resetting view
-    document.querySelectorAll("[data-select-theme]").forEach(el => {
-      el.classList.toggle("active", el.dataset.selectTheme === themeId);
-    });
   }
 
   // =========================================================================
@@ -290,6 +287,7 @@
     if (!overlay) return;
     const shlokas = window.NYAYA_MANGALACHARANA || [];
     splashActive = true;
+    syncSectionTheme();
     saveSessionNav({ screen: "splash" });
     overlay.classList.remove("splash-hidden", "splash-exiting");
     document.body.classList.add("drawer-open");
@@ -395,6 +393,7 @@
     const overlay = document.getElementById("splash-overlay");
     if (!overlay) return;
     splashActive = true;
+    syncSectionTheme();
     saveSessionNav({ screen: "pathway" });
     overlay.classList.remove("splash-hidden", "splash-exiting");
     document.body.classList.add("drawer-open");
@@ -468,6 +467,7 @@
     const overlay = document.getElementById("splash-overlay");
     if (!overlay || !splashActive) return;
     splashActive = false;
+    syncSectionTheme();
     overlay.classList.add("splash-exiting");
     if (typeof overlay._cleanupCanvas === "function") overlay._cleanupCanvas();
     document.body.classList.remove("drawer-open");
@@ -788,33 +788,13 @@
   }
 
   // =========================================================================
-  // GLASS SETTINGS & 7-THEME STUDIO DRAWER
+  // GLASS SETTINGS POP-UP MODAL
   // =========================================================================
   function renderSettingsDrawer() {
     const body = document.getElementById("settings-body");
     if (!body) return;
-    const themes = window.NYAYA_THEMES || [];
 
     body.innerHTML = `
-      <section>
-        <h3 class="settings-group-title">✦ Modern Glass Theme Studio (7 Options)</h3>
-        <div class="theme-swatch-grid">
-          ${themes.map(t => `
-            <button type="button" class="theme-swatch-card ${state.theme === t.id ? 'active' : ''}" data-select-theme="${t.id}" title="${esc(t.tagline)}">
-              <div class="swatch-preview" style="background: ${t.swatchBg}">
-                <div class="swatch-mini-glass" style="background: ${t.swatchGlass}"></div>
-                <div class="swatch-dots">
-                  <span style="background: ${t.swatchAccent}"></span>
-                  <span style="background: ${t.swatchSecondary}"></span>
-                </div>
-              </div>
-              <div class="swatch-name">${esc(t.name)}</div>
-              <div class="swatch-cat">${esc(t.category)}</div>
-            </button>
-          `).join("")}
-        </div>
-      </section>
-
       <section>
         <h3 class="settings-group-title">भाषा-विन्यासः · Language &amp; Script Layers</h3>
 
@@ -880,10 +860,6 @@
         `}
       </section>
     `;
-
-    body.querySelectorAll("[data-select-theme]").forEach(btn => {
-      btn.addEventListener("click", () => setTheme(btn.dataset.selectTheme));
-    });
 
     body.querySelector("#sw-iast").addEventListener("click", () => {
       state.showIAST = !state.showIAST;
@@ -992,15 +968,20 @@
   }
 
   function syncHeaderModeSwitcher() {
+    const isStudy = currentView === "study";
     const swStudy = document.getElementById("nav-mode-study");
     const swPractice = document.getElementById("nav-mode-practice");
-    if (swStudy) swStudy.classList.toggle("active", currentView === "study");
-    if (swPractice) swPractice.classList.toggle("active", currentView !== "study");
+    const btnAbhyasa = document.getElementById("btn-open-abhyasa");
+    if (swStudy) swStudy.classList.toggle("active", isStudy);
+    if (swPractice) swPractice.classList.toggle("active", !isStudy);
+    if (btnAbhyasa) btnAbhyasa.style.display = isStudy ? "none" : "";
+    document.body.classList.toggle("mode-study", isStudy);
   }
 
   function renderApp() {
     const main = document.getElementById("app-main");
     if (!main) return;
+    syncSectionTheme();
     syncHeaderModeSwitcher();
     if (currentView === "study" && window.NYAYA_STUDY) {
       window.NYAYA_STUDY.render(main, {

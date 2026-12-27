@@ -367,7 +367,7 @@
                     <span class="prak-num">${esc(p.num)}</span>
                     <span class="prak-labels">
                       <span class="prak-dev">${esc(p.dev)}</span>
-                      <span class="prak-sub">${esc(p.eng)}</span>
+                      <span class="prak-sub prak-sub-iast">${esc(p.iast)}</span>
                     </span>
                     <span class="prak-count">${done}/${p.sutraIds.length}</span>
                   </button>
@@ -509,6 +509,22 @@
                 return s ? renderSutraCard(s, false) : "";
               }).join("")}
             </div>
+            ${sidebarFilter !== "flagged" ? (() => {
+              const prakIdx = PRAKARANAS.findIndex(p => p.id === prak.id);
+              const prevPrak = prakIdx > 0 ? PRAKARANAS[prakIdx - 1] : null;
+              const nextPrak = prakIdx >= 0 && prakIdx + 1 < PRAKARANAS.length ? PRAKARANAS[prakIdx + 1] : null;
+              return `
+                <div class="study-focused-nav study-prak-nav">
+                  <button type="button" class="btn-secondary" id="btn-prak-prev" ${!prevPrak ? "disabled" : ""}>
+                    ← पूर्वप्रकरणम् · ${prevPrak ? esc(prevPrak.dev) : "Previous"}
+                  </button>
+                  <span class="study-pos-indicator">${prakIdx + 1} / ${PRAKARANAS.length}</span>
+                  <button type="button" class="btn-primary" id="btn-prak-next" ${!nextPrak ? "disabled" : ""}>
+                    ${nextPrak ? esc(nextPrak.dev) : "Next"} · अग्रिमप्रकरणम् →
+                  </button>
+                </div>
+              `;
+            })() : ""}
             <div class="study-bridge-footer glass-surface">
               <div>
                 <strong class="dev-primary" style="font-size:1.15rem;">${esc(prak.dev)} समाप्तम्</strong>
@@ -773,6 +789,35 @@
     const bridgeBtn = mount.querySelector("#btn-study-practice-bridge");
     if (bridgeBtn && callbacks && typeof callbacks.onPracticeRealm === "function") {
       bridgeBtn.addEventListener("click", () => callbacks.onPracticeRealm(prak.realmId));
+    }
+
+    // Scroll Mode (PrakaraṇaPāṭha) Previous / Next Prakaraṇa Navigation
+    const prakIdx = PRAKARANAS.findIndex(p => p.id === prak.id);
+    const prevPrakBtn = mount.querySelector("#btn-prak-prev");
+    if (prevPrakBtn && prakIdx > 0) {
+      prevPrakBtn.addEventListener("click", () => {
+        const targetPrak = PRAKARANAS[prakIdx - 1];
+        sidebarFilter = "all";
+        studyState.activePrakarana = targetPrak.id;
+        studyState.activeSutraId = targetPrak.sutraIds[0];
+        if (window.NYAYA_AUDIO_PLAYER) window.NYAYA_AUDIO_PLAYER.stop();
+        saveStudyState();
+        render(mount, callbacks);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+    const nextPrakBtn = mount.querySelector("#btn-prak-next");
+    if (nextPrakBtn && prakIdx >= 0 && prakIdx + 1 < PRAKARANAS.length) {
+      nextPrakBtn.addEventListener("click", () => {
+        const targetPrak = PRAKARANAS[prakIdx + 1];
+        sidebarFilter = "all";
+        studyState.activePrakarana = targetPrak.id;
+        studyState.activeSutraId = targetPrak.sutraIds[0];
+        if (window.NYAYA_AUDIO_PLAYER) window.NYAYA_AUDIO_PLAYER.stop();
+        saveStudyState();
+        render(mount, callbacks);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
     }
   }
 

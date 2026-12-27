@@ -4144,3 +4144,50 @@ kbd {
 .codex-atlas-stage {
   width: 100%;
 }
+
+/* ============================================================
+   STUDY ROOM & SETTINGS MODAL REFINEMENTS
+   ============================================================ */
+body.mode-study #btn-open-abhyasa {
+  display: none !important;
+}
+
+.prak-sub-iast {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.77rem;
+  letter-spacing: 0.01em;
+}
+
+.study-prak-nav {
+  margin-top: 1.15rem;
+  margin-bottom: 1.15rem;
+}
+
+/* Centered Mid-Screen Pop-up Modal for Settings */
+.settings-modal-overlay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.glass-drawer.settings-modal {
+  position: relative;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  width: min(500px, 94vw);
+  max-height: min(86vh, 720px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48), var(--glow-accent);
+  transform: translateY(14px) scale(0.96);
+  opacity: 0;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.glass-drawer.settings-modal.open {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
