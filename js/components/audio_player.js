@@ -10,7 +10,39 @@
   let rangeEnd = 0;
   let loopSutra = false;
   let playbackRate = 1.0;
+  let playToken = 0;
+  let stopTimer = null;
   const listeners = new Set();
+
+  function clearStopTimer() {
+    if (stopTimer !== null) {
+      clearInterval(stopTimer);
+      stopTimer = null;
+    }
+  }
+
+  function checkSutraBoundary() {
+    if (!audio || mode !== "sutra" || rangeEnd <= rangeStart) return;
+    if (audio.currentTime >= rangeEnd) {
+      if (loopSutra) {
+        audio.currentTime = rangeStart;
+        audio.play().catch(() => {});
+      } else {
+        clearStopTimer();
+        audio.pause();
+        mode = "idle";
+        activeSutraId = null;
+        notify();
+      }
+    }
+  }
+
+  function startStopTimer() {
+    clearStopTimer();
+    if (typeof setInterval !== "undefined") {
+      stopTimer = setInterval(checkSutraBoundary, 50);
+    }
+  }
 
   function notify() {
     const snap = getState();
@@ -44,16 +76,7 @@
   if (audio) {
     audio.preload = "metadata";
     audio.addEventListener("timeupdate", () => {
-      if (mode === "sutra" && rangeEnd > rangeStart && audio.currentTime >= rangeEnd) {
-        if (loopSutra) {
-          audio.currentTime = rangeStart;
-          audio.play().catch(() => {});
-        } else {
-          audio.pause();
-          mode = "idle";
-          activeSutraId = null;
-        }
-      }
+      checkSutraBoundary();
       notify();
     });
     audio.addEventListener("ended", () => {
@@ -61,21 +84,30 @@
         audio.currentTime = rangeStart;
         audio.play().catch(() => {});
       } else {
+        clearStopTimer();
         mode = "idle";
         activeSutraId = null;
         activeTrackId = null;
       }
       notify();
     });
-    audio.addEventListener("play", notify);
-    audio.addEventListener("pause", notify);
+    audio.addEventListener("play", () => {
+      if (mode === "sutra") startStopTimer();
+      notify();
+    });
+    audio.addEventListener("pause", () => {
+      clearStopTimer();
+      notify();
+    });
     audio.addEventListener("loadedmetadata", notify);
   }
 
   function loadAndSeek(src, startSec) {
     if (!audio) return;
+    const token = ++playToken;
     const sameSrc = audio.getAttribute("data-src") === src;
     const playFrom = () => {
+      if (token !== playToken) return;
       audio.playbackRate = playbackRate;
       try { audio.currentTime = Math.max(0, startSec); } catch (e) {}
       audio.play().catch(() => {});
@@ -157,6 +189,8 @@
       notify();
     },
     stop() {
+      playToken++;
+      clearStopTimer();
       if (audio) audio.pause();
       mode = "idle";
       activeSutraId = null;

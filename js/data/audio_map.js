@@ -198,434 +198,434 @@ window.NYAYA_AUDIO = {
     "0": {
       "trackId": "01_uddesh",
       "file": "audio/01_uddesh.mp3",
-      "start": 4.63,
-      "end": 20.29
+      "start": 4.67,
+      "end": 19.49
     },
     "1": {
       "trackId": "01_uddesh",
       "file": "audio/01_uddesh.mp3",
-      "start": 19.99,
-      "end": 24.02
+      "start": 24.37,
+      "end": 32.98
     },
     "2": {
       "trackId": "01_uddesh",
       "file": "audio/01_uddesh.mp3",
-      "start": 23.72,
-      "end": 33.34
+      "start": 33.48,
+      "end": 42.92
     },
     "3": {
       "trackId": "01_uddesh",
       "file": "audio/01_uddesh.mp3",
-      "start": 33.04,
-      "end": 67.6
+      "start": 43.6,
+      "end": 67.07
     },
     "4": {
       "trackId": "01_uddesh",
       "file": "audio/01_uddesh.mp3",
-      "start": 67.3,
-      "end": 74.34
+      "start": 67.87,
+      "end": 76.54
     },
     "5": {
       "trackId": "01_uddesh",
       "file": "audio/01_uddesh.mp3",
-      "start": 74.04,
-      "end": 81.92
+      "start": 77.18,
+      "end": 81.55
     },
     "6": {
       "trackId": "01_uddesh",
       "file": "audio/01_uddesh.mp3",
-      "start": 81.62,
-      "end": 91.74
+      "start": 82.04,
+      "end": 87.67
     },
     "7": {
       "trackId": "01_uddesh",
       "file": "audio/01_uddesh.mp3",
-      "start": 91.44,
-      "end": 94.9
+      "start": 88.2,
+      "end": 91.26
     },
     "8": {
       "trackId": "01_uddesh",
       "file": "audio/01_uddesh.mp3",
-      "start": 94.6,
-      "end": 104.02
+      "start": 91.94,
+      "end": 103.68
     },
     "9": {
       "trackId": "02_dravya",
       "file": "audio/02_dravya.mp3",
-      "start": 5.02,
-      "end": 40.85
+      "start": 5.07,
+      "end": 40.27
     },
     "10": {
       "trackId": "02_dravya",
       "file": "audio/02_dravya.mp3",
-      "start": 40.55,
-      "end": 73.98
+      "start": 41.19,
+      "end": 77.46
     },
     "11": {
       "trackId": "02_dravya",
       "file": "audio/02_dravya.mp3",
-      "start": 73.68,
-      "end": 129.94
+      "start": 78.57,
+      "end": 132.87
     },
     "12": {
       "trackId": "02_dravya",
       "file": "audio/02_dravya.mp3",
-      "start": 129.64,
-      "end": 165.2
+      "start": 133.46,
+      "end": 169.25
     },
     "13": {
       "trackId": "02_dravya",
       "file": "audio/02_dravya.mp3",
-      "start": 164.9,
-      "end": 181.83
+      "start": 169.74,
+      "end": 181.4
     },
     "14": {
       "trackId": "02_dravya",
       "file": "audio/02_dravya.mp3",
-      "start": 181.53,
-      "end": 185.06
+      "start": 182.0,
+      "end": 188.37
     },
     "15": {
       "trackId": "02_dravya",
       "file": "audio/02_dravya.mp3",
-      "start": 184.76,
-      "end": 193.65
+      "start": 188.88,
+      "end": 196.93
     },
     "16": {
       "trackId": "02_dravya",
       "file": "audio/02_dravya.mp3",
-      "start": 193.35,
-      "end": 201.39
+      "start": 197.57,
+      "end": 205.13
     },
     "17": {
       "trackId": "02_dravya",
       "file": "audio/02_dravya.mp3",
-      "start": 201.09,
-      "end": 226.85
+      "start": 205.77,
+      "end": 226.5
     },
     "18": {
       "trackId": "02_dravya",
       "file": "audio/02_dravya.mp3",
-      "start": 226.55,
+      "start": 226.98,
       "end": 239.05
     },
     "19": {
       "trackId": "03_guna",
       "file": "audio/03_guna.mp3",
-      "start": 5.67,
-      "end": 35.79
+      "start": 5.72,
+      "end": 31.28
     },
     "20": {
       "trackId": "03_guna",
       "file": "audio/03_guna.mp3",
-      "start": 35.49,
-      "end": 52.58
+      "start": 31.99,
+      "end": 52.11
     },
     "21": {
       "trackId": "03_guna",
       "file": "audio/03_guna.mp3",
-      "start": 52.28,
-      "end": 65.65
+      "start": 52.81,
+      "end": 65.1
     },
     "22": {
       "trackId": "03_guna",
       "file": "audio/03_guna.mp3",
-      "start": 65.35,
-      "end": 92.66
+      "start": 65.97,
+      "end": 92.1
     },
     "23": {
       "trackId": "03_guna",
       "file": "audio/03_guna.mp3",
-      "start": 92.36,
-      "end": 110.05
+      "start": 92.98,
+      "end": 109.46
     },
     "24": {
       "trackId": "03_guna",
       "file": "audio/03_guna.mp3",
-      "start": 109.75,
-      "end": 138.56
+      "start": 110.4,
+      "end": 138.2
     },
     "25": {
       "trackId": "03_guna",
       "file": "audio/03_guna.mp3",
-      "start": 138.26,
-      "end": 154.92
+      "start": 138.69,
+      "end": 154.4
     },
     "26": {
       "trackId": "03_guna",
       "file": "audio/03_guna.mp3",
-      "start": 154.62,
-      "end": 164.3
+      "start": 155.2,
+      "end": 163.73
     },
     "27": {
       "trackId": "03_guna",
       "file": "audio/03_guna.mp3",
-      "start": 164.0,
-      "end": 173.25
+      "start": 164.62,
+      "end": 172.72
     },
     "28": {
       "trackId": "03_guna",
       "file": "audio/03_guna.mp3",
-      "start": 172.95,
-      "end": 181.71
+      "start": 173.53,
+      "end": 181.09
     },
     "29": {
       "trackId": "03_guna",
       "file": "audio/03_guna.mp3",
-      "start": 181.41,
-      "end": 216.23
+      "start": 182.1,
+      "end": 215.65
     },
     "30": {
       "trackId": "03_guna",
       "file": "audio/03_guna.mp3",
-      "start": 215.93,
-      "end": 224.55
+      "start": 216.54,
+      "end": 224.05
     },
     "31": {
       "trackId": "03_guna",
       "file": "audio/03_guna.mp3",
-      "start": 224.25,
-      "end": 257.66
+      "start": 224.78,
+      "end": 257.08
     },
     "32": {
       "trackId": "03_guna",
       "file": "audio/03_guna.mp3",
-      "start": 257.36,
-      "end": 266.93
+      "start": 257.99,
+      "end": 266.44
     },
     "33": {
       "trackId": "03_guna",
       "file": "audio/03_guna.mp3",
-      "start": 266.63,
-      "end": 290.13
+      "start": 267.2,
+      "end": 290.15
     },
     "34": {
       "trackId": "04_gnan",
       "file": "audio/04_gnan.mp3",
-      "start": 0.68,
-      "end": 55.07
+      "start": 0.71,
+      "end": 54.59
     },
     "35": {
       "trackId": "04_gnan",
       "file": "audio/04_gnan.mp3",
-      "start": 54.77,
-      "end": 72.92
+      "start": 55.31,
+      "end": 72.43
     },
     "36": {
       "trackId": "04_gnan",
       "file": "audio/04_gnan.mp3",
-      "start": 72.62,
-      "end": 86.38
+      "start": 73.19,
+      "end": 85.97
     },
     "37": {
       "trackId": "04_gnan",
       "file": "audio/04_gnan.mp3",
-      "start": 86.08,
-      "end": 145.93
+      "start": 86.54,
+      "end": 145.94
     },
     "38": {
       "trackId": "05_pratyaksha",
       "file": "audio/05_pratyaksha.mp3",
-      "start": 6.37,
-      "end": 50.63
+      "start": 1.21,
+      "end": 42.62
     },
     "39": {
       "trackId": "05_pratyaksha",
       "file": "audio/05_pratyaksha.mp3",
-      "start": 50.33,
-      "end": 174.94
+      "start": 43.32,
+      "end": 174.95
     },
     "40": {
       "trackId": "06_anuman",
       "file": "audio/06_anuman.mp3",
-      "start": 4.42,
-      "end": 49.97
+      "start": 4.45,
+      "end": 49.46
     },
     "41": {
       "trackId": "06_anuman",
       "file": "audio/06_anuman.mp3",
-      "start": 49.67,
-      "end": 161.51
+      "start": 50.25,
+      "end": 153.27
     },
     "42": {
       "trackId": "06_anuman",
       "file": "audio/06_anuman.mp3",
-      "start": 161.21,
-      "end": 193.75
+      "start": 154.06,
+      "end": 185.27
     },
     "43": {
       "trackId": "06_anuman",
       "file": "audio/06_anuman.mp3",
-      "start": 193.45,
-      "end": 201.48
+      "start": 186.61,
+      "end": 198.05
     },
     "44": {
       "trackId": "06_anuman",
       "file": "audio/06_anuman.mp3",
-      "start": 201.18,
-      "end": 309.65
+      "start": 198.67,
+      "end": 304.79
     },
     "45": {
       "trackId": "06_anuman",
       "file": "audio/06_anuman.mp3",
-      "start": 309.35,
-      "end": 332.86
+      "start": 305.47,
+      "end": 332.91
     },
     "46": {
       "trackId": "07_hetvabhas",
       "file": "audio/07_hetvabhas.mp3",
-      "start": 0.0,
-      "end": 281.51
+      "start": 0.35,
+      "end": 281.67
     },
     "47": {
       "trackId": "08_upaman",
       "file": "audio/08_upaman.mp3",
-      "start": 0.79,
-      "end": 48.88
+      "start": 5.32,
+      "end": 48.6
     },
     "48": {
       "trackId": "09_shabda",
       "file": "audio/09_shabda.mp3",
-      "start": 4.43,
-      "end": 28.65
+      "start": 4.47,
+      "end": 28.1
     },
     "49": {
       "trackId": "09_shabda",
       "file": "audio/09_shabda.mp3",
-      "start": 28.35,
-      "end": 55.7
+      "start": 28.95,
+      "end": 55.26
     },
     "50": {
       "trackId": "09_shabda",
       "file": "audio/09_shabda.mp3",
-      "start": 55.4,
-      "end": 89.66
+      "start": 55.91,
+      "end": 89.14
     },
     "51": {
       "trackId": "09_shabda",
       "file": "audio/09_shabda.mp3",
-      "start": 89.36,
-      "end": 108.94
+      "start": 89.95,
+      "end": 108.53
     },
     "52": {
       "trackId": "09_shabda",
       "file": "audio/09_shabda.mp3",
-      "start": 108.64,
-      "end": 116.6
+      "start": 109.11,
+      "end": 116.62
     },
     "53": {
       "trackId": "10_avashishta",
       "file": "audio/10_avashishta.mp3",
-      "start": 5.2,
-      "end": 48.98
+      "start": 5.25,
+      "end": 48.57
     },
     "54": {
       "trackId": "10_avashishta",
       "file": "audio/10_avashishta.mp3",
-      "start": 48.68,
-      "end": 64.64
+      "start": 49.14,
+      "end": 63.87
     },
     "55": {
       "trackId": "10_avashishta",
       "file": "audio/10_avashishta.mp3",
-      "start": 64.34,
-      "end": 70.55
+      "start": 65.15,
+      "end": 70.15
     },
     "56": {
       "trackId": "10_avashishta",
       "file": "audio/10_avashishta.mp3",
-      "start": 70.25,
-      "end": 74.97
+      "start": 70.69,
+      "end": 74.51
     },
     "57": {
       "trackId": "10_avashishta",
       "file": "audio/10_avashishta.mp3",
-      "start": 74.67,
-      "end": 77.83
+      "start": 75.19,
+      "end": 77.41
     },
     "58": {
       "trackId": "10_avashishta",
       "file": "audio/10_avashishta.mp3",
-      "start": 77.53,
-      "end": 80.79
+      "start": 78.03,
+      "end": 80.41
     },
     "59": {
       "trackId": "10_avashishta",
       "file": "audio/10_avashishta.mp3",
-      "start": 80.49,
-      "end": 83.95
+      "start": 80.93,
+      "end": 83.52
     },
     "60": {
       "trackId": "10_avashishta",
       "file": "audio/10_avashishta.mp3",
-      "start": 83.65,
-      "end": 88.09
+      "start": 84.13,
+      "end": 87.72
     },
     "61": {
       "trackId": "10_avashishta",
       "file": "audio/10_avashishta.mp3",
-      "start": 87.79,
-      "end": 92.96
+      "start": 88.22,
+      "end": 92.35
     },
     "62": {
       "trackId": "10_avashishta",
       "file": "audio/10_avashishta.mp3",
-      "start": 92.66,
-      "end": 99.19
+      "start": 93.31,
+      "end": 98.78
     },
     "63": {
       "trackId": "10_avashishta",
       "file": "audio/10_avashishta.mp3",
-      "start": 98.89,
-      "end": 111.25
+      "start": 99.37,
+      "end": 110.84
     },
     "64": {
       "trackId": "10_avashishta",
       "file": "audio/10_avashishta.mp3",
-      "start": 110.95,
-      "end": 145.97
+      "start": 111.41,
+      "end": 145.61
     },
     "65": {
       "trackId": "11_karmadi",
       "file": "audio/11_karmadi.mp3",
-      "start": 4.93,
-      "end": 34.92
+      "start": 4.98,
+      "end": 34.52
     },
     "66": {
       "trackId": "11_karmadi",
       "file": "audio/11_karmadi.mp3",
-      "start": 34.62,
-      "end": 53.72
+      "start": 35.08,
+      "end": 53.32
     },
     "67": {
       "trackId": "11_karmadi",
       "file": "audio/11_karmadi.mp3",
-      "start": 53.42,
-      "end": 60.05
+      "start": 53.86,
+      "end": 59.73
     },
     "68": {
       "trackId": "11_karmadi",
       "file": "audio/11_karmadi.mp3",
-      "start": 59.75,
-      "end": 93.2
+      "start": 60.12,
+      "end": 92.46
     },
     "69": {
       "trackId": "11_karmadi",
       "file": "audio/11_karmadi.mp3",
-      "start": 92.9,
-      "end": 136.59
+      "start": 93.7,
+      "end": 136.13
     },
     "70": {
       "trackId": "11_karmadi",
       "file": "audio/11_karmadi.mp3",
-      "start": 136.29,
-      "end": 147.87
+      "start": 136.8,
+      "end": 147.88
     },
     "71": {
       "trackId": "12_upasamhara",
       "file": "audio/12_upasamhara.mp3",
-      "start": 0.78,
-      "end": 23.88
+      "start": 0.83,
+      "end": 24.1
     }
   }
 };
