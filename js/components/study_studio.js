@@ -142,7 +142,8 @@
       openLayers[sutraId] = {
         activeTab: null, // null | "padaccheda" | "english" | "gujarati"
         visual: false,
-        activeWordIdx: -1
+        activeWordIdx: -1,
+        showAllGlosses: false
       };
     }
     return openLayers[sutraId];
@@ -273,30 +274,56 @@
         <!-- Optional On-Demand Layers -->
         ${ls.activeTab === 'padaccheda' && padData ? `
           <div class="study-drawer-box glass-reveal">
-            <div class="study-box-kicker">पदच्छेदः</div>
-            <div class="study-pada-chips">
-              ${padData.words.map((w, wIdx) => `
-                <button type="button" class="study-pada-chip ${ls.activeWordIdx === wIdx ? 'active' : ''}"
-                        data-pad-sid="${sutra.id}" data-pad-idx="${wIdx}">
-                  ${esc(w.dev)}
-                </button>
-              `).join("")}
+            <div class="study-pada-header-row">
+              <div class="study-box-kicker" style="margin:0;">पदच्छेदः</div>
+              <button type="button" class="study-show-all-btn ${ls.showAllGlosses ? 'active' : ''}" data-toggle-all-gloss="${sutra.id}">${ls.showAllGlosses ? 'Hide All' : 'Show All'}</button>
             </div>
-            <div class="study-pada-gloss" id="study-pad-gloss-${sutra.id}">
-              ${activeWord ? `
-                <div class="study-pada-main-row">
-                  <span class="splash-gloss-dev">${esc(activeWord.dev)}</span>
-                  <span class="splash-gloss-iast">${esc(activeWord.iast)}</span>
-                  <span class="study-pada-meaning">— ${esc(activeWord.meaning)}</span>
-                </div>
-                ${activeGrammar ? `
-                  <div class="study-pada-grammar-row">
-                    <span class="grammar-tag">व्याकरणम्</span>
-                    <span class="study-pada-grammar-text">${esc(activeGrammar)}</span>
+            ${ls.showAllGlosses ? `
+              <div class="study-all-glosses-list">
+                ${padData.words.map((w, wIdx) => {
+                  const gram = getWordGrammar(sutra.id, wIdx);
+                  return `
+                    <div class="study-all-gloss-item">
+                      <div class="study-pada-main-row">
+                        <span class="splash-gloss-dev">${esc(w.dev)}</span>
+                        <span class="splash-gloss-iast iast-text">${esc(w.iast)}</span>
+                        <span class="study-pada-meaning">— ${esc(w.meaning)}</span>
+                      </div>
+                      ${gram ? `
+                        <div class="study-pada-grammar-row">
+                          <span class="grammar-tag">व्याकरणम्</span>
+                          <span class="study-pada-grammar-text">${esc(gram)}</span>
+                        </div>
+                      ` : ""}
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            ` : `
+              <div class="study-pada-chips">
+                ${padData.words.map((w, wIdx) => `
+                  <button type="button" class="study-pada-chip ${ls.activeWordIdx === wIdx ? 'active' : ''}"
+                          data-pad-sid="${sutra.id}" data-pad-idx="${wIdx}">
+                    ${esc(w.dev)}
+                  </button>
+                `).join("")}
+              </div>
+              <div class="study-pada-gloss" id="study-pad-gloss-${sutra.id}">
+                ${activeWord ? `
+                  <div class="study-pada-main-row">
+                    <span class="splash-gloss-dev">${esc(activeWord.dev)}</span>
+                    <span class="splash-gloss-iast">${esc(activeWord.iast)}</span>
+                    <span class="study-pada-meaning">— ${esc(activeWord.meaning)}</span>
                   </div>
-                ` : ""}
-              ` : `<span class="study-pada-idle">✦ पदं चिनुत · પદ પર હોવર કે ક્લિક કરો</span>`}
-            </div>
+                  ${activeGrammar ? `
+                    <div class="study-pada-grammar-row">
+                      <span class="grammar-tag">व्याकरणम्</span>
+                      <span class="study-pada-grammar-text">${esc(activeGrammar)}</span>
+                    </div>
+                  ` : ""}
+                ` : `<span class="study-pada-idle">✦ पदं चिनुत · પદ પર હોવર કે ક્લિક કરો</span>`}
+              </div>
+            `}
           </div>
         ` : ""}
 
@@ -797,6 +824,15 @@
         `;
       }
     }
+
+    mount.querySelectorAll("[data-toggle-all-gloss]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const sid = Number(btn.dataset.toggleAllGloss);
+        const ls = getLayerState(sid);
+        ls.showAllGlosses = !ls.showAllGlosses;
+        render(mount, callbacks);
+      });
+    });
 
     mount.querySelectorAll("[data-pad-sid]").forEach(btn => {
       btn.addEventListener("mouseenter", () => showPada(btn));

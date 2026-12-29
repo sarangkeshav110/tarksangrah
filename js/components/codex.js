@@ -34,14 +34,19 @@
     };
   }
 
+  function toDevNum(n) {
+    const digits = ["०", "१", "२", "३", "४", "५", "६", "७", "८", "९"];
+    return String(n).replace(/\d/g, d => digits[Number(d)]);
+  }
+
   function getFilteredSutras() {
     const sutras = window.NYAYA_SUTRAS || [];
     const q = searchQuery.trim().toLowerCase();
     return sutras.filter(s => {
-      if (realmFilter === "padaccheda" && !(window.NYAYA_PADACCHEDA && window.NYAYA_PADACCHEDA[s.id])) return false;
-      if (realmFilter !== "all" && realmFilter !== "padaccheda" && s.realmId !== realmFilter) return false;
+      if (realmFilter !== "all" && s.realmId !== realmFilter) return false;
       if (!q) return true;
       const hay = [
+        s.id, toDevNum(s.id),
         s.label, s.iastTitle, s.englishTitle, s.sanskrit,
         s.translation, s.perspective,
         ...(s.perspectivePoints || [])
@@ -56,29 +61,13 @@
       return `<div class="empty-state">No sūtras match “${esc(searchQuery)}”. Try “द्रव्य”, “dravatva”, “vyāpti”, or “22”.</div>`;
     }
     return `
-      <div class="codex-count">Showing ${filtered.length} of ${total} entries</div>
+      <div class="codex-count">${filtered.length} / ${total}</div>
       <div class="sutra-list">
         ${filtered.map(s => {
           const isHighlight = focusedSutraId === s.id;
-          const hasPad = window.NYAYA_PADACCHEDA_UI && window.NYAYA_PADACCHEDA_UI.hasData(s.id);
           return `
-            <article class="sutra-card ${isHighlight ? 'sutra-focused' : ''}" id="codex-sutra-${s.id}">
-              <div class="sutra-card-top">
-                <span class="sutra-badge">${esc(s.label)}</span>
-                <h4 class="sutra-title">
-                  <span class="dev-primary" style="font-size:1rem;">${esc(s.devTitle || s.iastTitle)}</span>
-                  <span class="sutra-eng-sub eng-helper"> — ${esc(s.englishTitle)}</span>
-                </h4>
-              </div>
-              <div class="sutra-sanskrit-block">${esc(s.sanskrit).replace(/\n/g, "<br>")}</div>
-              ${hasPad ? window.NYAYA_PADACCHEDA_UI.render(s.id) : ""}
-              <p class="sutra-translation eng-helper"><strong>Translation:</strong> ${annotate(s.translation)}</p>
-              ${s.perspective ? `<p class="sutra-perspective eng-helper"><strong>Nyāya Perspective:</strong> ${annotate(s.perspective)}</p>` : ""}
-              ${s.perspectivePoints && s.perspectivePoints.length ? `
-                <ul class="sutra-points eng-helper">
-                  ${s.perspectivePoints.map(pt => `<li>${annotate(pt)}</li>`).join("")}
-                </ul>
-              ` : ""}
+            <article class="sutra-card sutra-card-minimal ${isHighlight ? 'sutra-focused' : ''}" id="codex-sutra-${s.id}">
+              <div class="sutra-sanskrit-block sutra-minimal-text"><span class="sutra-num-prefix">${toDevNum(s.id)}.</span> ${esc(s.sanskrit).replace(/\n/g, "<br>")}</div>
             </article>
           `;
         }).join("")}
@@ -87,15 +76,16 @@
   }
 
   function renderSutrasTab() {
+    const sutras = window.NYAYA_SUTRAS || [];
+    const countFor = (rid) => rid === "all" ? sutras.length : sutras.filter(s => s.realmId === rid).length;
     const filters = [
-      { id: "all", label: "सर्वम् · All (72)" },
-      { id: "padaccheda", label: "पदच्छेदः · Word-Split (72)" },
-      { id: "realm1", label: "I · पदार्थ" },
-      { id: "realm2", label: "II · द्रव्य" },
-      { id: "realm3", label: "III · गुण" },
-      { id: "realm4", label: "IV · प्रमाण" },
-      { id: "realm5", label: "V · अनुमान" },
-      { id: "realm6", label: "VI · अभाव" }
+      { id: "all", label: `सर्वम् (${countFor("all")})` },
+      { id: "realm1", label: `पदार्थ (${countFor("realm1")})` },
+      { id: "realm2", label: `द्रव्य (${countFor("realm2")})` },
+      { id: "realm3", label: `गुण (${countFor("realm3")})` },
+      { id: "realm4", label: `प्रमाण (${countFor("realm4")})` },
+      { id: "realm5", label: `अनुमान (${countFor("realm5")})` },
+      { id: "realm6", label: `अभाव (${countFor("realm6")})` }
     ];
 
     const filtered = getFilteredSutras();
@@ -400,7 +390,7 @@
       if (tabName) activeTab = tabName;
       if (filterOverride) {
         activeTab = "sutras";
-        realmFilter = filterOverride;
+        realmFilter = filterOverride === "padaccheda" ? "all" : filterOverride;
         searchQuery = "";
         focusedSutraId = null;
       } else if (sutraId !== null && sutraId !== undefined) {
