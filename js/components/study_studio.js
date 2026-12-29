@@ -273,7 +273,7 @@
         <!-- Optional On-Demand Layers -->
         ${ls.activeTab === 'padaccheda' && padData ? `
           <div class="study-drawer-box glass-reveal">
-            <div class="study-box-kicker">पदच्छेदः · Hover or tap any pada for meaning &amp; grammar</div>
+            <div class="study-box-kicker">पदच्छेदः</div>
             <div class="study-pada-chips">
               ${padData.words.map((w, wIdx) => `
                 <button type="button" class="study-pada-chip ${ls.activeWordIdx === wIdx ? 'active' : ''}"
@@ -292,19 +292,19 @@
                 ${activeGrammar ? `
                   <div class="study-pada-grammar-row">
                     <span class="grammar-tag">व्याकरणम्</span>
-                    <span>${esc(activeGrammar)}</span>
+                    <span class="study-pada-grammar-text">${esc(activeGrammar)}</span>
                   </div>
                 ` : ""}
-              ` : `<span class="study-pada-idle">✦ Hover or tap any Sanskrit word chip above for its meaning &amp; grammar breakdown</span>`}
+              ` : `<span class="study-pada-idle">✦ पदं चिनुत · પદ પર હોવર કે ક્લિક કરો</span>`}
             </div>
           </div>
         ` : ""}
 
         ${ls.activeTab === 'english' ? `
           <div class="study-drawer-box glass-reveal">
-            <div class="study-box-kicker">English Translation &amp; Nyāya Exposition <span class="gloss-hint-inline">(Hover underlined words for definitions)</span></div>
+            <div class="study-box-kicker">English Translation</div>
             <p class="study-eng-trans">${annotate(sutra.translation)}</p>
-            ${sutra.perspective ? `<p class="study-eng-persp"><strong>Nyāya Perspective:</strong> ${annotate(sutra.perspective)}</p>` : ""}
+            ${sutra.perspective ? `<p class="study-eng-persp study-persp-divider"><strong>Nyāya Perspective:</strong> ${annotate(sutra.perspective)}</p>` : ""}
             ${sutra.perspectivePoints && sutra.perspectivePoints.length ? `
               <ul class="study-eng-list">
                 ${sutra.perspectivePoints.map(pt => `<li>${annotate(pt)}</li>`).join("")}
@@ -791,7 +791,7 @@
           ${gram ? `
             <div class="study-pada-grammar-row">
               <span class="grammar-tag">व्याकरणम्</span>
-              <span>${esc(gram)}</span>
+              <span class="study-pada-grammar-text">${esc(gram)}</span>
             </div>
           ` : ""}
         `;

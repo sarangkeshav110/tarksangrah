@@ -4628,6 +4628,19 @@ body.mode-study #btn-open-abhyasa {
   flex-shrink: 0;
 }
 
+.study-pada-grammar-text {
+  font-family: "Noto Sans Gujarati", var(--font-dev), var(--font-sans);
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+}
+
+.study-persp-divider {
+  margin-top: 0.85rem !important;
+  padding-top: 0.78rem;
+  border-top: 1px solid var(--border-glass);
+}
+
 @media (max-width: 720px) {
   .study-mask-icon-only {
     width: auto;
