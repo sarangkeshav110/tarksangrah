@@ -118,12 +118,29 @@
     } catch (e) {}
   }
 
+  function toDevNum(n) {
+    const digits = ["०", "१", "२", "३", "४", "५", "६", "७", "८", "९"];
+    return String(n).replace(/\d/g, d => digits[Number(d)]);
+  }
+
+  function getSanskritSutraBadge(sutra) {
+    const id = Number(sutra.id);
+    if (id === 0) return "मङ्गलाचरणम्";
+    if (id === 71) return "उपसंहारः";
+    return `सूत्रम् ${toDevNum(id)}`;
+  }
+
+  function getWordGrammar(sutraId, wordIdx) {
+    const gMap = window.NYAYA_PADACCHEDA_GRAMMAR;
+    if (!gMap) return "";
+    const arr = gMap[sutraId] || gMap[String(sutraId)];
+    return (arr && arr[wordIdx]) ? arr[wordIdx] : "";
+  }
+
   function getLayerState(sutraId) {
     if (!openLayers[sutraId]) {
       openLayers[sutraId] = {
-        padaccheda: false,
-        english: false,
-        gujarati: false,
+        activeTab: null, // null | "padaccheda" | "english" | "gujarati"
         visual: false,
         activeWordIdx: -1
       };
@@ -186,6 +203,7 @@
     const isFlagged = !!studyState.flagged[sutra.id];
 
     const activeWord = (padData && ls.activeWordIdx >= 0 && padData.words[ls.activeWordIdx]) ? padData.words[ls.activeWordIdx] : null;
+    const activeGrammar = activeWord ? getWordGrammar(sutra.id, ls.activeWordIdx) : "";
     const ap = window.NYAYA_AUDIO_PLAYER;
     const hasAudio = ap && ap.getSutraAudio(sutra.id);
     const apState = ap ? ap.getState() : {};
@@ -196,18 +214,18 @@
       <article class="study-sutra-card glass-card ${isStudied ? 'is-studied' : ''}" data-study-sutra="${sutra.id}">
         <div class="study-card-top">
           <div class="study-card-id-group">
-            <span class="sutra-badge">${esc(sutra.label)}</span>
+            <span class="sutra-badge sutra-badge-dev">${esc(getSanskritSutraBadge(sutra))}</span>
             <div class="study-card-title-stack">
               ${sutra.devTitle ? `<span class="study-card-dev-title dev-primary">${esc(sutra.devTitle)}</span>` : ""}
               ${sutra.englishTitle ? `<span class="study-card-eng-title">${esc(sutra.englishTitle)}</span>` : ""}
             </div>
           </div>
           <div class="study-card-status-actions">
-            <button type="button" class="study-flag-btn ${isFlagged ? 'active' : ''}" data-toggle-flag="${sutra.id}" title="Flag to revisit or ask in class">
-              ${isFlagged ? '⚑ Flagged' : '⚐ Ask in Class'}
+            <button type="button" class="study-icon-action study-flag-btn ${isFlagged ? 'active' : ''}" data-toggle-flag="${sutra.id}" title="${isFlagged ? 'Flagged to ask in class' : 'Flag to ask in class'}" aria-label="Flag to ask in class" aria-pressed="${isFlagged ? 'true' : 'false'}">
+              ${isFlagged ? '⚑' : '⚐'}
             </button>
-            <button type="button" class="study-done-btn ${isStudied ? 'active' : ''}" data-toggle-studied="${sutra.id}" title="Mark this Sūtra as studied/memorized">
-              ${isStudied ? '✓ Studied' : '○ Mark Studied'}
+            <button type="button" class="study-icon-action study-done-btn ${isStudied ? 'active' : ''}" data-toggle-studied="${sutra.id}" title="${isStudied ? 'Marked as studied' : 'Mark as studied'}" aria-label="Mark as studied" aria-pressed="${isStudied ? 'true' : 'false'}">
+              ${isStudied ? '✓' : '○'}
             </button>
           </div>
         </div>
@@ -217,45 +235,45 @@
         ${globalReciteMask ? `<div class="study-mask-hint" style="font-size:0.78rem;color:var(--text-secondary);margin:-0.35rem 0 0.75rem;opacity:0.85;">✦ Tap blurred words to peek</div>` : ""}
         ${!globalReciteMask && padData ? `<div class="study-iast-inline iast-text">${esc(padData.words.map(w => w.iast).join(" "))}</div>` : ""}
 
-        <!-- Cleanly Grouped Controls: Audio | Study Layers -->
+        <!-- Minimalist Controls: Audio Icons | 3-Option Segmented Toggle | Right-Aligned Visual -->
         <div class="study-layer-bar">
           ${hasAudio ? `
             <div class="layer-group layer-group-audio">
-              <button type="button" class="layer-pill ${isPlayingThis ? 'audio-playing' : ''}" data-play-sutra="${sutra.id}" title="Listen to Sanskrit pronunciation of this Sūtra">
-                ${isPlayingThis ? '⏹ Stop' : '🔊 Listen'}
+              <button type="button" class="layer-icon-btn ${isPlayingThis ? 'audio-playing' : ''}" data-play-sutra="${sutra.id}" title="${isPlayingThis ? 'Stop pronunciation audio' : 'Listen to Sūtra pronunciation'}" aria-label="${isPlayingThis ? 'Stop audio' : 'Listen'}">
+                ${isPlayingThis ? '⏹' : '🔊'}
               </button>
-              <button type="button" class="layer-pill ${apState.loopSutra ? 'active' : ''}" data-toggle-loop="1" title="Loop single Sūtra audio for recitation practice">
-                ↻ Loop${apState.loopSutra ? ' ON' : ''}
+              <button type="button" class="layer-icon-btn ${apState.loopSutra ? 'active' : ''}" data-toggle-loop="1" title="${apState.loopSutra ? 'Loop ON (click to disable)' : 'Loop Sūtra audio'}" aria-label="Loop audio" aria-pressed="${apState.loopSutra ? 'true' : 'false'}">
+                ↻
               </button>
             </div>
             <span class="layer-sep" aria-hidden="true"></span>
           ` : ""}
-          <div class="layer-group layer-group-study">
+          <div class="study-layer-segment" role="group" aria-label="Sūtra study layers">
             ${padData ? `
-              <button type="button" class="layer-pill ${ls.padaccheda ? 'active' : ''}" data-layer="padaccheda" data-sid="${sutra.id}">
+              <button type="button" class="seg-layer-btn ${ls.activeTab === 'padaccheda' ? 'active' : ''}" data-layer-tab="padaccheda" data-sid="${sutra.id}">
                 पदच्छेदः
               </button>
             ` : ""}
-            <button type="button" class="layer-pill ${ls.english ? 'active' : ''}" data-layer="english" data-sid="${sutra.id}">
+            <button type="button" class="seg-layer-btn ${ls.activeTab === 'english' ? 'active' : ''}" data-layer-tab="english" data-sid="${sutra.id}">
               English
             </button>
             ${gujText ? `
-              <button type="button" class="layer-pill ${ls.gujarati ? 'active' : ''}" data-layer="gujarati" data-sid="${sutra.id}">
+              <button type="button" class="seg-layer-btn ${ls.activeTab === 'gujarati' ? 'active' : ''}" data-layer-tab="gujarati" data-sid="${sutra.id}">
                 ગુજરાતી
               </button>
             ` : ""}
-            ${sutraDiags.length ? `
-              <button type="button" class="layer-pill layer-pill-visual ${ls.visual ? 'active' : ''}" data-layer="visual" data-sid="${sutra.id}" title="Open interactive Nyāya concept diagram for this Sūtra">
-                ◈ Visual Diagram${sutraDiags.length > 1 ? ` (${sutraDiags.length})` : ""}
-              </button>
-            ` : ""}
           </div>
+          ${sutraDiags.length ? `
+            <button type="button" class="layer-pill layer-pill-visual layer-pill-right ${ls.visual ? 'active' : ''}" data-toggle-visual="${sutra.id}" title="Open interactive visual diagram for this Sūtra">
+              Visual
+            </button>
+          ` : ""}
         </div>
 
         <!-- Optional On-Demand Layers -->
-        ${ls.padaccheda && padData ? `
+        ${ls.activeTab === 'padaccheda' && padData ? `
           <div class="study-drawer-box glass-reveal">
-            <div class="study-box-kicker">पदच्छेदः · Word-by-Word Breakdown (Hover or tap any pada)</div>
+            <div class="study-box-kicker">पदच्छेदः · Hover or tap any pada for meaning &amp; grammar</div>
             <div class="study-pada-chips">
               ${padData.words.map((w, wIdx) => `
                 <button type="button" class="study-pada-chip ${ls.activeWordIdx === wIdx ? 'active' : ''}"
@@ -266,15 +284,23 @@
             </div>
             <div class="study-pada-gloss" id="study-pad-gloss-${sutra.id}">
               ${activeWord ? `
-                <span class="splash-gloss-dev">${esc(activeWord.dev)}</span>
-                <span class="splash-gloss-iast">${esc(activeWord.iast)}</span>
-                <span class="study-pada-meaning">— ${esc(activeWord.meaning)}</span>
-              ` : `<span class="study-pada-idle">✦ Hover or tap any Sanskrit word chip above for its exact meaning</span>`}
+                <div class="study-pada-main-row">
+                  <span class="splash-gloss-dev">${esc(activeWord.dev)}</span>
+                  <span class="splash-gloss-iast">${esc(activeWord.iast)}</span>
+                  <span class="study-pada-meaning">— ${esc(activeWord.meaning)}</span>
+                </div>
+                ${activeGrammar ? `
+                  <div class="study-pada-grammar-row">
+                    <span class="grammar-tag">व्याकरणम्</span>
+                    <span>${esc(activeGrammar)}</span>
+                  </div>
+                ` : ""}
+              ` : `<span class="study-pada-idle">✦ Hover or tap any Sanskrit word chip above for its meaning &amp; grammar breakdown</span>`}
             </div>
           </div>
         ` : ""}
 
-        ${ls.english ? `
+        ${ls.activeTab === 'english' ? `
           <div class="study-drawer-box glass-reveal">
             <div class="study-box-kicker">English Translation &amp; Nyāya Exposition <span class="gloss-hint-inline">(Hover underlined words for definitions)</span></div>
             <p class="study-eng-trans">${annotate(sutra.translation)}</p>
@@ -287,7 +313,7 @@
           </div>
         ` : ""}
 
-        ${ls.gujarati && gujText ? `
+        ${ls.activeTab === 'gujarati' && gujText ? `
           <div class="study-drawer-box study-guj-box glass-reveal">
             <div class="study-box-kicker">ગુજરાતી · Class Explanation</div>
             <p class="study-guj-text">${esc(gujText)}</p>
@@ -435,8 +461,8 @@
                   प्रकरणपाठः · Scroll
                 </button>
               </div>
-              <button type="button" class="study-mask-global-btn ${globalReciteMask ? 'active' : ''}" id="btn-global-recite-mask" aria-pressed="${globalReciteMask ? 'true' : 'false'}" title="Blur Sanskrit text to practice verbatim recitation (tap words to peek)">
-                👁 Recite Mask: ${globalReciteMask ? 'ON' : 'OFF'}
+              <button type="button" class="study-mask-global-btn study-mask-icon-only ${globalReciteMask ? 'active' : ''}" id="btn-global-recite-mask" aria-pressed="${globalReciteMask ? 'true' : 'false'}" aria-label="Toggle Recite Mask" title="${globalReciteMask ? 'Recite Mask ON (click to show text)' : 'Toggle Recite Mask (blur Sanskrit text)'}">
+                👁
               </button>
             </div>
           </div>
@@ -692,18 +718,28 @@
           const sid = Number(b.dataset.playSutra);
           const playing = st.mode === "sutra" && st.activeSutraId === sid && st.isPlaying;
           b.classList.toggle("audio-playing", playing);
-          b.textContent = playing ? "⏹ Stop" : "🔊 Listen";
+          b.textContent = playing ? "⏹" : "🔊";
+          b.title = playing ? "Stop pronunciation audio" : "Listen to Sūtra pronunciation";
         });
       });
     }
 
-    // Per-Sutra Layer Toggles
-    mount.querySelectorAll("[data-layer]").forEach(btn => {
+    // Per-Sutra 3-Option Segmented Layer Switch (पदच्छेदः | English | ગુજરાતી) + Independent Visual Toggle
+    mount.querySelectorAll("[data-layer-tab]").forEach(btn => {
       btn.addEventListener("click", () => {
         const sid = Number(btn.dataset.sid);
-        const layer = btn.dataset.layer;
+        const tab = btn.dataset.layerTab;
         const ls = getLayerState(sid);
-        ls[layer] = !ls[layer];
+        ls.activeTab = (ls.activeTab === tab) ? null : tab;
+        render(mount, callbacks);
+      });
+    });
+
+    mount.querySelectorAll("[data-toggle-visual]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const sid = Number(btn.dataset.toggleVisual);
+        const ls = getLayerState(sid);
+        ls.visual = !ls.visual;
         render(mount, callbacks);
       });
     });
@@ -745,10 +781,19 @@
       }
       const box = document.getElementById(`study-pad-gloss-${sid}`);
       if (box) {
+        const gram = getWordGrammar(sid, wIdx);
         box.innerHTML = `
-          <span class="splash-gloss-dev">${esc(w.dev)}</span>
-          <span class="splash-gloss-iast">${esc(w.iast)}</span>
-          <span class="study-pada-meaning">— ${esc(w.meaning)}</span>
+          <div class="study-pada-main-row">
+            <span class="splash-gloss-dev">${esc(w.dev)}</span>
+            <span class="splash-gloss-iast">${esc(w.iast)}</span>
+            <span class="study-pada-meaning">— ${esc(w.meaning)}</span>
+          </div>
+          ${gram ? `
+            <div class="study-pada-grammar-row">
+              <span class="grammar-tag">व्याकरणम्</span>
+              <span>${esc(gram)}</span>
+            </div>
+          ` : ""}
         `;
       }
     }
