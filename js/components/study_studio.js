@@ -14,6 +14,14 @@
       .replace(/'/g, "&#39;");
   }
 
+  function annotate(str) {
+    if (str == null) return "";
+    if (window.NYAYA_GLOSSARY && typeof window.NYAYA_GLOSSARY.annotate === "function") {
+      return window.NYAYA_GLOSSARY.annotate(String(str));
+    }
+    return esc(str);
+  }
+
   // Exact 6 Classical Prakaranas of Tarkasamgraha
   const PRAKARANAS = [
     {
@@ -98,9 +106,10 @@
   const studyState = loadStudyState();
   let sidebarFilter = "all"; // "all" | "flagged" | "unstudied"
   let mobileSidebarOpen = false;
+  let globalReciteMask = false;
   let selectedAudioTrackId = null;
   let audioUnsub = null;
-  // Per-sutra ephemeral revealed layers: { [sutraId]: { padaccheda, english, iast, maskLevel (0|50|100), activeWordIdx } }
+  // Per-sutra ephemeral revealed layers: { [sutraId]: { padaccheda, english, gujarati, visual, activeWordIdx } }
   const openLayers = {};
 
   function saveStudyState() {
@@ -114,9 +123,8 @@
       openLayers[sutraId] = {
         padaccheda: false,
         english: false,
-        iast: false,
+        gujarati: false,
         visual: false,
-        maskLevel: 0,
         activeWordIdx: -1
       };
     }
@@ -153,10 +161,10 @@
     return Object.keys(studyState.flagged).filter(k => studyState.flagged[k]).map(Number).sort((a, b) => a - b);
   }
 
-  // Render Mula Sanskrit text with optional Recitation Blur-and-Peek Mask (0%, 50%, 100%)
-  function renderMulaText(sutra, maskLevel) {
+  // Render Mula Sanskrit text with optional global Recitation Blur-and-Peek Mask (0% or 100%)
+  function renderMulaText(sutra, isMasked) {
     const raw = sutra.sanskrit || "";
-    if (!maskLevel) {
+    if (!isMasked) {
       return `<div class="study-mula-text">${esc(raw).replace(/\n/g, "<br>")}</div>`;
     }
     const lines = raw.split("\n");
@@ -164,11 +172,7 @@
       <div class="study-mula-text study-masked">
         ${lines.map(line => {
           const words = line.split(/\s+/).filter(Boolean);
-          return `<div class="mula-line">${words.map((w, i) => {
-            const shouldMask = maskLevel === 100 ? true : (i % 2 === 1);
-            if (!shouldMask) return `<span>${esc(w)}</span>`;
-            return `<span class="recite-word" role="button" tabindex="0" aria-pressed="false" title="Tap or click to peek">${esc(w)}</span>`;
-          }).join(" ")}</div>`;
+          return `<div class="mula-line">${words.map(w => `<span class="recite-word" role="button" tabindex="0" aria-pressed="false" title="Tap or click to peek">${esc(w)}</span>`).join(" ")}</div>`;
         }).join("")}
       </div>
     `;
@@ -177,10 +181,10 @@
   function renderSutraCard(sutra, isFocusedMode) {
     const ls = getLayerState(sutra.id);
     const padData = window.NYAYA_PADACCHEDA && window.NYAYA_PADACCHEDA[sutra.id];
+    const gujText = window.NYAYA_GUJARATI && window.NYAYA_GUJARATI[String(sutra.id)];
     const isStudied = !!studyState.studied[sutra.id];
     const isFlagged = !!studyState.flagged[sutra.id];
 
-    const maskLabel = ls.maskLevel === 0 ? "👁 Recite Mask" : (ls.maskLevel === 50 ? "👁 Mask: 50%" : "👁 Mask: 100%");
     const activeWord = (padData && ls.activeWordIdx >= 0 && padData.words[ls.activeWordIdx]) ? padData.words[ls.activeWordIdx] : null;
     const ap = window.NYAYA_AUDIO_PLAYER;
     const hasAudio = ap && ap.getSutraAudio(sutra.id);
@@ -193,7 +197,10 @@
         <div class="study-card-top">
           <div class="study-card-id-group">
             <span class="sutra-badge">${esc(sutra.label)}</span>
-            <span class="study-card-subtitle iast-text" style="font-style:normal;">${esc(sutra.iastTitle)}</span>
+            <div class="study-card-title-stack">
+              ${sutra.devTitle ? `<span class="study-card-dev-title dev-primary">${esc(sutra.devTitle)}</span>` : ""}
+              ${sutra.englishTitle ? `<span class="study-card-eng-title">${esc(sutra.englishTitle)}</span>` : ""}
+            </div>
           </div>
           <div class="study-card-status-actions">
             <button type="button" class="study-flag-btn ${isFlagged ? 'active' : ''}" data-toggle-flag="${sutra.id}" title="Flag to revisit or ask in class">
@@ -206,50 +213,46 @@
         </div>
 
         <!-- Pure Mula Sanskrit Front-and-Center -->
-        ${renderMulaText(sutra, ls.maskLevel)}
-        ${ls.maskLevel > 0 ? `<div class="study-mask-hint" style="font-size:0.78rem;color:var(--text-secondary);margin:-0.35rem 0 0.75rem;opacity:0.85;">✦ Tap blurred words to peek</div>` : ""}
+        ${renderMulaText(sutra, globalReciteMask)}
+        ${globalReciteMask ? `<div class="study-mask-hint" style="font-size:0.78rem;color:var(--text-secondary);margin:-0.35rem 0 0.75rem;opacity:0.85;">✦ Tap blurred words to peek</div>` : ""}
+        ${!globalReciteMask && padData ? `<div class="study-iast-inline iast-text">${esc(padData.words.map(w => w.iast).join(" "))}</div>` : ""}
 
-        <!-- Compact On-Demand Layer Pills -->
+        <!-- Cleanly Grouped Controls: Audio | Study Layers -->
         <div class="study-layer-bar">
           ${hasAudio ? `
-            <button type="button" class="layer-pill ${isPlayingThis ? 'audio-playing' : ''}" data-play-sutra="${sutra.id}" title="Listen to Sanskrit pronunciation of this Sūtra">
-              ${isPlayingThis ? '⏹ Stop Audio' : '🔊 Listen'}
-            </button>
-            <button type="button" class="layer-pill ${apState.loopSutra ? 'active' : ''}" data-toggle-loop="1" title="Loop single Sūtra audio for recitation practice">
-              ↻ Loop ${apState.loopSutra ? 'ON' : ''}
-            </button>
+            <div class="layer-group layer-group-audio">
+              <button type="button" class="layer-pill ${isPlayingThis ? 'audio-playing' : ''}" data-play-sutra="${sutra.id}" title="Listen to Sanskrit pronunciation of this Sūtra">
+                ${isPlayingThis ? '⏹ Stop' : '🔊 Listen'}
+              </button>
+              <button type="button" class="layer-pill ${apState.loopSutra ? 'active' : ''}" data-toggle-loop="1" title="Loop single Sūtra audio for recitation practice">
+                ↻ Loop${apState.loopSutra ? ' ON' : ''}
+              </button>
+            </div>
+            <span class="layer-sep" aria-hidden="true"></span>
           ` : ""}
-          ${padData ? `
-            <button type="button" class="layer-pill ${ls.padaccheda ? 'active' : ''}" data-layer="padaccheda" data-sid="${sutra.id}">
-              पदच्छेदः · Padaccheda
+          <div class="layer-group layer-group-study">
+            ${padData ? `
+              <button type="button" class="layer-pill ${ls.padaccheda ? 'active' : ''}" data-layer="padaccheda" data-sid="${sutra.id}">
+                पदच्छेदः
+              </button>
+            ` : ""}
+            <button type="button" class="layer-pill ${ls.english ? 'active' : ''}" data-layer="english" data-sid="${sutra.id}">
+              English
             </button>
-          ` : ""}
-          <button type="button" class="layer-pill ${ls.english ? 'active' : ''}" data-layer="english" data-sid="${sutra.id}">
-            English Meaning
-          </button>
-          ${padData ? `
-            <button type="button" class="layer-pill ${ls.iast ? 'active' : ''}" data-layer="iast" data-sid="${sutra.id}">
-              IAST Transliteration
-            </button>
-          ` : ""}
-          <button type="button" class="layer-pill ${ls.maskLevel > 0 ? 'active' : ''}" data-cycle-mask="${sutra.id}" title="Blur Sanskrit words to practice verbatim recitation (hover/tap to peek)">
-            ${maskLabel}
-          </button>
-          ${sutraDiags.length ? `
-            <button type="button" class="layer-pill layer-pill-visual ${ls.visual ? 'active' : ''}" data-layer="visual" data-sid="${sutra.id}" title="Open interactive Nyāya concept diagram for this Sūtra">
-              ◈ Visual Diagram${sutraDiags.length > 1 ? ` (${sutraDiags.length})` : ""}
-            </button>
-          ` : ""}
+            ${gujText ? `
+              <button type="button" class="layer-pill ${ls.gujarati ? 'active' : ''}" data-layer="gujarati" data-sid="${sutra.id}">
+                ગુજરાતી
+              </button>
+            ` : ""}
+            ${sutraDiags.length ? `
+              <button type="button" class="layer-pill layer-pill-visual ${ls.visual ? 'active' : ''}" data-layer="visual" data-sid="${sutra.id}" title="Open interactive Nyāya concept diagram for this Sūtra">
+                ◈ Visual Diagram${sutraDiags.length > 1 ? ` (${sutraDiags.length})` : ""}
+              </button>
+            ` : ""}
+          </div>
         </div>
 
         <!-- Optional On-Demand Layers -->
-        ${ls.iast && padData ? `
-          <div class="study-drawer-box glass-reveal">
-            <div class="study-box-kicker">IAST Transliteration</div>
-            <div class="study-iast-line">${esc(padData.words.map(w => w.iast).join(" "))}</div>
-          </div>
-        ` : ""}
-
         ${ls.padaccheda && padData ? `
           <div class="study-drawer-box glass-reveal">
             <div class="study-box-kicker">पदच्छेदः · Word-by-Word Breakdown (Hover or tap any pada)</div>
@@ -273,14 +276,21 @@
 
         ${ls.english ? `
           <div class="study-drawer-box glass-reveal">
-            <div class="study-box-kicker">English Translation &amp; Nyāya Exposition</div>
-            <p class="study-eng-trans">${esc(sutra.translation)}</p>
-            ${sutra.perspective ? `<p class="study-eng-persp"><strong>Nyāya Perspective:</strong> ${esc(sutra.perspective)}</p>` : ""}
+            <div class="study-box-kicker">English Translation &amp; Nyāya Exposition <span class="gloss-hint-inline">(Hover underlined words for definitions)</span></div>
+            <p class="study-eng-trans">${annotate(sutra.translation)}</p>
+            ${sutra.perspective ? `<p class="study-eng-persp"><strong>Nyāya Perspective:</strong> ${annotate(sutra.perspective)}</p>` : ""}
             ${sutra.perspectivePoints && sutra.perspectivePoints.length ? `
               <ul class="study-eng-list">
-                ${sutra.perspectivePoints.map(pt => `<li>${esc(pt)}</li>`).join("")}
+                ${sutra.perspectivePoints.map(pt => `<li>${annotate(pt)}</li>`).join("")}
               </ul>
             ` : ""}
+          </div>
+        ` : ""}
+
+        ${ls.gujarati && gujText ? `
+          <div class="study-drawer-box study-guj-box glass-reveal">
+            <div class="study-box-kicker">ગુજરાતી · Class Explanation</div>
+            <p class="study-guj-text">${esc(gujText)}</p>
           </div>
         ` : ""}
 
@@ -416,12 +426,17 @@
               </div>
             </div>
 
-            <div class="study-view-switch" role="group" aria-label="Reading layout">
-              <button type="button" class="view-sw-btn ${studyState.viewMode === 'focused' ? 'active' : ''}" data-set-view="focused">
-                एकसूत्रम् · Focused
-              </button>
-              <button type="button" class="view-sw-btn ${studyState.viewMode === 'scroll' ? 'active' : ''}" data-set-view="scroll">
-                प्रकरणपाठः · Scroll
+            <div class="study-toolbar-right">
+              <div class="study-view-switch" role="group" aria-label="Reading layout">
+                <button type="button" class="view-sw-btn ${studyState.viewMode === 'focused' ? 'active' : ''}" data-set-view="focused">
+                  एकसूत्रम् · Focused
+                </button>
+                <button type="button" class="view-sw-btn ${studyState.viewMode === 'scroll' ? 'active' : ''}" data-set-view="scroll">
+                  प्रकरणपाठः · Scroll
+                </button>
+              </div>
+              <button type="button" class="study-mask-global-btn ${globalReciteMask ? 'active' : ''}" id="btn-global-recite-mask" aria-pressed="${globalReciteMask ? 'true' : 'false'}" title="Blur Sanskrit text to practice verbatim recitation (tap words to peek)">
+                👁 Recite Mask: ${globalReciteMask ? 'ON' : 'OFF'}
               </button>
             </div>
           </div>
@@ -677,7 +692,7 @@
           const sid = Number(b.dataset.playSutra);
           const playing = st.mode === "sutra" && st.activeSutraId === sid && st.isPlaying;
           b.classList.toggle("audio-playing", playing);
-          b.textContent = playing ? "⏹ Stop Audio" : "🔊 Listen";
+          b.textContent = playing ? "⏹ Stop" : "🔊 Listen";
         });
       });
     }
@@ -693,14 +708,13 @@
       });
     });
 
-    mount.querySelectorAll("[data-cycle-mask]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const sid = Number(btn.dataset.cycleMask);
-        const ls = getLayerState(sid);
-        ls.maskLevel = ls.maskLevel === 0 ? 50 : (ls.maskLevel === 50 ? 100 : 0);
+    const globalMaskBtn = mount.querySelector("#btn-global-recite-mask");
+    if (globalMaskBtn) {
+      globalMaskBtn.addEventListener("click", () => {
+        globalReciteMask = !globalReciteMask;
         render(mount, callbacks);
       });
-    });
+    }
 
     // Recite Mask tap/click-to-peek toggle on touch & desktop
     mount.querySelectorAll(".recite-word").forEach(el => {

@@ -16,7 +16,7 @@
       '.nd-card{background:var(--glass-surface-recessed);border:1px solid var(--border-glass);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px;}',
       '.nd-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;}',
       '.nd-pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}',
-      '.nd-pill{appearance:none;border:1px solid var(--border-glass);background:var(--glass-surface-recessed);color:var(--text-secondary);border-radius:999px;padding:6px 12px;font-size:0.78rem;font-weight:600;cursor:pointer;transition:all .18s ease;display:inline-flex;align-items:center;gap:6px;line-height:1.25;}',
+      '.nd-pill{appearance:none;border:1px solid var(--border-glass);background:var(--glass-surface-recessed);color:var(--text-secondary);border-radius:999px;padding:6px 12px;font-size:0.78rem;font-weight:600;cursor:pointer;transition:all .18s ease;display:inline-flex;align-items:center;gap:6px;line-height:1.3;white-space:normal;text-align:left;max-width:100%;}',
       '.nd-pill:hover{border-color:var(--accent-primary);color:var(--text-primary);}',
       '.nd-pill.active{background:var(--accent-soft,rgba(96,165,250,0.16));border-color:var(--accent-primary);color:var(--text-primary);box-shadow:0 0 14px rgba(96,165,250,0.22);}',
       '.nd-pill.ok{background:var(--ok-soft,rgba(16,185,129,0.16));border-color:var(--ok);color:var(--ok);}',
@@ -24,22 +24,22 @@
       '.nd-dev{font-family:var(--font-dev,serif);color:var(--text-dev);font-weight:700;}',
       '.nd-iast{font-family:var(--font-serif,serif);font-style:italic;color:var(--text-secondary);}',
       '.nd-mono{font-family:var(--font-mono,monospace);}',
-      '.nd-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:0.76rem;font-weight:700;border:1px solid var(--accent-secondary);background:var(--accent-secondary-soft,rgba(245,184,65,0.14));color:var(--accent-secondary);}',
+      '.nd-badge{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;padding:4px 11px;border-radius:999px;font-size:0.76rem;font-weight:700;border:1px solid var(--accent-secondary);background:var(--accent-secondary-soft,rgba(245,184,65,0.14));color:var(--accent-secondary);white-space:normal;max-width:100%;line-height:1.3;}',
       '.nd-badge.ok{border-color:var(--ok);background:var(--ok-soft,rgba(16,185,129,0.16));color:var(--ok);}',
       '.nd-badge.err{border-color:var(--err);background:var(--err-soft,rgba(239,68,68,0.16));color:var(--err);}',
       '.nd-badge.warn{border-color:var(--warn,#FBBF24);background:var(--warn-soft,rgba(245,158,11,0.16));color:var(--warn,#FBBF24);}',
       '.nd-section-label{font-size:0.7rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}',
-      '.nd-grid-padartha{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;}',
-      '.nd-grid-dravya{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px;}',
-      '.nd-grid-guna{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:7px;}',
+      '.nd-grid-padartha{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:7px;}',
+      '.nd-grid-dravya{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:8px;}',
+      '.nd-grid-guna{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:7px;}',
       '.nd-chip{appearance:none;text-align:left;border:1px solid var(--border-glass);background:var(--glass-surface-recessed);color:var(--text-primary);border-radius:11px;padding:8px 9px;cursor:pointer;transition:transform .16s ease,border-color .16s ease,background .16s ease,opacity .16s ease,box-shadow .16s ease;display:flex;flex-direction:column;gap:2px;min-width:0;}',
       '.nd-chip:hover{transform:translateY(-1px);border-color:var(--accent-primary);}',
       '.nd-chip.selected{border-color:var(--accent-primary);background:var(--accent-soft,rgba(96,165,250,0.18));box-shadow:0 0 18px rgba(96,165,250,0.28);}',
       '.nd-chip.linked{border-color:var(--accent-secondary);background:var(--accent-secondary-soft,rgba(245,184,65,0.16));box-shadow:0 0 14px rgba(245,184,65,0.22);}',
       '.nd-chip.dimmed{opacity:0.32;}',
-      '.nd-chip-dev{font-family:var(--font-dev,serif);font-size:0.95rem;font-weight:700;color:var(--text-dev);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
-      '.nd-chip-sub{font-size:0.7rem;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
-      '.nd-chip-meta{font-family:var(--font-mono,monospace);font-size:0.65rem;color:var(--text-muted);margin-top:2px;}',
+      '.nd-chip-dev{font-family:var(--font-dev,serif);font-size:0.95rem;font-weight:700;color:var(--text-dev);line-height:1.32;white-space:normal;overflow-wrap:break-word;}',
+      '.nd-chip-sub{font-size:0.71rem;color:var(--text-secondary);line-height:1.3;white-space:normal;overflow-wrap:break-word;}',
+      '.nd-chip-meta{font-family:var(--font-mono,monospace);font-size:0.65rem;color:var(--text-muted);margin-top:2px;line-height:1.25;white-space:normal;overflow-wrap:break-word;}',
       '.nd-stage{width:100%;border-radius:14px;border:1px solid var(--border-glass);background:var(--glass-surface-recessed);overflow:hidden;position:relative;}',
       '.nd-stage svg{display:block;width:100%;height:auto;}',
       '.nd-info-box{border:1px solid var(--border-glass);background:var(--glass-surface-recessed);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:0.84rem;line-height:1.5;color:var(--text-secondary);}',
@@ -61,7 +61,7 @@
       '@keyframes nd-pulse-ring{0%,100%{opacity:0.45;stroke-width:2.5;}50%{opacity:0.95;stroke-width:4;}}',
       '.nd-ray-anim{animation:nd-ray-flow 1.15s linear infinite;}',
       '.nd-pulse{animation:nd-pulse-ring 1.6s ease-in-out infinite;}',
-      '@media (max-width:720px){.nd-grid-padartha{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));}.nd-card{padding:12px;}.nd-word-static,.nd-word-toggle{font-size:1rem;}}'
+      '@media (max-width:720px){.nd-grid-padartha{grid-template-columns:repeat(auto-fit,minmax(98px,1fr));}.nd-grid-dravya{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));}.nd-grid-guna{grid-template-columns:repeat(auto-fit,minmax(102px,1fr));}.nd-card{padding:12px;}.nd-word-static,.nd-word-toggle{font-size:1rem;}}'
     ].join('\n');
     document.head.appendChild(style);
   }
@@ -215,7 +215,7 @@
       var arrowDir = activeGuna ? '↑' : '↓';
 
       var connectorSvg =
-        '<svg viewBox="0 0 720 42" aria-hidden="true" style="width:100%;height:38px;display:block;">' +
+        '<svg viewBox="0 0 720 44" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="width:100%;height:auto;max-height:46px;display:block;">' +
           '<defs>' +
             '<linearGradient id="ndOntGrad" x1="0" y1="0" x2="1" y2="0">' +
               '<stop offset="0%" stop-color="var(--accent-primary)" stop-opacity="0.18"/>' +
@@ -223,9 +223,9 @@
               '<stop offset="100%" stop-color="var(--accent-primary)" stop-opacity="0.18"/>' +
             '</linearGradient>' +
           '</defs>' +
-          '<path d="M 40 6 C 180 6, 260 36, 360 36 C 460 36, 540 6, 680 6" fill="none" stroke="url(#ndOntGrad)" stroke-width="2" stroke-dasharray="5 4" class="nd-ray-anim"/>' +
-          '<rect x="215" y="7" width="290" height="26" rx="13" fill="var(--glass-surface-recessed)" stroke="var(--border-glass)"/>' +
-          '<text x="360" y="24" text-anchor="middle" fill="var(--accent-secondary)" font-size="11.5" font-weight="700" font-family="var(--font-dev),var(--font-sans),sans-serif">' +
+          '<path d="M 32 7 C 170 7, 250 37, 360 37 C 470 37, 550 7, 688 7" fill="none" stroke="url(#ndOntGrad)" stroke-width="2" stroke-dasharray="5 4" class="nd-ray-anim"/>' +
+          '<rect x="120" y="6" width="480" height="30" rx="15" fill="var(--glass-surface-recessed)" stroke="var(--border-glass)"/>' +
+          '<text x="360" y="25" text-anchor="middle" fill="var(--accent-secondary)" font-size="11.5" font-weight="700" font-family="var(--font-dev),var(--font-sans),sans-serif">' +
             arrowDir + '  ' + esc(flowLabel) + '  ' + arrowDir +
           '</text>' +
         '</svg>';
@@ -391,7 +391,7 @@
         dosaEng: 'Śuddha Lakṣaṇa (Valid)',
         formula: 'अव्याप्ति-अतिव्याप्ति-असंभवरहितम्',
         desc: 'Covers every cow and excludes all non-cows — exact 1-to-1 match with the target class (लक्ष्यम्).',
-        ring: { cx: 290, cy: 135, rx: 108, ry: 82 }
+        ring: { cx: 248, cy: 146, rx: 154, ry: 82 }
       },
       srngi: {
         id: 'srngi',
@@ -403,7 +403,7 @@
         dosaEng: 'Ativyāpti (Over-Extension)',
         formula: 'अलक्ष्ये लक्षणस्य वर्तनम्',
         desc: 'Spills beyond cows into non-targets (अलक्ष्य) such as buffaloes (महिषः) and deer (मृगः).',
-        ring: { cx: 365, cy: 135, rx: 192, ry: 96 }
+        ring: { cx: 348, cy: 146, rx: 266, ry: 94 }
       },
       kapila: {
         id: 'kapila',
@@ -415,7 +415,7 @@
         dosaEng: 'Avyāpti (Under-Extension)',
         formula: 'लक्ष्यैकदेशावृत्तित्वम्',
         desc: 'Fails to cover part of the target class — excludes white (शुक्ला) and black (कृष्णा) cows!',
-        ring: { cx: 256, cy: 135, rx: 56, ry: 48 }
+        ring: { cx: 176, cy: 146, rx: 72, ry: 50 }
       },
       ekasapha: {
         id: 'ekasapha',
@@ -427,7 +427,7 @@
         dosaEng: 'Asaṃbhava (Impossibility)',
         formula: 'लक्ष्यमात्रावृत्तित्वम्',
         desc: 'Completely absent from EVERY cow — applies only to horses (अश्वः), zero overlap with the target!',
-        ring: { cx: 548, cy: 135, rx: 86, ry: 66 }
+        ring: { cx: 632, cy: 178, rx: 82, ry: 44 }
       }
     };
 
@@ -438,7 +438,7 @@
           badge: 'शुद्धलक्षणम् · Śuddha Lakṣaṇa',
           formula: 'चक्षुर्मात्रग्राह्यो गुणो रूपम् (Sūtra 19)',
           desc: 'Both guards active! मात्र excludes qualities grasped by Eye + Touch (Saṃkhyā, Parimāṇa), and गुणो excludes non-qualities grasped only by Eye (Rūpatva universal & Rūpābhāva absence).',
-          ring: { cx: 350, cy: 135, rx: 112, ry: 78 },
+          ring: { cx: 380, cy: 142, rx: 118, ry: 78 },
           breachLeft: false,
           breachRight: false
         };
@@ -449,7 +449,7 @@
           badge: 'अतिव्याप्तिः · Ativyāpti into Saṃkhyā & Parimāṇa',
           formula: 'अलक्ष्ये लक्षणस्य वर्तनम् — Missing मात्र',
           desc: 'Without मात्र ("exclusively"), "a quality grasped by the eye" over-extends into संख्या (Number), परिमाण (Dimension), and संयोग (Conjunction), which are grasped by BOTH Eye and Touch!',
-          ring: { cx: 268, cy: 135, rx: 202, ry: 94 },
+          ring: { cx: 264, cy: 142, rx: 242, ry: 92 },
           breachLeft: true,
           breachRight: false
         };
@@ -460,7 +460,7 @@
           badge: 'अतिव्याप्तिः · Ativyāpti into Rūpābhāva & Rūpatva',
           formula: 'अलक्ष्ये लक्षणस्य वर्तनम् — Missing गुणो',
           desc: 'Without गुणो ("quality"), "grasped exclusively by the eye" over-extends into रूपत्व (Colorness — Sāmānya) and रूपाभाव (Absence of Color — Abhāva)!',
-          ring: { cx: 432, cy: 135, rx: 202, ry: 94 },
+          ring: { cx: 496, cy: 142, rx: 242, ry: 92 },
           breachLeft: false,
           breachRight: true
         };
@@ -470,7 +470,7 @@
         badge: 'द्विविध-अतिव्याप्तिः · Double Ativyāpti',
         formula: 'अलक्ष्ये लक्षणस्य वर्तनम् — Missing मात्र & गुणो',
         desc: 'With both guards removed, "चक्षुर्ग्राह्यम्" ("grasped by the eye") floods BOTH sides — spilling into Saṃkhyā/Parimāṇa on the left and Rūpatva/Rūpābhāva on the right!',
-        ring: { cx: 350, cy: 135, rx: 288, ry: 102 },
+        ring: { cx: 380, cy: 142, rx: 356, ry: 96 },
         breachLeft: true,
         breachRight: true
       };
@@ -511,35 +511,35 @@
 
         svgHtml =
           '<div class="nd-stage">' +
-            '<svg viewBox="0 0 700 265" role="img" aria-label="Rupa Laksana Venn Diagram">' +
-              '<rect x="12" y="12" width="676" height="241" rx="14" fill="none" stroke="var(--border-glass)" stroke-dasharray="4 4"/>' +
-              '<text x="350" y="32" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="700">लक्षण-क्षेत्रम् · DEFINITION BOUNDARY SIMULATOR</text>' +
+            '<svg viewBox="0 0 760 284" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Rupa Laksana Venn Diagram">' +
+              '<rect x="12" y="12" width="736" height="260" rx="14" fill="none" stroke="var(--border-glass)" stroke-dasharray="4 4"/>' +
+              '<text x="380" y="34" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="700">लक्षण-क्षेत्रम् · DEFINITION BOUNDARY SIMULATOR</text>' +
 
               // Left non-target: Samkhya / Parimana
-              '<g opacity="' + (diag.breachLeft ? '1' : '0.62') + '">' +
-                '<rect x="78" y="88" width="142" height="94" rx="14" fill="var(--glass-surface-recessed)" stroke="' + (diag.breachLeft ? 'var(--err)' : 'var(--border-glass)') + '" stroke-width="' + (diag.breachLeft ? '2' : '1.2') + '"/>' +
-                '<text x="149" y="122" text-anchor="middle" fill="' + (diag.breachLeft ? 'var(--err)' : 'var(--text-dev)') + '" font-size="15" font-weight="700" font-family="var(--font-dev),serif">संख्या · परिमाण</text>' +
-                '<text x="149" y="142" text-anchor="middle" fill="var(--text-secondary)" font-size="10.5">Saṃkhyā, Parimāṇa</text>' +
-                '<text x="149" y="162" text-anchor="middle" fill="' + (diag.breachLeft ? 'var(--err)' : 'var(--text-muted)') + '" font-size="9.5" font-weight="700">' + (diag.breachLeft ? 'BREACHED (अलक्ष्य!)' : 'Eye + Touch Qualities') + '</text>' +
+              '<g opacity="' + (diag.breachLeft ? '1' : '0.66') + '">' +
+                '<rect x="34" y="92" width="184" height="100" rx="14" fill="var(--glass-surface-recessed)" stroke="' + (diag.breachLeft ? 'var(--err)' : 'var(--border-glass)') + '" stroke-width="' + (diag.breachLeft ? '2' : '1.2') + '"/>' +
+                '<text x="126" y="126" text-anchor="middle" fill="' + (diag.breachLeft ? 'var(--err)' : 'var(--text-dev)') + '" font-size="14" font-weight="700" font-family="var(--font-dev),serif">संख्या · परिमाण</text>' +
+                '<text x="126" y="148" text-anchor="middle" fill="var(--text-secondary)" font-size="10.5">Saṃkhyā, Parimāṇa</text>' +
+                '<text x="126" y="170" text-anchor="middle" fill="' + (diag.breachLeft ? 'var(--err)' : 'var(--text-muted)') + '" font-size="9.5" font-weight="700">' + (diag.breachLeft ? 'BREACHED (अलक्ष्य!)' : 'Eye + Touch Qualities') + '</text>' +
               '</g>' +
 
               // Right non-target: Rupatva & Rupabhava
-              '<g opacity="' + (diag.breachRight ? '1' : '0.62') + '">' +
-                '<rect x="480" y="88" width="142" height="94" rx="14" fill="var(--glass-surface-recessed)" stroke="' + (diag.breachRight ? 'var(--err)' : 'var(--border-glass)') + '" stroke-width="' + (diag.breachRight ? '2' : '1.2') + '"/>' +
-                '<text x="551" y="122" text-anchor="middle" fill="' + (diag.breachRight ? 'var(--err)' : 'var(--text-dev)') + '" font-size="15" font-weight="700" font-family="var(--font-dev),serif">रूपत्व · रूपाभाव</text>' +
-                '<text x="551" y="142" text-anchor="middle" fill="var(--text-secondary)" font-size="10.5">Sāmānya &amp; Abhāva</text>' +
-                '<text x="551" y="162" text-anchor="middle" fill="' + (diag.breachRight ? 'var(--err)' : 'var(--text-muted)') + '" font-size="9.5" font-weight="700">' + (diag.breachRight ? 'BREACHED (अलक्ष्य!)' : 'Eye-Only Non-Qualities') + '</text>' +
+              '<g opacity="' + (diag.breachRight ? '1' : '0.66') + '">' +
+                '<rect x="542" y="92" width="184" height="100" rx="14" fill="var(--glass-surface-recessed)" stroke="' + (diag.breachRight ? 'var(--err)' : 'var(--border-glass)') + '" stroke-width="' + (diag.breachRight ? '2' : '1.2') + '"/>' +
+                '<text x="634" y="126" text-anchor="middle" fill="' + (diag.breachRight ? 'var(--err)' : 'var(--text-dev)') + '" font-size="14" font-weight="700" font-family="var(--font-dev),serif">रूपत्व · रूपाभाव</text>' +
+                '<text x="634" y="148" text-anchor="middle" fill="var(--text-secondary)" font-size="10.5">Sāmānya &amp; Abhāva</text>' +
+                '<text x="634" y="170" text-anchor="middle" fill="' + (diag.breachRight ? 'var(--err)' : 'var(--text-muted)') + '" font-size="9.5" font-weight="700">' + (diag.breachRight ? 'BREACHED (अलक्ष्य!)' : 'Eye-Only Non-Qualities') + '</text>' +
               '</g>' +
 
               // Center true target: Rupam
-              '<ellipse cx="350" cy="135" rx="96" ry="64" fill="rgba(96,165,250,0.10)" stroke="var(--accent-primary)" stroke-width="1.8" stroke-dasharray="5 4"/>' +
-              '<text x="350" y="126" text-anchor="middle" fill="var(--text-dev)" font-size="20" font-weight="700" font-family="var(--font-dev),serif">रूपम्</text>' +
-              '<text x="350" y="146" text-anchor="middle" fill="var(--text-secondary)" font-size="11.5">Rūpa (Color · लक्ष्यम्)</text>' +
-              '<text x="350" y="164" text-anchor="middle" fill="var(--accent-primary)" font-size="10" font-weight="700">7 Colors · Target Class</text>' +
+              '<ellipse cx="380" cy="142" rx="106" ry="66" fill="rgba(96,165,250,0.10)" stroke="var(--accent-primary)" stroke-width="1.8" stroke-dasharray="5 4"/>' +
+              '<text x="380" y="132" text-anchor="middle" fill="var(--text-dev)" font-size="20" font-weight="700" font-family="var(--font-dev),serif">रूपम्</text>' +
+              '<text x="380" y="153" text-anchor="middle" fill="var(--text-secondary)" font-size="11.5">Rūpa (Color · लक्ष्यम्)</text>' +
+              '<text x="380" y="172" text-anchor="middle" fill="var(--accent-primary)" font-size="10" font-weight="700">7 Colors · Target Class</text>' +
 
               // Morphing Laksana Boundary
               '<ellipse class="nd-svg-morph" cx="' + diag.ring.cx + '" cy="' + diag.ring.cy + '" rx="' + diag.ring.rx + '" ry="' + diag.ring.ry + '" fill="' + fillCol + '" stroke="' + strokeCol + '" stroke-width="3"/>' +
-              '<text x="' + diag.ring.cx + '" y="246" text-anchor="middle" fill="' + strokeCol + '" font-size="12" font-weight="700">' + esc(diag.badge) + '</text>' +
+              '<text x="380" y="260" text-anchor="middle" fill="' + strokeCol + '" font-size="12" font-weight="700">' + esc(diag.badge) + '</text>' +
             '</svg>' +
           '</div>';
 
@@ -570,29 +570,29 @@
 
         svgHtml =
           '<div class="nd-stage">' +
-            '<svg viewBox="0 0 700 265" role="img" aria-label="Go Laksana Venn Diagram">' +
-              '<rect x="12" y="12" width="676" height="241" rx="14" fill="none" stroke="var(--border-glass)" stroke-dasharray="4 4"/>' +
-              '<text x="350" y="32" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="700">गो-लक्षणम् · CLASSIC COW (GO) LAKṢAṆA-DOṢA PRESETS</text>' +
+            '<svg viewBox="0 0 760 284" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Go Laksana Venn Diagram">' +
+              '<rect x="12" y="12" width="736" height="260" rx="14" fill="none" stroke="var(--border-glass)" stroke-dasharray="4 4"/>' +
+              '<text x="380" y="34" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="700">गो-लक्षणम् · CLASSIC COW (GO) LAKṢAṆA-DOṢA PRESETS</text>' +
 
               // Target class: Cows
-              '<ellipse cx="290" cy="135" rx="112" ry="84" fill="rgba(96,165,250,0.10)" stroke="var(--accent-primary)" stroke-width="2" stroke-dasharray="5 4"/>' +
-              '<text x="290" y="74" text-anchor="middle" fill="var(--accent-primary)" font-size="11" font-weight="700">लक्ष्यम् · ALL COWS (गो-जातिः)</text>' +
-              '<text x="246" y="130" text-anchor="middle" fill="var(--text-dev)" font-size="13.5" font-weight="700" font-family="var(--font-dev),serif">कपिला गौः</text>' +
-              '<text x="246" y="147" text-anchor="middle" fill="var(--text-muted)" font-size="10">Brown Cows</text>' +
-              '<text x="342" y="130" text-anchor="middle" fill="var(--text-dev)" font-size="13.5" font-weight="700" font-family="var(--font-dev),serif">शुक्ला / कृष्णा</text>' +
-              '<text x="342" y="147" text-anchor="middle" fill="var(--text-muted)" font-size="10">White &amp; Black</text>' +
+              '<ellipse cx="248" cy="146" rx="158" ry="86" fill="rgba(96,165,250,0.10)" stroke="var(--accent-primary)" stroke-width="2" stroke-dasharray="5 4"/>' +
+              '<text x="248" y="88" text-anchor="middle" fill="var(--accent-primary)" font-size="10.5" font-weight="700">लक्ष्यम् · ALL COWS (गो-जातिः)</text>' +
+              '<text x="176" y="142" text-anchor="middle" fill="var(--text-dev)" font-size="13.5" font-weight="700" font-family="var(--font-dev),serif">कपिला गौः</text>' +
+              '<text x="176" y="160" text-anchor="middle" fill="var(--text-muted)" font-size="10">Brown Cows</text>' +
+              '<text x="316" y="142" text-anchor="middle" fill="var(--text-dev)" font-size="13.5" font-weight="700" font-family="var(--font-dev),serif">शुक्ला / कृष्णा</text>' +
+              '<text x="316" y="160" text-anchor="middle" fill="var(--text-muted)" font-size="10">White &amp; Black</text>' +
 
               // Non-target: Buffalo / Deer / Horse
-              '<rect x="448" y="64" width="198" height="142" rx="16" fill="var(--glass-surface-recessed)" stroke="var(--border-glass)" stroke-width="1.3"/>' +
-              '<text x="547" y="84" text-anchor="middle" fill="var(--text-muted)" font-size="10.5" font-weight="700">अलक्ष्यम् · NON-COWS</text>' +
-              '<text x="492" y="124" text-anchor="middle" fill="var(--text-dev)" font-size="13.5" font-weight="700" font-family="var(--font-dev),serif">महिषः · मृगः</text>' +
-              '<text x="492" y="141" text-anchor="middle" fill="var(--text-muted)" font-size="10">Buffalo · Deer</text>' +
-              '<text x="576" y="176" text-anchor="middle" fill="var(--text-dev)" font-size="13.5" font-weight="700" font-family="var(--font-dev),serif">अश्वः (एकशफः)</text>' +
-              '<text x="576" y="192" text-anchor="middle" fill="var(--text-muted)" font-size="10">Horse (Uncloven)</text>' +
+              '<rect x="466" y="62" width="256" height="166" rx="16" fill="var(--glass-surface-recessed)" stroke="var(--border-glass)" stroke-width="1.3"/>' +
+              '<text x="594" y="84" text-anchor="middle" fill="var(--text-muted)" font-size="10.5" font-weight="700">अलक्ष्यम् · NON-COWS</text>' +
+              '<text x="546" y="128" text-anchor="middle" fill="var(--text-dev)" font-size="13.5" font-weight="700" font-family="var(--font-dev),serif">महिषः · मृगः</text>' +
+              '<text x="546" y="146" text-anchor="middle" fill="var(--text-muted)" font-size="10">Buffalo · Deer</text>' +
+              '<text x="632" y="182" text-anchor="middle" fill="var(--text-dev)" font-size="13.5" font-weight="700" font-family="var(--font-dev),serif">अश्वः (एकशफः)</text>' +
+              '<text x="632" y="199" text-anchor="middle" fill="var(--text-muted)" font-size="10">Horse (Uncloven)</text>' +
 
               // Morphing Laksana Circle
               '<ellipse class="nd-svg-morph" cx="' + preset.ring.cx + '" cy="' + preset.ring.cy + '" rx="' + preset.ring.rx + '" ry="' + preset.ring.ry + '" fill="' + pFill + '" stroke="' + pStroke + '" stroke-width="3"/>' +
-              '<text x="350" y="246" text-anchor="middle" fill="' + pStroke + '" font-size="12.5" font-weight="700">' + esc(preset.dev + ' → ' + preset.dosaDev + ' (' + preset.dosaEng + ')') + '</text>' +
+              '<text x="380" y="260" text-anchor="middle" fill="' + pStroke + '" font-size="12" font-weight="700">' + esc(preset.dev + ' → ' + preset.dosaDev + ' (' + preset.dosaEng + ')') + '</text>' +
             '</svg>' +
           '</div>';
 
@@ -788,13 +788,13 @@
     function draw() {
       var st = STAGES[activeIdx];
       var count = st.nodes.length;
-      var W = 760;
-      var H = 224;
-      var padX = 96;
+      var W = 860;
+      var H = 244;
+      var padX = count === 4 ? 96 : 124;
       var stepX = count > 1 ? (W - padX * 2) / (count - 1) : 0;
-      var nodeW = count === 4 ? 132 : 156;
-      var nodeH = 74;
-      var cy = 122;
+      var nodeW = count === 4 ? 136 : 186;
+      var nodeH = 84;
+      var cy = 136;
 
       var pillsHtml = STAGES.map(function (s) {
         return (
@@ -805,17 +805,17 @@
       }).join('');
 
       var svgParts = [];
-      svgParts.push('<rect x="10" y="10" width="740" height="204" rx="14" fill="none" stroke="var(--border-glass)" stroke-dasharray="4 4"/>');
+      svgParts.push('<rect x="10" y="10" width="840" height="224" rx="14" fill="none" stroke="var(--border-glass)" stroke-dasharray="4 4"/>');
 
       // Top callout badge for Ear skipping Samyoga vs Eye
       if (st.isEar) {
         svgParts.push(
-          '<rect x="215" y="20" width="330" height="26" rx="13" fill="var(--accent-secondary-soft,rgba(245,184,65,0.16))" stroke="var(--accent-secondary)"/>' +
-          '<text x="380" y="37" text-anchor="middle" fill="var(--accent-secondary)" font-size="11.5" font-weight="700">श्रोत्रम् = आकाशः · संयोगः नास्ति (Skips Saṃyoga!)</text>'
+          '<rect x="190" y="20" width="480" height="28" rx="14" fill="var(--accent-secondary-soft,rgba(245,184,65,0.16))" stroke="var(--accent-secondary)"/>' +
+          '<text x="430" y="38" text-anchor="middle" fill="var(--accent-secondary)" font-size="11.5" font-weight="700">श्रोत्रम् = आकाशः · संयोगः नास्ति (Skips Saṃyoga!)</text>'
         );
       } else {
         svgParts.push(
-          '<text x="380" y="36" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="700">इन्द्रियार्थ-सन्निकर्षः · SENSORY RAY CHAIN (' + (activeIdx + 1) + ' / 6)</text>'
+          '<text x="430" y="38" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="700">इन्द्रियार्थ-सन्निकर्षः · SENSORY RAY CHAIN (' + (activeIdx + 1) + ' / 6)</text>'
         );
       }
 
@@ -832,7 +832,7 @@
             ? '<line x1="' + x1 + '" y1="' + cy + '" x2="' + (x2 - 8) + '" y2="' + cy + '" stroke="var(--text-primary)" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="6 14" class="nd-ray-anim"/>'
             : '') +
           '<polygon points="' + x2 + ',' + cy + ' ' + (x2 - 10) + ',' + (cy - 6) + ' ' + (x2 - 10) + ',' + (cy + 6) + '" fill="' + ls.color + '"/>' +
-          '<text x="' + midX + '" y="' + (cy - 14) + '" text-anchor="middle" fill="' + ls.color + '" font-size="12" font-weight="700" font-family="var(--font-dev),serif">' + esc(st.links[l].label) + '</text>' +
+          '<text x="' + midX + '" y="' + (cy - 15) + '" text-anchor="middle" fill="' + ls.color + '" font-size="12" font-weight="700" font-family="var(--font-dev),serif">' + esc(st.links[l].label) + '</text>' +
           '<text x="' + midX + '" y="' + (cy + 24) + '" text-anchor="middle" fill="var(--text-muted)" font-size="9.5" font-weight="600">' + esc(st.links[l].sub) + '</text>'
         );
       }
@@ -857,15 +857,15 @@
         var glyph = '';
         if (nd.kind === 'sense') {
           glyph = st.isEar
-            ? '<path d="M ' + (cx - 10) + ' ' + (ry + 15) + ' Q ' + cx + ' ' + (ry + 5) + ' ' + (cx + 10) + ' ' + (ry + 15) + '" fill="none" stroke="var(--accent-secondary)" stroke-width="2"/><circle cx="' + cx + '" cy="' + (ry + 16) + '" r="3" fill="var(--accent-secondary)"/>'
-            : '<path d="M ' + (cx - 14) + ' ' + (ry + 15) + ' Q ' + cx + ' ' + (ry + 4) + ' ' + (cx + 14) + ' ' + (ry + 15) + ' Q ' + cx + ' ' + (ry + 25) + ' ' + (cx - 14) + ' ' + (ry + 15) + ' Z" fill="none" stroke="var(--accent-primary)" stroke-width="1.8"/><circle cx="' + cx + '" cy="' + (ry + 15) + '" r="3.5" fill="var(--accent-primary)"/>';
+            ? '<path d="M ' + (cx - 10) + ' ' + (ry + 16) + ' Q ' + cx + ' ' + (ry + 6) + ' ' + (cx + 10) + ' ' + (ry + 16) + '" fill="none" stroke="var(--accent-secondary)" stroke-width="2"/><circle cx="' + cx + '" cy="' + (ry + 17) + '" r="3" fill="var(--accent-secondary)"/>'
+            : '<path d="M ' + (cx - 14) + ' ' + (ry + 16) + ' Q ' + cx + ' ' + (ry + 5) + ' ' + (cx + 14) + ' ' + (ry + 16) + ' Q ' + cx + ' ' + (ry + 26) + ' ' + (cx - 14) + ' ' + (ry + 16) + ' Z" fill="none" stroke="var(--accent-primary)" stroke-width="1.8"/><circle cx="' + cx + '" cy="' + (ry + 16) + '" r="3.5" fill="var(--accent-primary)"/>';
         }
 
         svgParts.push(
           '<rect x="' + rx + '" y="' + ry + '" width="' + nodeW + '" height="' + nodeH + '" rx="14" fill="' + bg + '" stroke="' + border + '" stroke-width="' + (nd.kind === 'mid' ? '1.5' : '2.2') + '"/>' +
           glyph +
-          '<text x="' + cx + '" y="' + (nd.kind === 'sense' ? cy + 8 : cy - 2) + '" text-anchor="middle" fill="var(--text-dev)" font-size="' + (count === 4 ? '13.5' : '15') + '" font-weight="700" font-family="var(--font-dev),serif">' + esc(nd.dev) + '</text>' +
-          '<text x="' + cx + '" y="' + (nd.kind === 'sense' ? cy + 25 : cy + 17) + '" text-anchor="middle" fill="var(--text-secondary)" font-size="10.2">' + esc(nd.sub) + '</text>'
+          '<text x="' + cx + '" y="' + (nd.kind === 'sense' ? cy + 8 : cy - 2) + '" text-anchor="middle" fill="var(--text-dev)" font-size="' + (count === 4 ? '13.5' : '14.5') + '" font-weight="700" font-family="var(--font-dev),serif">' + esc(nd.dev) + '</text>' +
+          '<text x="' + cx + '" y="' + (nd.kind === 'sense' ? cy + 27 : cy + 19) + '" text-anchor="middle" fill="var(--text-secondary)" font-size="10.2">' + esc(nd.sub) + '</text>'
         );
       }
 
@@ -873,7 +873,7 @@
         '<div class="nd-root"><div class="nd-card">' +
           '<div class="nd-pills" role="tablist">' + pillsHtml + '</div>' +
           '<div class="nd-stage">' +
-            '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Sannikarsa Ray Diagram">' +
+            '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Sannikarsa Ray Diagram">' +
               svgParts.join('') +
             '</svg>' +
           '</div>' +
@@ -1035,78 +1035,84 @@
         );
       }).join('');
 
-      // 3-region coordinates inside viewBox 0 0 760 285
-      // Paksa: x=24..248 (cx=136), Sapaksa: x=268..492 (cx=380), Vipaksa: x=512..736 (cx=624)
+      // 3-region coordinates inside viewBox 0 0 820 304
+      // Paksa: x=24..272 (cx=148), Sapaksa: x=286..534 (cx=410), Vipaksa: x=548..796 (cx=672)
       var auraSvg = '';
       if (c.auraMode === 'valid') {
         auraSvg =
-          '<rect x="34" y="96" width="448" height="136" rx="22" fill="rgba(52,211,153,0.16)" stroke="var(--ok)" stroke-width="3" class="nd-svg-morph"/>' +
-          '<text x="258" y="218" text-anchor="middle" fill="var(--ok)" font-size="12" font-weight="700">हेतु-व्याप्तिः (धूमः) — Strictly inside Pakṣa + Sapakṣa · Zero Vipakṣa Breach ✓</text>';
+          '<rect x="34" y="100" width="490" height="138" rx="22" fill="rgba(52,211,153,0.16)" stroke="var(--ok)" stroke-width="3" class="nd-svg-morph"/>' +
+          '<text x="279" y="218" text-anchor="middle" fill="var(--ok)" font-size="12" font-weight="700">हेतु-व्याप्तिः (धूमः) · Pakṣa + Sapakṣa ✓</text>' +
+          '<text x="410" y="278" text-anchor="middle" fill="var(--ok)" font-size="12" font-weight="700">Valid Vyāpti: Strictly inside Pakṣa + Sapakṣa · Zero Vipakṣa Breach ✓</text>';
       } else if (c.auraMode === 'broad') {
         auraSvg =
-          '<rect x="34" y="96" width="692" height="136" rx="22" fill="rgba(248,113,113,0.14)" stroke="var(--err)" stroke-width="3" class="nd-svg-morph"/>' +
-          '<circle cx="624" cy="158" r="46" fill="none" stroke="var(--err)" stroke-width="3" stroke-dasharray="6 4" class="nd-pulse"/>' +
-          '<text x="624" y="218" text-anchor="middle" fill="var(--err)" font-size="11.5" font-weight="700">VIPAKṢA BREACH! (प्रमेयत्वम् in Lake)</text>';
+          '<rect x="34" y="100" width="752" height="138" rx="22" fill="rgba(248,113,113,0.14)" stroke="var(--err)" stroke-width="3" class="nd-svg-morph"/>' +
+          '<circle cx="672" cy="162" r="44" fill="none" stroke="var(--err)" stroke-width="3" stroke-dasharray="6 4" class="nd-pulse"/>' +
+          '<text x="672" y="222" text-anchor="middle" fill="var(--err)" font-size="11.5" font-weight="700">BREACH! (प्रमेयत्वम्)</text>' +
+          '<text x="410" y="278" text-anchor="middle" fill="var(--err)" font-size="12" font-weight="700">VIPAKṢA BREACH! Knowability (प्रमेयत्वम्) exists in the fireless Lake (ह्रदः)</text>';
       } else if (c.auraMode === 'narrow') {
         auraSvg =
-          '<rect x="36" y="102" width="200" height="124" rx="20" fill="rgba(251,191,36,0.18)" stroke="var(--warn,#FBBF24)" stroke-width="3" class="nd-svg-morph"/>' +
-          '<text x="380" y="176" text-anchor="middle" fill="var(--err)" font-size="12" font-weight="700">✕ Missing from Sapakṣa!</text>' +
-          '<text x="136" y="216" text-anchor="middle" fill="var(--warn,#FBBF24)" font-size="11" font-weight="700">Trapped in Pakṣa only</text>';
+          '<rect x="36" y="104" width="224" height="128" rx="20" fill="rgba(251,191,36,0.18)" stroke="var(--warn,#FBBF24)" stroke-width="3" class="nd-svg-morph"/>' +
+          '<text x="410" y="182" text-anchor="middle" fill="var(--err)" font-size="12" font-weight="700">✕ Missing from Sapakṣa!</text>' +
+          '<text x="148" y="218" text-anchor="middle" fill="var(--warn,#FBBF24)" font-size="11" font-weight="700">Trapped in Pakṣa only</text>' +
+          '<text x="410" y="278" text-anchor="middle" fill="var(--warn,#FBBF24)" font-size="12" font-weight="700">असाधारणः · Soundness (शब्दत्वम्) resides ONLY in Pakṣa — absent from Sapakṣa</text>';
       } else if (c.auraMode === 'viruddha') {
         auraSvg =
-          '<path d="M 136 112 C 250 48, 510 48, 624 112" fill="none" stroke="var(--err)" stroke-width="3.5" stroke-dasharray="7 5" class="nd-ray-anim"/>' +
-          '<rect x="38" y="104" width="196" height="120" rx="18" fill="rgba(248,113,113,0.16)" stroke="var(--err)" stroke-width="2.6"/>' +
-          '<rect x="526" y="104" width="196" height="120" rx="18" fill="rgba(248,113,113,0.20)" stroke="var(--err)" stroke-width="3" class="nd-pulse"/>' +
-          '<text x="380" y="176" text-anchor="middle" fill="var(--text-muted)" font-size="11.5" font-weight="700">Sapakṣa Skipped ✕</text>' +
-          '<text x="624" y="214" text-anchor="middle" fill="var(--err)" font-size="11" font-weight="700">Proves Opposite (अनित्यत्वम्)!</text>';
+          '<path d="M 148 114 C 280 50, 540 50, 672 114" fill="none" stroke="var(--err)" stroke-width="3.5" stroke-dasharray="7 5" class="nd-ray-anim"/>' +
+          '<rect x="38" y="106" width="220" height="124" rx="18" fill="rgba(248,113,113,0.16)" stroke="var(--err)" stroke-width="2.6"/>' +
+          '<rect x="562" y="106" width="220" height="124" rx="18" fill="rgba(248,113,113,0.20)" stroke="var(--err)" stroke-width="3" class="nd-pulse"/>' +
+          '<text x="410" y="182" text-anchor="middle" fill="var(--text-muted)" font-size="11.5" font-weight="700">Sapakṣa Skipped ✕</text>' +
+          '<text x="672" y="216" text-anchor="middle" fill="var(--err)" font-size="11" font-weight="700">Proves Opposite (अनित्यत्वम्)!</text>' +
+          '<text x="410" y="278" text-anchor="middle" fill="var(--err)" font-size="12" font-weight="700">विरुद्धः · Whatever is produced (कृतक) is non-eternal — proves the opposite!</text>';
       } else if (c.auraMode === 'deadlock') {
         auraSvg =
-          '<line x1="230" y1="154" x2="345" y2="154" stroke="var(--ok)" stroke-width="3.5" stroke-dasharray="6 4" class="nd-ray-anim"/>' +
-          '<line x1="530" y1="154" x2="415" y2="154" stroke="var(--err)" stroke-width="3.5" stroke-dasharray="6 4" class="nd-ray-anim"/>' +
-          '<circle cx="380" cy="154" r="24" fill="var(--warn-soft,rgba(245,158,11,0.22))" stroke="var(--warn,#FBBF24)" stroke-width="2.5" class="nd-pulse"/>' +
-          '<text x="380" y="159" text-anchor="middle" fill="var(--warn,#FBBF24)" font-size="16" font-weight="700">⚔</text>' +
-          '<text x="380" y="218" text-anchor="middle" fill="var(--warn,#FBBF24)" font-size="11.5" font-weight="700">Hetu 1 (Eternal) ⚔ Counter-Hetu 2 (Non-Eternal) — Deadlock!</text>';
+          '<line x1="256" y1="158" x2="375" y2="158" stroke="var(--ok)" stroke-width="3.5" stroke-dasharray="6 4" class="nd-ray-anim"/>' +
+          '<line x1="564" y1="158" x2="445" y2="158" stroke="var(--err)" stroke-width="3.5" stroke-dasharray="6 4" class="nd-ray-anim"/>' +
+          '<circle cx="410" cy="158" r="24" fill="var(--warn-soft,rgba(245,158,11,0.22))" stroke="var(--warn,#FBBF24)" stroke-width="2.5" class="nd-pulse"/>' +
+          '<text x="410" y="164" text-anchor="middle" fill="var(--warn,#FBBF24)" font-size="16" font-weight="700">⚔</text>' +
+          '<text x="410" y="278" text-anchor="middle" fill="var(--warn,#FBBF24)" font-size="12" font-weight="700">सत्प्रतिपक्षः · Hetu 1 (Eternal) ⚔ Counter-Hetu 2 (Non-Eternal) — Deadlock!</text>';
       } else if (c.auraMode === 'upadhi') {
         auraSvg =
-          '<rect x="34" y="96" width="448" height="136" rx="22" fill="rgba(251,191,36,0.12)" stroke="var(--warn,#FBBF24)" stroke-width="2.5" stroke-dasharray="6 4"/>' +
-          '<rect x="528" y="114" width="192" height="106" rx="18" fill="rgba(248,113,113,0.18)" stroke="var(--err)" stroke-width="3" class="nd-pulse"/>' +
-          '<text x="624" y="146" text-anchor="middle" fill="var(--err)" font-size="13.5" font-weight="700" font-family="var(--font-dev),serif">अयोगोलकः</text>' +
-          '<text x="624" y="164" text-anchor="middle" fill="var(--text-primary)" font-size="10.5" font-weight="700">Red-Hot Iron Ball</text>' +
-          '<text x="624" y="182" text-anchor="middle" fill="var(--err)" font-size="10">Fire ✓ · Smoke ✕ (No Wet Fuel!)</text>' +
-          '<text x="258" y="218" text-anchor="middle" fill="var(--warn,#FBBF24)" font-size="11.5" font-weight="700">उपाधिः: आर्द्रैन्धनसंयोगः (Wet Fuel required for Smoke!)</text>';
+          '<rect x="34" y="100" width="490" height="138" rx="22" fill="rgba(251,191,36,0.12)" stroke="var(--warn,#FBBF24)" stroke-width="2.5" stroke-dasharray="6 4"/>' +
+          '<rect x="562" y="116" width="220" height="114" rx="18" fill="rgba(248,113,113,0.18)" stroke="var(--err)" stroke-width="3" class="nd-pulse"/>' +
+          '<text x="672" y="150" text-anchor="middle" fill="var(--err)" font-size="14" font-weight="700" font-family="var(--font-dev),serif">अयोगोलकः</text>' +
+          '<text x="672" y="170" text-anchor="middle" fill="var(--text-primary)" font-size="10.8" font-weight="700">Red-Hot Iron Ball</text>' +
+          '<text x="672" y="190" text-anchor="middle" fill="var(--err)" font-size="10">Fire ✓ · Smoke ✕ (No Wet Fuel!)</text>' +
+          '<text x="279" y="220" text-anchor="middle" fill="var(--warn,#FBBF24)" font-size="11.5" font-weight="700">उपाधिः: आर्द्रैन्धनसंयोगः (Wet Fuel)</text>' +
+          '<text x="410" y="278" text-anchor="middle" fill="var(--warn,#FBBF24)" font-size="12" font-weight="700">व्याप्यत्वासिद्धः · Fire needs Wet Fuel (उपाधिः) to produce Smoke!</text>';
       } else if (c.auraMode === 'badhita') {
         auraSvg =
-          '<rect x="36" y="100" width="200" height="128" rx="18" fill="rgba(248,113,113,0.20)" stroke="var(--err)" stroke-width="3" class="nd-pulse"/>' +
-          '<text x="136" y="186" text-anchor="middle" fill="var(--err)" font-size="12.5" font-weight="700" font-family="var(--font-dev),serif">प्रत्यक्ष-बाधः ✕</text>' +
-          '<text x="136" y="205" text-anchor="middle" fill="var(--err)" font-size="10.2" font-weight="700">Touch proves Fire is HOT!</text>' +
-          '<text x="136" y="220" text-anchor="middle" fill="var(--text-secondary)" font-size="9.5">Thesis cancelled in Pakṣa</text>';
+          '<rect x="36" y="102" width="224" height="130" rx="18" fill="rgba(248,113,113,0.20)" stroke="var(--err)" stroke-width="3" class="nd-pulse"/>' +
+          '<text x="148" y="188" text-anchor="middle" fill="var(--err)" font-size="13" font-weight="700" font-family="var(--font-dev),serif">प्रत्यक्ष-बाधः ✕</text>' +
+          '<text x="148" y="207" text-anchor="middle" fill="var(--err)" font-size="10.5" font-weight="700">Touch proves Fire is HOT!</text>' +
+          '<text x="148" y="223" text-anchor="middle" fill="var(--text-secondary)" font-size="9.5">Thesis cancelled in Pakṣa</text>' +
+          '<text x="410" y="278" text-anchor="middle" fill="var(--err)" font-size="12" font-weight="700">बाधितः · Tactile perception directly overrules "Fire is cold" inside Pakṣa!</text>';
       }
 
       container.innerHTML =
         '<div class="nd-root"><div class="nd-card">' +
           '<div class="nd-pills" role="tablist">' + pillsHtml + '</div>' +
           '<div class="nd-stage">' +
-            '<svg viewBox="0 0 760 278" role="img" aria-label="Anumana 3-Region Radar">' +
-              '<rect x="10" y="10" width="740" height="258" rx="14" fill="none" stroke="var(--border-glass)"/>' +
-              '<text x="380" y="32" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="700">अनुमान-त्रिक्षेत्रम् · 3-REGION INFERENCE RADAR</text>' +
+            '<svg viewBox="0 0 820 304" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Anumana 3-Region Radar">' +
+              '<rect x="10" y="10" width="800" height="284" rx="14" fill="none" stroke="var(--border-glass)"/>' +
+              '<text x="410" y="34" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="700">अनुमान-त्रिक्षेत्रम् · 3-REGION INFERENCE RADAR</text>' +
 
               // Region 1: Paksa
-              '<rect x="24" y="48" width="224" height="204" rx="16" fill="var(--glass-surface-recessed)" stroke="var(--border-glass)" stroke-width="1.5"/>' +
-              '<text x="136" y="72" text-anchor="middle" fill="var(--text-dev)" font-size="15.5" font-weight="700" font-family="var(--font-dev),serif">पक्षः (पर्वतः)</text>' +
-              '<text x="136" y="89" text-anchor="middle" fill="var(--text-muted)" font-size="10.5">Pakṣa · Hill (Doubt · सन्दिग्ध)</text>' +
-              '<path d="M 106 164 L 136 122 L 166 164 Z" fill="none" stroke="var(--text-muted)" stroke-opacity="0.4" stroke-width="2"/>' +
+              '<rect x="24" y="48" width="248" height="206" rx="16" fill="var(--glass-surface-recessed)" stroke="var(--border-glass)" stroke-width="1.5"/>' +
+              '<text x="148" y="73" text-anchor="middle" fill="var(--text-dev)" font-size="15.5" font-weight="700" font-family="var(--font-dev),serif">पक्षः (पर्वतः)</text>' +
+              '<text x="148" y="91" text-anchor="middle" fill="var(--text-muted)" font-size="10.5">Pakṣa · Hill (Doubt · सन्दिग्ध)</text>' +
+              '<path d="M 118 168 L 148 126 L 178 168 Z" fill="none" stroke="var(--text-muted)" stroke-opacity="0.4" stroke-width="2"/>' +
 
               // Region 2: Sapaksa
-              '<rect x="268" y="48" width="224" height="204" rx="16" fill="rgba(52,211,153,0.05)" stroke="var(--border-glass)" stroke-width="1.5"/>' +
-              '<text x="380" y="72" text-anchor="middle" fill="var(--text-dev)" font-size="15.5" font-weight="700" font-family="var(--font-dev),serif">सपक्षः (महानसम्)</text>' +
-              '<text x="380" y="89" text-anchor="middle" fill="var(--ok)" font-size="10.5">Sapakṣa · Kitchen (Certain Sādhya)</text>' +
-              '<path d="M 380 120 C 392 136, 392 154, 380 162 C 368 154, 368 136, 380 120 Z" fill="none" stroke="var(--ok)" stroke-opacity="0.45" stroke-width="2"/>' +
+              '<rect x="286" y="48" width="248" height="206" rx="16" fill="rgba(52,211,153,0.05)" stroke="var(--border-glass)" stroke-width="1.5"/>' +
+              '<text x="410" y="73" text-anchor="middle" fill="var(--text-dev)" font-size="15.5" font-weight="700" font-family="var(--font-dev),serif">सपक्षः (महानसम्)</text>' +
+              '<text x="410" y="91" text-anchor="middle" fill="var(--ok)" font-size="10.5">Sapakṣa · Kitchen (Certain Sādhya)</text>' +
+              '<path d="M 410 124 C 422 140, 422 158, 410 166 C 398 158, 398 140, 410 124 Z" fill="none" stroke="var(--ok)" stroke-opacity="0.45" stroke-width="2"/>' +
 
               // Region 3: Vipaksa
-              '<rect x="512" y="48" width="224" height="204" rx="16" fill="rgba(248,113,113,0.05)" stroke="var(--border-glass)" stroke-width="1.5"/>' +
-              '<text x="624" y="72" text-anchor="middle" fill="var(--text-dev)" font-size="15.5" font-weight="700" font-family="var(--font-dev),serif">विपक्षः (महाह्रदः)</text>' +
-              '<text x="624" y="89" text-anchor="middle" fill="var(--err)" font-size="10.5">Vipakṣa · Lake (Certain Absence)</text>' +
-              '<path d="M 594 148 Q 609 138 624 148 T 654 148" fill="none" stroke="var(--err)" stroke-opacity="0.4" stroke-width="2"/>' +
+              '<rect x="548" y="48" width="248" height="206" rx="16" fill="rgba(248,113,113,0.05)" stroke="var(--border-glass)" stroke-width="1.5"/>' +
+              '<text x="672" y="73" text-anchor="middle" fill="var(--text-dev)" font-size="15.5" font-weight="700" font-family="var(--font-dev),serif">विपक्षः (महाह्रदः)</text>' +
+              '<text x="672" y="91" text-anchor="middle" fill="var(--err)" font-size="10.5">Vipakṣa · Lake (Certain Absence)</text>' +
+              '<path d="M 642 152 Q 657 142 672 152 T 702 152" fill="none" stroke="var(--err)" stroke-opacity="0.4" stroke-width="2"/>' +
 
               auraSvg +
             '</svg>' +

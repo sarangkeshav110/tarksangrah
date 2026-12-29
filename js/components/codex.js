@@ -11,6 +11,14 @@
       .replace(/'/g, "&#39;");
   }
 
+  function annotate(str) {
+    if (str == null) return "";
+    if (window.NYAYA_GLOSSARY && typeof window.NYAYA_GLOSSARY.annotate === "function") {
+      return window.NYAYA_GLOSSARY.annotate(String(str));
+    }
+    return esc(str);
+  }
+
   let activeTab = "sutras";
   let searchQuery = "";
   let realmFilter = "all";
@@ -58,17 +66,17 @@
               <div class="sutra-card-top">
                 <span class="sutra-badge">${esc(s.label)}</span>
                 <h4 class="sutra-title">
-                  <span class="iast-text" style="font-style:normal;">${esc(s.iastTitle)}</span>
+                  <span class="dev-primary" style="font-size:1rem;">${esc(s.devTitle || s.iastTitle)}</span>
                   <span class="sutra-eng-sub eng-helper"> — ${esc(s.englishTitle)}</span>
                 </h4>
               </div>
               <div class="sutra-sanskrit-block">${esc(s.sanskrit).replace(/\n/g, "<br>")}</div>
               ${hasPad ? window.NYAYA_PADACCHEDA_UI.render(s.id) : ""}
-              <p class="sutra-translation eng-helper"><strong>Translation:</strong> ${esc(s.translation)}</p>
-              ${s.perspective ? `<p class="sutra-perspective eng-helper"><strong>Nyāya Perspective:</strong> ${esc(s.perspective)}</p>` : ""}
+              <p class="sutra-translation eng-helper"><strong>Translation:</strong> ${annotate(s.translation)}</p>
+              ${s.perspective ? `<p class="sutra-perspective eng-helper"><strong>Nyāya Perspective:</strong> ${annotate(s.perspective)}</p>` : ""}
               ${s.perspectivePoints && s.perspectivePoints.length ? `
                 <ul class="sutra-points eng-helper">
-                  ${s.perspectivePoints.map(pt => `<li>${esc(pt)}</li>`).join("")}
+                  ${s.perspectivePoints.map(pt => `<li>${annotate(pt)}</li>`).join("")}
                 </ul>
               ` : ""}
             </article>

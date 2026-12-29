@@ -4,6 +4,14 @@
   window.NYAYA_DIAGRAMS = window.NYAYA_DIAGRAMS || {};
   window.NYAYA_DIAGRAM_META = window.NYAYA_DIAGRAM_META || [];
 
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
   function registerMeta(meta) {
     for (var i = 0; i < window.NYAYA_DIAGRAM_META.length; i++) {
       if (window.NYAYA_DIAGRAM_META[i].id === meta.id) {
@@ -21,7 +29,7 @@
       '.vdp2-root * { box-sizing: border-box; }',
       '.vdp2-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }',
       '.vdp2-bar-between { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }',
-      '.vdp2-tab, .vdp2-pill { appearance: none; border: 1px solid var(--border-glass); background: var(--glass-surface-recessed); color: var(--text-secondary, var(--text-primary)); padding: 7px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 6px; line-height: 1.25; }',
+      '.vdp2-tab, .vdp2-pill { appearance: none; border: 1px solid var(--border-glass); background: var(--glass-surface-recessed); color: var(--text-secondary, var(--text-primary)); padding: 7px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 6px; line-height: 1.3; white-space: normal; text-align: left; max-width: 100%; }',
       '.vdp2-tab:hover, .vdp2-pill:hover { border-color: var(--accent-primary); color: var(--text-primary); }',
       '.vdp2-tab.is-active, .vdp2-pill.is-active { background: var(--accent-soft, rgba(96,165,250,0.16)); border-color: var(--accent-primary); color: var(--text-primary); box-shadow: 0 0 0 1px var(--accent-primary) inset; }',
       '.vdp2-pill.is-gold.is-active { background: var(--accent-secondary-soft, rgba(245,184,65,0.16)); border-color: var(--accent-secondary); box-shadow: 0 0 0 1px var(--accent-secondary) inset; }',
@@ -34,19 +42,19 @@
       '.vdp2-btn.is-gold { background: var(--accent-secondary); border-color: var(--accent-secondary); color: #1A1205; }',
       '.vdp2-btn.is-danger { background: var(--err); border-color: var(--err); color: #FFFFFF; }',
       '.vdp2-stage { position: relative; width: 100%; border-radius: 16px; border: 1px solid var(--border-glass); background: var(--glass-surface-recessed); overflow: hidden; padding: 10px; }',
-      '.vdp2-stage svg { display: block; width: 100%; height: auto; max-height: 340px; }',
+      '.vdp2-stage svg { display: block; width: 100%; height: auto; max-height: 380px; }',
       '.vdp2-dev { font-family: var(--font-dev, serif); color: var(--text-dev, var(--text-primary)); }',
       '.vdp2-mono { font-family: var(--font-mono, monospace); }',
       '.vdp2-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }',
       '.vdp2-card { border: 1px solid var(--border-glass); background: var(--glass-surface-recessed); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }',
       '.vdp2-card-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted, var(--text-secondary)); font-weight: 700; }',
-      '.vdp2-card-val { font-size: 0.9rem; font-weight: 700; color: var(--text-primary); line-height: 1.35; }',
+      '.vdp2-card-val { font-size: 0.9rem; font-weight: 700; color: var(--text-primary); line-height: 1.35; overflow-wrap: break-word; }',
       '.vdp2-callout { border: 1px solid var(--border-glass); border-left: 3px solid var(--accent-secondary); background: var(--glass-surface-recessed); border-radius: 12px; padding: 10px 13px; font-size: 0.84rem; line-height: 1.5; color: var(--text-secondary, var(--text-primary)); }',
       '.vdp2-callout strong { color: var(--text-primary); }',
       '.vdp2-callout.is-ok { border-left-color: var(--ok); }',
       '.vdp2-callout.is-err { border-left-color: var(--err); }',
       '.vdp2-callout.is-accent { border-left-color: var(--accent-primary); }',
-      '.vdp2-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 0.74rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border-glass); background: var(--glass-surface-recessed); color: var(--text-primary); }',
+      '.vdp2-badge { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 0.74rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border-glass); background: var(--glass-surface-recessed); color: var(--text-primary); white-space: normal; max-width: 100%; line-height: 1.3; }',
       '.vdp2-badge.is-gold { border-color: var(--accent-secondary); color: var(--accent-secondary); }',
       '.vdp2-badge.is-ok { border-color: var(--ok); color: var(--ok); }',
       '.vdp2-badge.is-err { border-color: var(--err); color: var(--err); }',
@@ -205,57 +213,61 @@
 
       var body = '';
 
-      // Subtle step progression bar inside SVG top
+      // Subtle step progression bar inside SVG top (viewBox 0 0 720 284)
       var labels = ['1 परमाणुः', '2 द्व्यणुकम्', '6 त्र्यणुकम् ★', '24 चतुरणुकम् → घटः'];
+      var pillWidths = [140, 148, 158, 194];
+      var curX = 22;
       for (var s = 0; s < 4; s++) {
-        var bx = 34 + s * 150;
+        var pw = pillWidths[s];
+        var bx = curX;
         var active = s === idx;
         var done = s < idx;
         var strokeCol = active ? 'var(--accent-secondary)' : (done ? 'var(--accent-primary)' : 'var(--border-glass)');
         var fillCol = active ? 'var(--accent-secondary-soft, rgba(245,184,65,0.16))' : 'transparent';
-        body += '<rect x="' + bx + '" y="14" width="132" height="26" rx="13" fill="' + fillCol + '" stroke="' + strokeCol + '" stroke-width="' + (active ? '1.8' : '1') + '"/>';
-        body += '<text x="' + (bx + 66) + '" y="31" text-anchor="middle" font-size="11" font-weight="700" fill="' + (active ? 'var(--text-dev)' : 'var(--text-muted)') + '" font-family="var(--font-dev), sans-serif">' + labels[s] + '</text>';
+        body += '<rect x="' + bx + '" y="14" width="' + pw + '" height="28" rx="14" fill="' + fillCol + '" stroke="' + strokeCol + '" stroke-width="' + (active ? '1.8' : '1') + '"/>';
+        body += '<text x="' + (bx + pw / 2) + '" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="' + (active ? 'var(--text-dev)' : 'var(--text-muted)') + '" font-family="var(--font-dev), sans-serif">' + labels[s] + '</text>';
         if (s < 3) {
-          body += '<line x1="' + (bx + 134) + '" y1="27" x2="' + (bx + 148) + '" y2="27" stroke="var(--border-glass)" stroke-width="1.5"/>';
+          body += '<line x1="' + (bx + pw + 2) + '" y1="28" x2="' + (bx + pw + 10) + '" y2="28" stroke="var(--border-glass)" stroke-width="1.5"/>';
         }
+        curX += pw + 12;
       }
 
       if (idx === 0) {
         // Single eternal Paramanu
         body += '<g class="vdp2-pop">';
-        body += '<circle cx="320" cy="156" r="56" fill="none" stroke="var(--accent-primary)" stroke-width="1.2" stroke-dasharray="4 5" opacity="0.55"/>';
-        body += '<circle cx="320" cy="156" r="22" fill="url(#vdp2AtomGrad)" stroke="#DBEAFE" stroke-width="1.5"/>';
-        body += '<text x="320" y="160" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">1</text>';
-        body += '<text x="320" y="236" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-dev)" font-family="var(--font-dev)">परमाणुः · नित्यः · अतीन्द्रियः</text>';
-        body += '<text x="320" y="255" text-anchor="middle" font-size="11" fill="var(--text-muted)">Partless, spherical (parimaṇḍala) — below sensory threshold</text>';
+        body += '<circle cx="360" cy="160" r="56" fill="none" stroke="var(--accent-primary)" stroke-width="1.2" stroke-dasharray="4 5" opacity="0.55"/>';
+        body += '<circle cx="360" cy="160" r="22" fill="url(#vdp2AtomGrad)" stroke="#DBEAFE" stroke-width="1.5"/>';
+        body += '<text x="360" y="164" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">1</text>';
+        body += '<text x="360" y="242" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-dev)" font-family="var(--font-dev)">परमाणुः · नित्यः · अतीन्द्रियः</text>';
+        body += '<text x="360" y="262" text-anchor="middle" font-size="11" fill="var(--text-muted)">Partless, spherical (parimaṇḍala) — below sensory threshold</text>';
         body += '</g>';
       } else if (idx === 1) {
         // Dvyanuka: 2 atoms bonded
         body += '<g class="vdp2-pop">';
-        body += '<rect x="236" y="114" width="168" height="84" rx="42" fill="none" stroke="var(--accent-primary)" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.6"/>';
-        body += '<line x1="286" y1="156" x2="354" y2="156" stroke="var(--accent-primary)" stroke-width="4" class="vdp2-flow"/>';
-        body += '<circle cx="286" cy="156" r="21" fill="url(#vdp2AtomGrad)" stroke="#DBEAFE" stroke-width="1.5"/>';
-        body += '<circle cx="354" cy="156" r="21" fill="url(#vdp2AtomGrad)" stroke="#DBEAFE" stroke-width="1.5"/>';
-        body += '<text x="286" y="160" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">P₁</text>';
-        body += '<text x="354" y="160" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">P₂</text>';
-        body += '<text x="320" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-primary)">संयोगः (Binary Bond)</text>';
-        body += '<text x="320" y="236" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-dev)" font-family="var(--font-dev)">द्व्यणुकम् = २ परमाणू (Still Invisible)</text>';
-        body += '<text x="320" y="255" text-anchor="middle" font-size="11" fill="var(--text-muted)">2 eternal atoms form 1 transient dyad — still aṇu (minute)</text>';
+        body += '<rect x="276" y="118" width="168" height="84" rx="42" fill="none" stroke="var(--accent-primary)" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.6"/>';
+        body += '<line x1="326" y1="160" x2="394" y2="160" stroke="var(--accent-primary)" stroke-width="4" class="vdp2-flow"/>';
+        body += '<circle cx="326" cy="160" r="21" fill="url(#vdp2AtomGrad)" stroke="#DBEAFE" stroke-width="1.5"/>';
+        body += '<circle cx="394" cy="160" r="21" fill="url(#vdp2AtomGrad)" stroke="#DBEAFE" stroke-width="1.5"/>';
+        body += '<text x="326" y="164" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">P₁</text>';
+        body += '<text x="394" y="164" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">P₂</text>';
+        body += '<text x="360" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-primary)">संयोगः (Binary Bond)</text>';
+        body += '<text x="360" y="242" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-dev)" font-family="var(--font-dev)">द्व्यणुकम् = २ परमाणू (Still Invisible)</text>';
+        body += '<text x="360" y="262" text-anchor="middle" font-size="11" fill="var(--text-muted)">2 eternal atoms form 1 transient dyad — still aṇu (minute)</text>';
         body += '</g>';
       } else if (idx === 2) {
         // Tryanuka: 3 Dvyanukas = 6 atoms with Golden Visibility Halo!
         var dyads = [
-          { x1: 300, y1: 112, x2: 340, y2: 112 },
-          { x1: 256, y1: 176, x2: 292, y2: 196 },
-          { x1: 348, y1: 196, x2: 384, y2: 176 }
+          { x1: 310, y1: 116, x2: 350, y2: 116 },
+          { x1: 266, y1: 180, x2: 302, y2: 200 },
+          { x1: 358, y1: 200, x2: 394, y2: 180 }
         ];
         body += '<g class="vdp2-pop">';
         // Sunbeam diagonal rays + Visibility halo
-        body += '<polygon points="150,48 250,48 420,265 230,265" fill="#F5B841" opacity="0.06"/>';
-        body += '<circle cx="320" cy="158" r="96" fill="url(#vdp2HaloGrad)" class="vdp2-halo"/>';
-        body += '<circle cx="320" cy="158" r="82" fill="none" stroke="var(--accent-secondary)" stroke-width="2" stroke-dasharray="6 4"/>';
+        body += '<polygon points="160,52 260,52 430,272 240,272" fill="#F5B841" opacity="0.06"/>';
+        body += '<circle cx="330" cy="162" r="96" fill="url(#vdp2HaloGrad)" class="vdp2-halo"/>';
+        body += '<circle cx="330" cy="162" r="82" fill="none" stroke="var(--accent-secondary)" stroke-width="2" stroke-dasharray="6 4"/>';
         // Triangle linking 3 dyads
-        body += '<polygon points="320,112 274,186 366,186" fill="none" stroke="var(--accent-secondary)" stroke-width="2" opacity="0.7"/>';
+        body += '<polygon points="330,116 284,190 376,190" fill="none" stroke="var(--accent-secondary)" stroke-width="2" opacity="0.7"/>';
         for (var d = 0; d < dyads.length; d++) {
           var dy = dyads[d];
           body += '<line x1="' + dy.x1 + '" y1="' + dy.y1 + '" x2="' + dy.x2 + '" y2="' + dy.y2 + '" stroke="#FDE68A" stroke-width="3.5"/>';
@@ -263,28 +275,28 @@
           body += '<circle cx="' + dy.x2 + '" cy="' + dy.y2 + '" r="14" fill="url(#vdp2AtomGold)" stroke="#FEF3C7" stroke-width="1.3"/>';
         }
         // Visibility badge right in SVG
-        body += '<rect x="432" y="96" width="176" height="58" rx="12" fill="var(--glass-surface-elevated, rgba(24,33,56,0.8))" stroke="var(--accent-secondary)" stroke-width="1.6"/>';
-        body += '<text x="520" y="118" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--accent-secondary)">★ FIRST VISIBLE!</text>';
-        body += '<text x="520" y="135" text-anchor="middle" font-size="11" fill="var(--text-dev)" font-family="var(--font-dev)">जालसूर्यमरीचिस्थम्</text>';
-        body += '<text x="520" y="148" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">Sunbeam dust mote</text>';
-        body += '<text x="320" y="256" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-secondary)">त्र्यणुकम् (3 Dvyaṇukas = 6 Paramāṇus) → महत् (Gross Dimension)</text>';
+        body += '<rect x="466" y="102" width="210" height="62" rx="12" fill="var(--glass-surface-elevated, rgba(24,33,56,0.8))" stroke="var(--accent-secondary)" stroke-width="1.6"/>';
+        body += '<text x="571" y="124" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--accent-secondary)">★ FIRST VISIBLE!</text>';
+        body += '<text x="571" y="142" text-anchor="middle" font-size="11" fill="var(--text-dev)" font-family="var(--font-dev)">जालसूर्यमरीचिस्थम्</text>';
+        body += '<text x="571" y="156" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">Sunbeam dust mote</text>';
+        body += '<text x="360" y="266" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-secondary)">त्र्यणुकम् (3 Dvyaṇukas = 6 Paramāṇus) → महत् (Gross Dimension)</text>';
         body += '</g>';
       } else {
         // Caturanuka (4 Tryanukas = 24 atoms) -> Macroscopic Pot
         var centers = [
-          { cx: 155, cy: 118 },
-          { cx: 245, cy: 118 },
-          { cx: 155, cy: 192 },
-          { cx: 245, cy: 192 }
+          { cx: 185, cy: 124 },
+          { cx: 275, cy: 124 },
+          { cx: 185, cy: 198 },
+          { cx: 275, cy: 198 }
         ];
         body += '<g class="vdp2-pop">';
-        body += '<rect x="92" y="72" width="216" height="166" rx="18" fill="none" stroke="var(--accent-secondary)" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.7"/>';
-        body += '<text x="200" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-secondary)">चतुरणुकम् (4 × 6 = 24 Paramāṇus)</text>';
+        body += '<rect x="112" y="76" width="236" height="168" rx="18" fill="none" stroke="var(--accent-secondary)" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.7"/>';
+        body += '<text x="230" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-secondary)">चतुरणुकम् (4 × 6 = 24 Paramāṇus)</text>';
         // Link 4 clusters
-        body += '<line x1="155" y1="118" x2="245" y2="118" stroke="var(--accent-secondary)" stroke-width="2" opacity="0.6"/>';
-        body += '<line x1="155" y1="192" x2="245" y2="192" stroke="var(--accent-secondary)" stroke-width="2" opacity="0.6"/>';
-        body += '<line x1="155" y1="118" x2="155" y2="192" stroke="var(--accent-secondary)" stroke-width="2" opacity="0.6"/>';
-        body += '<line x1="245" y1="118" x2="245" y2="192" stroke="var(--accent-secondary)" stroke-width="2" opacity="0.6"/>';
+        body += '<line x1="185" y1="124" x2="275" y2="124" stroke="var(--accent-secondary)" stroke-width="2" opacity="0.6"/>';
+        body += '<line x1="185" y1="198" x2="275" y2="198" stroke="var(--accent-secondary)" stroke-width="2" opacity="0.6"/>';
+        body += '<line x1="185" y1="124" x2="185" y2="198" stroke="var(--accent-secondary)" stroke-width="2" opacity="0.6"/>';
+        body += '<line x1="275" y1="124" x2="275" y2="198" stroke="var(--accent-secondary)" stroke-width="2" opacity="0.6"/>';
         for (var c = 0; c < centers.length; c++) {
           var pt = centers[c];
           body += '<circle cx="' + pt.cx + '" cy="' + pt.cy + '" r="28" fill="url(#vdp2HaloGrad)"/>';
@@ -296,35 +308,36 @@
           }
         }
         // Flowing arrow to Macroscopic Pot
-        body += '<path d="M 318 155 L 408 155" stroke="var(--accent-primary)" stroke-width="3" class="vdp2-flow"/>';
-        body += '<polygon points="406,149 418,155 406,161" fill="var(--accent-primary)"/>';
-        body += '<text x="364" y="143" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent-primary)">अवयवी</text>';
+        body += '<path d="M 358 160 L 448 160" stroke="var(--accent-primary)" stroke-width="3" class="vdp2-flow"/>';
+        body += '<polygon points="446,154 458,160 446,166" fill="var(--accent-primary)"/>';
+        body += '<text x="404" y="148" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent-primary)">अवयवी</text>';
         // Macroscopic Clay Pot silhouette
-        body += '<g transform="translate(495, 155)">';
+        body += '<g transform="translate(538, 160)">';
         body += '<ellipse cx="0" cy="-58" rx="34" ry="9" fill="#B45309" stroke="#FDE68A" stroke-width="1.6"/>';
         body += '<path d="M -26 -55 C -24 -36, -54 -22, -54 14 C -54 50, -32 68, 0 68 C 32 68, 54 50, 54 14 C 54 -22, 24 -36, 26 -55 Z" fill="rgba(217, 119, 6, 0.34)" stroke="var(--accent-secondary)" stroke-width="2.2"/>';
         body += '<text x="0" y="14" text-anchor="middle" font-size="18" font-weight="800" fill="var(--text-dev)" font-family="var(--font-dev)">घटः</text>';
         body += '<text x="0" y="34" text-anchor="middle" font-size="10" fill="var(--text-muted)">Visible Whole</text>';
         body += '</g>';
-        body += '<text x="320" y="258" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">Cascading avayava → avayavin hierarchy builds the macroscopic world</text>';
+        body += '<text x="360" y="268" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">Cascading avayava → avayavin hierarchy builds the macroscopic world</text>';
         body += '</g>';
       }
 
-      return '<svg viewBox="0 0 640 272" role="img" aria-label="Nyaya Atomic Assembly">' + defs + body + '</svg>';
+      return '<svg viewBox="0 0 720 284" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Nyaya Atomic Assembly">' + defs + body + '</svg>';
     }
 
     function renderKilnSVG(phase) {
       // 12 Earth Paramanus positioned either inside the pot wall (phases 0 & 3) or dispersed in the kiln chamber (phases 1 & 2)
+      // Centered in viewBox 0 0 700 284 (cx = 350)
       var potAtoms = [
-        [292, 118], [320, 115], [348, 118],
-        [278, 142], [306, 140], [334, 140], [362, 142],
-        [282, 168], [308, 166], [332, 166], [358, 168],
-        [320, 186]
+        [322, 126], [350, 123], [378, 126],
+        [308, 150], [336, 148], [364, 148], [392, 150],
+        [312, 176], [338, 174], [362, 174], [388, 176],
+        [350, 194]
       ];
       var dispersedAtoms = [
-        [218, 92], [285, 76], [362, 78],
-        [430, 96], [202, 144], [268, 134], [344, 128], [418, 144],
-        [236, 188], [305, 178], [374, 184], [442, 182]
+        [248, 100], [315, 84], [392, 86],
+        [460, 104], [232, 152], [298, 142], [374, 136], [448, 152],
+        [266, 196], [335, 186], [404, 192], [472, 190]
       ];
 
       var heatActive = phase === 1 || phase === 2;
@@ -353,23 +366,25 @@
 
       var svg = '';
 
+      // Top title cleanly above kiln dome
+      svg += '<text x="350" y="26" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-muted)">पाकशाला (Vaiśeṣika Kiln)</text>';
+
       // Kiln dome arch
-      svg += '<path d="M 110 232 L 110 132 C 110 40, 530 40, 530 132 L 530 232 Z" fill="none" stroke="var(--border-glass)" stroke-width="2.2"/>';
-      svg += '<rect x="92" y="232" width="456" height="14" rx="7" fill="var(--glass-surface-elevated, rgba(30,41,59,0.7))" stroke="var(--border-glass)"/>';
-      svg += '<text x="128" y="64" font-size="11" font-weight="700" fill="var(--text-muted)">पाकशाला (Vaiśeṣika Kiln)</text>';
+      svg += '<path d="M 140 240 L 140 140 C 140 48, 560 48, 560 140 L 560 240 Z" fill="none" stroke="var(--border-glass)" stroke-width="2.2"/>';
+      svg += '<rect x="122" y="240" width="456" height="14" rx="7" fill="var(--glass-surface-elevated, rgba(30,41,59,0.7))" stroke="var(--border-glass)"/>';
 
       // Tejas fire glow & animated heat waves
       if (heatActive) {
-        svg += '<path d="M 114 231 L 114 134 C 114 52, 526 52, 526 134 L 526 231 Z" fill="url(#vdp2FireGlow)"/>';
-        var waveXs = [165, 225, 285, 345, 405, 465];
+        svg += '<path d="M 144 239 L 144 142 C 144 60, 556 60, 556 142 L 556 239 Z" fill="url(#vdp2FireGlow)"/>';
+        var waveXs = [195, 255, 315, 375, 435, 495];
         for (var w = 0; w < waveXs.length; w++) {
           var wx = waveXs[w];
           var delay = (w % 3) * 0.28;
-          svg += '<path class="vdp2-heat" style="animation-delay:' + delay + 's" d="M ' + wx + ' 228 Q ' + (wx - 10) + ' 204 ' + wx + ' 184 Q ' + (wx + 10) + ' 164 ' + wx + ' 142" fill="none" stroke="#F5B841" stroke-width="2.4" stroke-linecap="round"/>';
+          svg += '<path class="vdp2-heat" style="animation-delay:' + delay + 's" d="M ' + wx + ' 236 Q ' + (wx - 10) + ' 212 ' + wx + ' 192 Q ' + (wx + 10) + ' 172 ' + wx + ' 150" fill="none" stroke="#F5B841" stroke-width="2.4" stroke-linecap="round"/>';
         }
-        svg += '<text x="320" y="264" text-anchor="middle" font-size="11.5" font-weight="700" fill="#F5B841">🔥 तेजःसंयोगः (Tejas Heat Waves Penetrating Every Paramāṇu)</text>';
+        svg += '<text x="350" y="272" text-anchor="middle" font-size="11.5" font-weight="700" fill="#F5B841">🔥 तेजःसंयोगः (Tejas Heat Waves Penetrating Every Paramāṇu)</text>';
       } else {
-        svg += '<text x="320" y="264" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-muted)">' + (phase === 0 ? 'Unfired dark clay pot (श्यामघटः) — press "Fire Kiln" to begin' : 'Baked terracotta pot (रक्तघटः) — new pākaja color inheres in every atom') + '</text>';
+        svg += '<text x="350" y="272" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-muted)">' + (phase === 0 ? 'Unfired dark clay pot (श्यामघटः) — press "Fire Kiln" to begin' : 'Baked terracotta pot (रक्तघटः) — new pākaja color inheres in every atom') + '</text>';
       }
 
       // Pot silhouette: intact in phase 0 (dark) and phase 3 (crimson), fractured dashed ghost in phase 1
@@ -377,11 +392,11 @@
         var potFill = phase === 0 ? 'rgba(30, 41, 59, 0.72)' : 'rgba(185, 28, 28, 0.42)';
         var potStroke = phase === 0 ? '#64748B' : '#F87171';
         svg += '<g class="vdp2-pop">';
-        svg += '<ellipse cx="320" cy="96" rx="34" ry="8" fill="' + potFill + '" stroke="' + potStroke + '" stroke-width="2"/>';
-        svg += '<path d="M 294 99 C 296 114, 262 126, 262 158 C 262 192, 286 212, 320 212 C 354 212, 378 192, 378 158 C 378 126, 344 114, 346 99 Z" fill="' + potFill + '" stroke="' + potStroke + '" stroke-width="2.4"/>';
+        svg += '<ellipse cx="350" cy="104" rx="34" ry="8" fill="' + potFill + '" stroke="' + potStroke + '" stroke-width="2"/>';
+        svg += '<path d="M 324 107 C 326 122, 292 134, 292 166 C 292 200, 316 220, 350 220 C 384 220, 408 200, 408 166 C 408 134, 374 122, 376 107 Z" fill="' + potFill + '" stroke="' + potStroke + '" stroke-width="2.4"/>';
         svg += '</g>';
       } else if (phase === 1) {
-        svg += '<path d="M 294 99 C 296 114, 262 126, 262 158 C 262 192, 286 212, 320 212 C 354 212, 378 192, 378 158 C 378 126, 344 114, 346 99 Z" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="6 6" opacity="0.45"/>';
+        svg += '<path d="M 324 107 C 326 122, 292 134, 292 166 C 292 200, 316 220, 350 220 C 384 220, 408 200, 408 166 C 408 134, 374 122, 376 107 Z" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="6 6" opacity="0.45"/>';
       }
 
       // Render 12 Earth Paramanus
@@ -400,13 +415,13 @@
         svg += '</g>';
       }
 
-      // Phase stamp top-right
+      // Phase stamp top-right (widened for Devanagari padding)
       var stampText = phase === 0 ? 'श्यामः (Dark)' : (phase === 1 ? 'विभागः (Dissolved)' : (phase === 2 ? 'श्याम → रक्त (Flip!)' : 'रक्तः (Baked Red)'));
       var stampCol = phase >= 2 ? '#F87171' : 'var(--accent-primary)';
-      svg += '<rect x="444" y="48" width="150" height="26" rx="13" fill="var(--glass-surface-elevated, rgba(24,33,56,0.82))" stroke="' + stampCol + '" stroke-width="1.4"/>';
-      svg += '<text x="519" y="65" text-anchor="middle" font-size="11" font-weight="700" fill="' + stampCol + '" font-family="var(--font-dev), sans-serif">' + stampText + '</text>';
+      svg += '<rect x="502" y="42" width="180" height="28" rx="14" fill="var(--glass-surface-elevated, rgba(24,33,56,0.82))" stroke="' + stampCol + '" stroke-width="1.4"/>';
+      svg += '<text x="592" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="' + stampCol + '" font-family="var(--font-dev), sans-serif">' + stampText + '</text>';
 
-      return '<svg viewBox="0 0 640 276" role="img" aria-label="Pilupakavada Kiln Animation">' + defs + svg + '</svg>';
+      return '<svg viewBox="0 0 700 284" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Pilupakavada Kiln Animation">' + defs + svg + '</svg>';
     }
 
     function runKilnSequence() {
@@ -601,57 +616,57 @@
       var isShift = p.id === 'patarupa';
       var svg = '';
 
-      // Pillar 1: Samavayi (Gold)
+      // Pillar 1: Samavayi (Gold) — viewBox 0 0 740 318
       svg += '<g class="vdp2-pop">';
-      svg += '<rect x="24" y="24" width="184" height="96" rx="14" fill="var(--accent-secondary-soft, rgba(245,184,65,0.14))" stroke="var(--accent-secondary)" stroke-width="' + (isShift ? '2.6' : '1.8') + '"/>';
-      svg += '<text x="116" y="45" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--accent-secondary)" font-family="var(--font-dev), sans-serif">१. समवायिकारणम्</text>';
-      svg += '<text x="116" y="75" text-anchor="middle" font-size="18" font-weight="800" fill="var(--text-dev)" font-family="var(--font-dev)">' + p.samavayi.dev + '</text>';
-      svg += '<text x="116" y="96" text-anchor="middle" font-size="10.5" fill="var(--text-secondary)">' + p.samavayi.sub + '</text>';
-      svg += '<text x="116" y="111" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">Always a Dravya (द्रव्यमेव)</text>';
+      svg += '<rect x="24" y="22" width="216" height="100" rx="14" fill="var(--accent-secondary-soft, rgba(245,184,65,0.14))" stroke="var(--accent-secondary)" stroke-width="' + (isShift ? '2.6' : '1.8') + '"/>';
+      svg += '<text x="132" y="44" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--accent-secondary)" font-family="var(--font-dev), sans-serif">१. समवायिकारणम्</text>';
+      svg += '<text x="132" y="75" text-anchor="middle" font-size="18" font-weight="800" fill="var(--text-dev)" font-family="var(--font-dev)">' + esc(p.samavayi.dev) + '</text>';
+      svg += '<text x="132" y="96" text-anchor="middle" font-size="10.2" fill="var(--text-secondary)">' + esc(p.samavayi.sub) + '</text>';
+      svg += '<text x="132" y="112" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">Always a Dravya (द्रव्यमेव)</text>';
       svg += '</g>';
 
       // Pillar 2: Asamavayi (Blue)
       svg += '<g class="vdp2-pop" style="animation-delay:0.06s">';
-      svg += '<rect x="238" y="24" width="184" height="96" rx="14" fill="var(--accent-soft, rgba(96,165,250,0.14))" stroke="var(--accent-primary)" stroke-width="1.8"/>';
-      svg += '<text x="330" y="45" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--accent-primary)" font-family="var(--font-dev), sans-serif">२. असमवायिकारणम्</text>';
-      svg += '<text x="330" y="75" text-anchor="middle" font-size="18" font-weight="800" fill="var(--text-dev)" font-family="var(--font-dev)">' + p.asamavayi.dev + '</text>';
-      svg += '<text x="330" y="96" text-anchor="middle" font-size="10.5" fill="var(--text-secondary)">' + p.asamavayi.sub + '</text>';
-      svg += '<text x="330" y="111" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">Only Guṇa or Karma</text>';
+      svg += '<rect x="262" y="22" width="216" height="100" rx="14" fill="var(--accent-soft, rgba(96,165,250,0.14))" stroke="var(--accent-primary)" stroke-width="1.8"/>';
+      svg += '<text x="370" y="44" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--accent-primary)" font-family="var(--font-dev), sans-serif">२. असमवायिकारणम्</text>';
+      svg += '<text x="370" y="75" text-anchor="middle" font-size="18" font-weight="800" fill="var(--text-dev)" font-family="var(--font-dev)">' + esc(p.asamavayi.dev) + '</text>';
+      svg += '<text x="370" y="96" text-anchor="middle" font-size="10.2" fill="var(--text-secondary)">' + esc(p.asamavayi.sub) + '</text>';
+      svg += '<text x="370" y="112" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">Only Guṇa or Karma</text>';
       svg += '</g>';
 
       // Pillar 3: Nimitta (Violet/Highlight)
       svg += '<g class="vdp2-pop" style="animation-delay:0.12s">';
-      svg += '<rect x="452" y="24" width="184" height="96" rx="14" fill="rgba(167,139,250,0.12)" stroke="var(--accent-highlight, #A78BFA)" stroke-width="1.8"/>';
-      svg += '<text x="544" y="45" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--accent-highlight, #A78BFA)" font-family="var(--font-dev), sans-serif">३. निमित्तकारणम्</text>';
-      svg += '<text x="544" y="75" text-anchor="middle" font-size="16" font-weight="800" fill="var(--text-dev)" font-family="var(--font-dev)">' + p.nimitta.dev + '</text>';
-      svg += '<text x="544" y="96" text-anchor="middle" font-size="10.5" fill="var(--text-secondary)">' + p.nimitta.sub + '</text>';
-      svg += '<text x="544" y="111" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">Distinct from 1 & 2</text>';
+      svg += '<rect x="500" y="22" width="216" height="100" rx="14" fill="rgba(167,139,250,0.12)" stroke="var(--accent-highlight, #A78BFA)" stroke-width="1.8"/>';
+      svg += '<text x="608" y="44" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--accent-highlight, #A78BFA)" font-family="var(--font-dev), sans-serif">३. निमित्तकारणम्</text>';
+      svg += '<text x="608" y="75" text-anchor="middle" font-size="15.5" font-weight="800" fill="var(--text-dev)" font-family="var(--font-dev)">' + esc(p.nimitta.dev) + '</text>';
+      svg += '<text x="608" y="96" text-anchor="middle" font-size="10" fill="var(--text-secondary)">' + esc(p.nimitta.sub) + '</text>';
+      svg += '<text x="608" y="112" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">Distinct from 1 &amp; 2</text>';
       svg += '</g>';
 
       // Ekārtha-samavāya tether bridge between Pillar 1 & Pillar 2
-      svg += '<path d="M 116 120 C 116 156, 330 156, 330 120" fill="none" stroke="var(--accent-secondary)" stroke-width="2.2" stroke-dasharray="5 4" opacity="0.9"/>';
-      svg += '<rect x="114" y="140" width="218" height="22" rx="11" fill="var(--glass-surface-elevated, rgba(17,23,39,0.88))" stroke="var(--accent-secondary)" stroke-width="1.2"/>';
-      svg += '<text x="223" y="155" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-secondary)" font-family="var(--font-dev), sans-serif">' + p.linkLabel + '</text>';
+      svg += '<path d="M 132 122 C 132 162, 370 162, 370 122" fill="none" stroke="var(--accent-secondary)" stroke-width="2.2" stroke-dasharray="5 4" opacity="0.9"/>';
+      svg += '<rect x="86" y="142" width="330" height="26" rx="13" fill="var(--glass-surface-elevated, rgba(17,23,39,0.88))" stroke="var(--accent-secondary)" stroke-width="1.2"/>';
+      svg += '<text x="251" y="159" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--accent-secondary)" font-family="var(--font-dev), sans-serif">' + p.linkLabel + '</text>';
 
       // Funnel flow paths down into Karya
-      svg += '<path d="M 116 120 C 116 198, 260 184, 294 218" fill="none" stroke="var(--accent-secondary)" stroke-width="2.8" class="vdp2-flow"/>';
-      svg += '<path d="M 330 120 L 330 218" fill="none" stroke="var(--accent-primary)" stroke-width="2.8" class="vdp2-flow"/>';
-      svg += '<path d="M 544 120 C 544 198, 400 184, 366 218" fill="none" stroke="var(--accent-highlight, #A78BFA)" stroke-width="2.8" class="vdp2-flow"/>';
+      svg += '<path d="M 132 122 C 132 204, 294 190, 330 226" fill="none" stroke="var(--accent-secondary)" stroke-width="2.8" class="vdp2-flow"/>';
+      svg += '<path d="M 370 122 L 370 226" fill="none" stroke="var(--accent-primary)" stroke-width="2.8" class="vdp2-flow"/>';
+      svg += '<path d="M 608 122 C 608 204, 446 190, 410 226" fill="none" stroke="var(--accent-highlight, #A78BFA)" stroke-width="2.8" class="vdp2-flow"/>';
 
       // Arrowheads
-      svg += '<polygon points="288,214 297,221 296,210" fill="var(--accent-secondary)"/>';
-      svg += '<polygon points="325,213 330,222 335,213" fill="var(--accent-primary)"/>';
-      svg += '<polygon points="364,210 363,221 372,214" fill="var(--accent-highlight, #A78BFA)"/>';
+      svg += '<polygon points="324,222 333,229 332,218" fill="var(--accent-secondary)"/>';
+      svg += '<polygon points="365,221 370,230 375,221" fill="var(--accent-primary)"/>';
+      svg += '<polygon points="408,218 407,229 416,222" fill="var(--accent-highlight, #A78BFA)"/>';
 
       // Effect (Karya) Node at bottom
       svg += '<g class="vdp2-pop" style="animation-delay:0.16s">';
-      svg += '<rect x="195" y="222" width="270" height="72" rx="16" fill="var(--ok-soft, rgba(16,185,129,0.16))" stroke="var(--ok)" stroke-width="2.2"/>';
-      svg += '<text x="330" y="242" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--ok)" font-family="var(--font-dev), sans-serif">कार्यम् (PRODUCED EFFECT)</text>';
-      svg += '<text x="330" y="268" text-anchor="middle" font-size="20" font-weight="800" fill="var(--text-dev)" font-family="var(--font-dev)">' + p.karya.dev + '</text>';
-      svg += '<text x="330" y="285" text-anchor="middle" font-size="11" fill="var(--text-secondary)">' + p.karya.sub + '</text>';
+      svg += '<rect x="215" y="230" width="310" height="74" rx="16" fill="var(--ok-soft, rgba(16,185,129,0.16))" stroke="var(--ok)" stroke-width="2.2"/>';
+      svg += '<text x="370" y="250" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--ok)" font-family="var(--font-dev), sans-serif">कार्यम् (PRODUCED EFFECT)</text>';
+      svg += '<text x="370" y="276" text-anchor="middle" font-size="20" font-weight="800" fill="var(--text-dev)" font-family="var(--font-dev)">' + p.karya.dev + '</text>';
+      svg += '<text x="370" y="294" text-anchor="middle" font-size="11" fill="var(--text-secondary)">' + p.karya.sub + '</text>';
       svg += '</g>';
 
-      return '<svg viewBox="0 0 660 306" role="img" aria-label="Causal Triad Flow Diagram">' + svg + '</svg>';
+      return '<svg viewBox="0 0 740 318" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Causal Triad Flow Diagram">' + svg + '</svg>';
     }
 
     function render() {
@@ -773,14 +788,14 @@
 
     function renderTimelineSVG(idx) {
       if (idx === 4) {
-        // Anyonyabhava interactive "Put Pot on Cloth" test stage
-        var potX = potOnCloth ? 330 : 185;
-        var potY = potOnCloth ? 102 : 122;
-        var clothX = potOnCloth ? 330 : 475;
-        var clothY = potOnCloth ? 158 : 138;
+        // Anyonyabhava interactive "Put Pot on Cloth" test stage (viewBox 0 0 740 242)
+        var potX = potOnCloth ? 370 : 210;
+        var potY = potOnCloth ? 104 : 124;
+        var clothX = potOnCloth ? 370 : 530;
+        var clothY = potOnCloth ? 160 : 140;
 
         var svg = '';
-        svg += '<text x="330" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-secondary)" font-family="var(--font-dev), sans-serif">अन्योन्याभावपरीक्षा — "घटः पटो न" (Identity vs. Contact)</text>';
+        svg += '<text x="370" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-secondary)" font-family="var(--font-dev), sans-serif">अन्योन्याभावपरीक्षा — "घटः पटो न" (Identity vs. Contact)</text>';
 
         // Cloth (Pata)
         svg += '<g style="transition: transform 0.45s cubic-bezier(0.22,1,0.36,1);" transform="translate(' + clothX + ',' + clothY + ')">';
@@ -801,26 +816,26 @@
         svg += '<text x="0" y="13" text-anchor="middle" font-size="15" font-weight="800" fill="var(--text-dev)" font-family="var(--font-dev)">घटः</text>';
         svg += '</g>';
 
-        // Status readouts left & right
+        // Status readouts left & right (widened to 334px each for zero overflow)
         var contactCol = potOnCloth ? 'var(--ok)' : 'var(--text-muted)';
         var contactTxt = potOnCloth ? 'संयोगः (Contact): TRUE' : 'संयोगः (Contact): FALSE';
-        svg += '<rect x="30" y="184" width="270" height="32" rx="10" fill="var(--glass-surface-elevated, rgba(17,23,39,0.75))" stroke="' + contactCol + '" stroke-width="1.4"/>';
-        svg += '<text x="165" y="204" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + contactCol + '">' + contactTxt + ' (Location Changed)</text>';
+        svg += '<rect x="24" y="190" width="334" height="36" rx="10" fill="var(--glass-surface-elevated, rgba(17,23,39,0.75))" stroke="' + contactCol + '" stroke-width="1.4"/>';
+        svg += '<text x="191" y="212" text-anchor="middle" font-size="11" font-weight="700" fill="' + contactCol + '">' + contactTxt + ' (Location Changed)</text>';
 
-        svg += '<rect x="360" y="184" width="270" height="32" rx="10" fill="var(--accent-secondary-soft, rgba(245,184,65,0.18))" stroke="var(--accent-secondary)" stroke-width="1.8"/>';
-        svg += '<text x="495" y="204" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--accent-secondary)">घटः ≠ पटः : STILL TRUE! (अन्योन्याभावः)</text>';
+        svg += '<rect x="382" y="190" width="334" height="36" rx="10" fill="var(--accent-secondary-soft, rgba(245,184,65,0.18))" stroke="var(--accent-secondary)" stroke-width="1.8"/>';
+        svg += '<text x="549" y="212" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-secondary)">घटः ≠ पटः : STILL TRUE! (अन्योन्याभावः)</text>';
 
         if (!potOnCloth) {
-          svg += '<text x="330" y="128" text-anchor="middle" font-size="34" font-weight="900" fill="var(--accent-secondary)">≠</text>';
+          svg += '<text x="370" y="132" text-anchor="middle" font-size="34" font-weight="900" fill="var(--accent-secondary)">≠</text>';
         } else {
-          svg += '<circle cx="430" cy="108" r="24" fill="var(--accent-secondary-soft, rgba(245,184,65,0.22))" stroke="var(--accent-secondary)" stroke-width="2"/>';
-          svg += '<text x="430" y="117" text-anchor="middle" font-size="24" font-weight="900" fill="var(--accent-secondary)">≠</text>';
+          svg += '<circle cx="470" cy="110" r="24" fill="var(--accent-secondary-soft, rgba(245,184,65,0.22))" stroke="var(--accent-secondary)" stroke-width="2"/>';
+          svg += '<text x="470" y="119" text-anchor="middle" font-size="24" font-weight="900" fill="var(--accent-secondary)">≠</text>';
         }
 
-        return '<svg viewBox="0 0 660 228" role="img" aria-label="Anyonyabhava Identity Test">' + svg + '</svg>';
+        return '<svg viewBox="0 0 740 242" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Anyonyabhava Identity Test">' + svg + '</svg>';
       }
 
-      // Standard Obsidian Time Axis for Eras 0..3
+      // Standard Obsidian Time Axis for Eras 0..3 (viewBox 0 0 740 232)
       var defs = [
         '<defs>',
         '  <linearGradient id="vdp2AxisGlow" x1="0" y1="0" x2="1" y2="0">',
@@ -831,56 +846,56 @@
         '</defs>'
       ].join('');
 
-      var axisY = 126;
-      var t1 = 235; // Pot Created
-      var t2 = 425; // Pot Broken
+      var axisY = 132;
+      var t1 = 264; // Pot Created
+      var t2 = 476; // Pot Broken
       var svg = '';
 
       // Base axis line
-      svg += '<line x1="48" y1="' + axisY + '" x2="612" y2="' + axisY + '" stroke="var(--border-glass)" stroke-width="5" stroke-linecap="round"/>';
-      svg += '<text x="30" y="' + (axisY + 5) + '" text-anchor="middle" font-size="16" font-weight="800" fill="var(--text-muted)">−∞</text>';
-      svg += '<text x="630" y="' + (axisY + 5) + '" text-anchor="middle" font-size="16" font-weight="800" fill="var(--text-muted)">+∞</text>';
+      svg += '<line x1="56" y1="' + axisY + '" x2="684" y2="' + axisY + '" stroke="var(--border-glass)" stroke-width="5" stroke-linecap="round"/>';
+      svg += '<text x="32" y="' + (axisY + 5) + '" text-anchor="middle" font-size="16" font-weight="800" fill="var(--text-muted)">−∞</text>';
+      svg += '<text x="708" y="' + (axisY + 5) + '" text-anchor="middle" font-size="16" font-weight="800" fill="var(--text-muted)">+∞</text>';
 
       // Active glowing span
       if (idx === 0) {
-        svg += '<line x1="48" y1="' + axisY + '" x2="' + t1 + '" y2="' + axisY + '" stroke="var(--accent-primary)" stroke-width="8" stroke-linecap="round"/>';
-        svg += '<rect x="64" y="42" width="156" height="44" rx="12" fill="var(--accent-soft, rgba(96,165,250,0.16))" stroke="var(--accent-primary)" stroke-width="1.8" class="vdp2-pop"/>';
-        svg += '<text x="142" y="61" text-anchor="middle" font-size="13" font-weight="800" fill="var(--text-dev)" font-family="var(--font-dev)">प्रागभावः</text>';
-        svg += '<text x="142" y="77" text-anchor="middle" font-size="10" fill="var(--accent-primary)">अनादिः · सान्तः (−∞ → t₁)</text>';
+        svg += '<line x1="56" y1="' + axisY + '" x2="' + t1 + '" y2="' + axisY + '" stroke="var(--accent-primary)" stroke-width="8" stroke-linecap="round"/>';
+        svg += '<rect x="56" y="40" width="200" height="48" rx="12" fill="var(--accent-soft, rgba(96,165,250,0.16))" stroke="var(--accent-primary)" stroke-width="1.8" class="vdp2-pop"/>';
+        svg += '<text x="156" y="60" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--text-dev)" font-family="var(--font-dev)">प्रागभावः</text>';
+        svg += '<text x="156" y="78" text-anchor="middle" font-size="10.2" fill="var(--accent-primary)">अनादिः · सान्तः (−∞ → t₁)</text>';
       } else if (idx === 1) {
         svg += '<line x1="' + t1 + '" y1="' + axisY + '" x2="' + t2 + '" y2="' + axisY + '" stroke="var(--ok)" stroke-width="8" stroke-linecap="round"/>';
-        svg += '<g class="vdp2-pop" transform="translate(330, 64)">';
+        svg += '<g class="vdp2-pop" transform="translate(370, 66)">';
         svg += '<ellipse cx="0" cy="-22" rx="15" ry="4" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.5"/>';
         svg += '<path d="M -11 -20 C -10 -12, -24 -7, -24 7 C -24 22, -13 28, 0 28 C 13 28, 24 22, 24 7 C 24 -7, 10 -12, 11 -20 Z" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/>';
         svg += '<text x="0" y="10" text-anchor="middle" font-size="12" font-weight="800" fill="var(--text-dev)" font-family="var(--font-dev)">घटः</text>';
         svg += '</g>';
-        svg += '<text x="330" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ok)">कार्यसत्ता (Pot Exists!)</text>';
+        svg += '<text x="370" y="110" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ok)">कार्यसत्ता (Pot Exists!)</text>';
       } else if (idx === 2) {
-        svg += '<line x1="' + t2 + '" y1="' + axisY + '" x2="612" y2="' + axisY + '" stroke="var(--err)" stroke-width="8" stroke-linecap="round"/>';
-        svg += '<rect x="440" y="42" width="158" height="44" rx="12" fill="var(--err-soft, rgba(239,68,68,0.16))" stroke="var(--err)" stroke-width="1.8" class="vdp2-pop"/>';
-        svg += '<text x="519" y="61" text-anchor="middle" font-size="13" font-weight="800" fill="var(--text-dev)" font-family="var(--font-dev)">प्रध्वंसाभावः</text>';
-        svg += '<text x="519" y="77" text-anchor="middle" font-size="10" fill="var(--err)">सादिः · अनन्तः (t₂ → +∞)</text>';
+        svg += '<line x1="' + t2 + '" y1="' + axisY + '" x2="684" y2="' + axisY + '" stroke="var(--err)" stroke-width="8" stroke-linecap="round"/>';
+        svg += '<rect x="484" y="40" width="200" height="48" rx="12" fill="var(--err-soft, rgba(239,68,68,0.16))" stroke="var(--err)" stroke-width="1.8" class="vdp2-pop"/>';
+        svg += '<text x="584" y="60" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--text-dev)" font-family="var(--font-dev)">प्रध्वंसाभावः</text>';
+        svg += '<text x="584" y="78" text-anchor="middle" font-size="10.2" fill="var(--err)">सादिः · अनन्तः (t₂ → +∞)</text>';
       } else if (idx === 3) {
-        svg += '<line x1="48" y1="' + axisY + '" x2="612" y2="' + axisY + '" stroke="url(#vdp2AxisGlow)" stroke-width="10" stroke-linecap="round"/>';
-        svg += '<rect x="196" y="34" width="268" height="48" rx="14" fill="var(--accent-secondary-soft, rgba(245,184,65,0.16))" stroke="var(--accent-secondary)" stroke-width="2" class="vdp2-pop"/>';
-        svg += '<text x="330" y="55" text-anchor="middle" font-size="14" font-weight="800" fill="var(--text-dev)" font-family="var(--font-dev)">अत्यन्ताभावः (त्रैकालिकः)</text>';
-        svg += '<text x="330" y="73" text-anchor="middle" font-size="10.5" fill="var(--accent-secondary)">Spans Past, Present & Future (−∞ → +∞)</text>';
+        svg += '<line x1="56" y1="' + axisY + '" x2="684" y2="' + axisY + '" stroke="url(#vdp2AxisGlow)" stroke-width="10" stroke-linecap="round"/>';
+        svg += '<rect x="210" y="34" width="320" height="52" rx="14" fill="var(--accent-secondary-soft, rgba(245,184,65,0.16))" stroke="var(--accent-secondary)" stroke-width="2" class="vdp2-pop"/>';
+        svg += '<text x="370" y="56" text-anchor="middle" font-size="14" font-weight="800" fill="var(--text-dev)" font-family="var(--font-dev)">अत्यन्ताभावः (त्रैकालिकः)</text>';
+        svg += '<text x="370" y="75" text-anchor="middle" font-size="10.5" fill="var(--accent-secondary)">Spans Past, Present &amp; Future (−∞ → +∞)</text>';
       }
 
       // Milestone t1: Pot Created
       svg += '<circle cx="' + t1 + '" cy="' + axisY + '" r="10" fill="var(--glass-surface-elevated, #0F172A)" stroke="var(--ok)" stroke-width="3"/>';
       svg += '<text x="' + t1 + '" y="' + (axisY + 30) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-dev)" font-family="var(--font-dev)">t₁ · उत्पत्तिः</text>';
-      svg += '<text x="' + t1 + '" y="' + (axisY + 46) + '" text-anchor="middle" font-size="10" fill="var(--text-muted)">Pot Created</text>';
+      svg += '<text x="' + t1 + '" y="' + (axisY + 47) + '" text-anchor="middle" font-size="10" fill="var(--text-muted)">Pot Created</text>';
 
       // Milestone t2: Pot Broken
       svg += '<circle cx="' + t2 + '" cy="' + axisY + '" r="10" fill="var(--glass-surface-elevated, #0F172A)" stroke="var(--err)" stroke-width="3"/>';
       svg += '<text x="' + t2 + '" y="' + (axisY + 30) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-dev)" font-family="var(--font-dev)">t₂ · विनाशः</text>';
-      svg += '<text x="' + t2 + '" y="' + (axisY + 46) + '" text-anchor="middle" font-size="10" fill="var(--text-muted)">Pot Broken</text>';
+      svg += '<text x="' + t2 + '" y="' + (axisY + 47) + '" text-anchor="middle" font-size="10" fill="var(--text-muted)">Pot Broken</text>';
 
       // Clickable hint
-      svg += '<text x="330" y="210" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Select any era above — try "5. अन्योन्याभावः" for the Put Pot on Cloth test</text>';
+      svg += '<text x="370" y="216" text-anchor="middle" font-size="10.8" fill="var(--text-muted)">Select any era above — try "5. अन्योन्याभावः" for the Put Pot on Cloth test</text>';
 
-      return '<svg viewBox="0 0 660 222" role="img" aria-label="Four Abhavas Timeline">' + defs + svg + '</svg>';
+      return '<svg viewBox="0 0 740 232" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Four Abhavas Timeline">' + defs + svg + '</svg>';
     }
 
     function render() {
@@ -1049,68 +1064,70 @@
       var separated = tested && !isSamavaya;
       var straining = tested && isSamavaya;
 
-      var leftShift = separated ? -92 : 0;
-      var rightShift = separated ? 92 : 0;
+      // ViewBox 0 0 780 248 (center 390)
+      var leftShift = separated ? -78 : 0;
+      var rightShift = separated ? 78 : 0;
       var strokeCol = isSamavaya ? 'var(--accent-secondary)' : 'var(--accent-primary)';
       var fillSoft = isSamavaya ? 'var(--accent-secondary-soft, rgba(245,184,65,0.16))' : 'var(--accent-soft, rgba(96,165,250,0.16))';
 
       var svg = '';
 
       // Top status label
-      svg += '<text x="330" y="26" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + strokeCol + '" font-family="var(--font-dev), sans-serif">' + pair.pairClass + '</text>';
+      svg += '<text x="390" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + strokeCol + '" font-family="var(--font-dev), sans-serif">' + esc(pair.pairClass) + '</text>';
 
       // Center tether bond
       if (isSamavaya) {
         // Solid glowing golden tether that resists and flares
-        svg += '<line x1="252" y1="115" x2="408" y2="115" stroke="var(--accent-secondary)" stroke-width="' + (straining ? '7' : '5') + '" class="' + (straining ? 'vdp2-tether-flare' : '') + '"/>';
+        svg += '<line x1="300" y1="114" x2="480" y2="114" stroke="var(--accent-secondary)" stroke-width="' + (straining ? '7' : '5') + '" class="' + (straining ? 'vdp2-tether-flare' : '') + '"/>';
         if (straining) {
-          svg += '<circle cx="330" cy="115" r="26" fill="none" stroke="var(--err)" stroke-width="2" class="vdp2-halo"/>';
-          svg += '<rect x="272" y="138" width="116" height="22" rx="11" fill="var(--err-soft, rgba(239,68,68,0.18))" stroke="var(--err)" stroke-width="1.3"/>';
-          svg += '<text x="330" y="153" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--err)">⚠ LOCKED!</text>';
+          svg += '<circle cx="390" cy="114" r="26" fill="none" stroke="var(--err)" stroke-width="2" class="vdp2-halo"/>';
+          svg += '<rect x="330" y="138" width="120" height="24" rx="12" fill="var(--err-soft, rgba(239,68,68,0.18))" stroke="var(--err)" stroke-width="1.3"/>';
+          svg += '<text x="390" y="154" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--err)">⚠ LOCKED!</text>';
         } else {
-          svg += '<rect x="270" y="96" width="120" height="24" rx="12" fill="var(--glass-surface-elevated, rgba(17,23,39,0.88))" stroke="var(--accent-secondary)" stroke-width="1.4"/>';
-          svg += '<text x="330" y="112" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-secondary)" font-family="var(--font-dev), sans-serif">समवायः (Eternal)</text>';
+          svg += '<rect x="314" y="96" width="152" height="28" rx="14" fill="var(--glass-surface-elevated, rgba(17,23,39,0.88))" stroke="var(--accent-secondary)" stroke-width="1.4"/>';
+          svg += '<text x="390" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-secondary)" font-family="var(--font-dev), sans-serif">समवायः (Eternal)</text>';
         }
       } else {
         // Dashed blue Samyoga tether that snaps cleanly when separated
         if (!separated) {
-          svg += '<line x1="252" y1="115" x2="408" y2="115" stroke="var(--accent-primary)" stroke-width="3.5" stroke-dasharray="8 6" class="vdp2-flow"/>';
-          svg += '<rect x="274" y="96" width="112" height="24" rx="12" fill="var(--glass-surface-elevated, rgba(17,23,39,0.88))" stroke="var(--accent-primary)" stroke-width="1.4"/>';
-          svg += '<text x="330" y="112" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-primary)" font-family="var(--font-dev), sans-serif">संयोगः (Guṇa)</text>';
+          svg += '<line x1="300" y1="114" x2="480" y2="114" stroke="var(--accent-primary)" stroke-width="3.5" stroke-dasharray="8 6" class="vdp2-flow"/>';
+          svg += '<rect x="320" y="96" width="140" height="28" rx="14" fill="var(--glass-surface-elevated, rgba(17,23,39,0.88))" stroke="var(--accent-primary)" stroke-width="1.4"/>';
+          svg += '<text x="390" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-primary)" font-family="var(--font-dev), sans-serif">संयोगः (Guṇa)</text>';
         } else {
-          svg += '<line x1="168" y1="115" x2="262" y2="115" stroke="var(--accent-primary)" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.45"/>';
-          svg += '<line x1="398" y1="115" x2="492" y2="115" stroke="var(--accent-primary)" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.45"/>';
-          svg += '<rect x="268" y="98" width="124" height="32" rx="12" fill="var(--ok-soft, rgba(16,185,129,0.18))" stroke="var(--ok)" stroke-width="1.6" class="vdp2-pop"/>';
-          svg += '<text x="330" y="118" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ok)" font-family="var(--font-dev), sans-serif">✂ विभागः (Snapped!)</text>';
+          svg += '<line x1="222" y1="114" x2="300" y2="114" stroke="var(--accent-primary)" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.45"/>';
+          svg += '<line x1="480" y1="114" x2="558" y2="114" stroke="var(--accent-primary)" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.45"/>';
+          svg += '<rect x="304" y="98" width="172" height="32" rx="12" fill="var(--ok-soft, rgba(16,185,129,0.18))" stroke="var(--ok)" stroke-width="1.6" class="vdp2-pop"/>';
+          svg += '<text x="390" y="118" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ok)" font-family="var(--font-dev), sans-serif">✂ विभागः (Snapped!)</text>';
         }
       }
 
-      // Left Node
+      // Left Node (width 196, x=104..300, cx=202)
       svg += '<g class="' + (straining ? 'vdp2-strain-l' : '') + '" style="transition: transform 0.45s cubic-bezier(0.22,1,0.36,1);" transform="translate(' + leftShift + ', 0)">';
-      svg += '<rect x="118" y="68" width="138" height="94" rx="18" fill="' + fillSoft + '" stroke="' + strokeCol + '" stroke-width="2.2"/>';
-      svg += '<text x="187" y="110" text-anchor="middle" font-size="20" font-weight="800" fill="var(--text-dev)" font-family="var(--font-dev)">' + pair.leftDev + '</text>';
-      svg += '<text x="187" y="135" text-anchor="middle" font-size="11" fill="var(--text-secondary)">' + pair.leftSub + '</text>';
+      svg += '<rect x="104" y="66" width="196" height="96" rx="18" fill="' + fillSoft + '" stroke="' + strokeCol + '" stroke-width="2.2"/>';
+      svg += '<text x="202" y="109" text-anchor="middle" font-size="19" font-weight="800" fill="var(--text-dev)" font-family="var(--font-dev)">' + pair.leftDev + '</text>';
+      svg += '<text x="202" y="135" text-anchor="middle" font-size="10.8" fill="var(--text-secondary)">' + pair.leftSub + '</text>';
       svg += '</g>';
 
-      // Right Node
+      // Right Node (width 196, x=480..676, cx=578)
       svg += '<g class="' + (straining ? 'vdp2-strain-r' : '') + '" style="transition: transform 0.45s cubic-bezier(0.22,1,0.36,1);" transform="translate(' + rightShift + ', 0)">';
-      svg += '<rect x="404" y="68" width="138" height="94" rx="18" fill="' + fillSoft + '" stroke="' + strokeCol + '" stroke-width="2.2"/>';
-      svg += '<text x="473" y="110" text-anchor="middle" font-size="20" font-weight="800" fill="var(--text-dev)" font-family="var(--font-dev)">' + pair.rightDev + '</text>';
-      svg += '<text x="473" y="135" text-anchor="middle" font-size="11" fill="var(--text-secondary)">' + pair.rightSub + '</text>';
+      svg += '<rect x="480" y="66" width="196" height="96" rx="18" fill="' + fillSoft + '" stroke="' + strokeCol + '" stroke-width="2.2"/>';
+      svg += '<text x="578" y="109" text-anchor="middle" font-size="19" font-weight="800" fill="var(--text-dev)" font-family="var(--font-dev)">' + pair.rightDev + '</text>';
+      svg += '<text x="578" y="135" text-anchor="middle" font-size="10.8" fill="var(--text-secondary)">' + pair.rightSub + '</text>';
       svg += '</g>';
 
-      // Pull arrows hint
+      // Pull arrows hint & 2-line safe bottom caption
       if (!tested) {
-        svg += '<text x="72" y="121" text-anchor="middle" font-size="18" fill="var(--text-muted)">←</text>';
-        svg += '<text x="588" y="121" text-anchor="middle" font-size="18" fill="var(--text-muted)">→</text>';
-        svg += '<text x="330" y="206" text-anchor="middle" font-size="11" fill="var(--text-muted)">Click "↔ Test Separation (विभागपरीक्षा)" to attempt pulling the pair apart</text>';
+        svg += '<text x="64" y="120" text-anchor="middle" font-size="18" fill="var(--text-muted)">←</text>';
+        svg += '<text x="716" y="120" text-anchor="middle" font-size="18" fill="var(--text-muted)">→</text>';
+        svg += '<text x="390" y="216" text-anchor="middle" font-size="11.2" fill="var(--text-muted)">Click "↔ Test Separation (विभागपरीक्षा)" to attempt pulling the pair apart</text>';
       } else if (separated) {
-        svg += '<text x="330" y="206" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ok)">✓ Cleanly detached! Both subsist independently → युतसिद्ध (Temporary Saṃyoga)</text>';
+        svg += '<text x="390" y="216" text-anchor="middle" font-size="11.8" font-weight="700" fill="var(--ok)">✓ Cleanly detached! Both subsist independently → युतसिद्ध (Temporary Saṃyoga)</text>';
       } else {
-        svg += '<text x="330" y="206" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--err)">⚠ Inseparable — one cannot subsist without the other unless destroyed! (अयुतसिद्ध · Eternal Padārtha #6)</text>';
+        svg += '<text x="390" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="var(--err)">⚠ Inseparable (अयुतसिद्ध) — Eternal Padārtha #6</text>';
+        svg += '<text x="390" y="228" text-anchor="middle" font-size="11" fill="var(--text-secondary)">One cannot subsist without the other unless destroyed!</text>';
       }
 
-      return '<svg data-strain="' + strainKey + '" viewBox="0 0 660 226" role="img" aria-label="Samavaya vs Samyoga Separation Test">' + svg + '</svg>';
+      return '<svg data-strain="' + strainKey + '" viewBox="0 0 780 248" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Samavaya vs Samyoga Separation Test">' + svg + '</svg>';
     }
 
     function render() {
