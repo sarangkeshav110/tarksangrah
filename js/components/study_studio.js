@@ -469,17 +469,6 @@
               `;
             }).join("")}
           </nav>
-
-          <div class="study-sidebar-charts">
-            <div class="study-box-kicker" style="margin-bottom:0.4rem;">Reference Charts &amp; Atlas</div>
-            <div class="study-chart-btns">
-              <button type="button" class="mini-codex-btn mini-codex-btn-atlas" data-codex-tab="atlas">◈ Visual Atlas (8)</button>
-              <button type="button" class="mini-codex-btn" data-codex-tab="tree">७ पदार्थाः</button>
-              <button type="button" class="mini-codex-btn" data-codex-tab="vrtti">२४×९ वृत्तिः</button>
-              <button type="button" class="mini-codex-btn" data-codex-tab="logic">सन्निकर्षः</button>
-              <button type="button" class="mini-codex-btn" data-codex-tab="fallacies">हेत्वाभासाः</button>
-            </div>
-          </div>
           </div>
         </aside>
 
@@ -699,10 +688,6 @@
         saveStudyState();
         render(mount, callbacks);
       });
-    });
-
-    mount.querySelectorAll("[data-codex-tab]").forEach(btn => {
-      btn.addEventListener("click", () => window.NYAYA_CODEX && window.NYAYA_CODEX.open(btn.dataset.codexTab));
     });
 
     // Audio Player Controls

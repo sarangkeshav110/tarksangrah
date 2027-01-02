@@ -1305,7 +1305,7 @@
     }
 
     document.getElementById("brand-home").addEventListener("click", () => {
-      showPathwaySplash(true);
+      showSplash();
     });
 
     const navStudy = document.getElementById("nav-mode-study");
@@ -1351,8 +1351,6 @@
     document.getElementById("btn-open-abhyasa").addEventListener("click", () => {
       if (window.NYAYA_ABHYASA) window.NYAYA_ABHYASA.openDrill();
     });
-
-    document.getElementById("btn-footer-landing").addEventListener("click", openLanding);
 
     // Global delegated handler for inline "Open Sutra X in Codex" buttons
     document.addEventListener("click", (e) => {
