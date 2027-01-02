@@ -622,7 +622,7 @@
   }
 
   // =========================================================================
-  // VIEW 1: QUEST MAP (SANSKRIT-FIRST BENTO GLASS)
+  // VIEW 1: NYAY QUEST LEVELS MAP
   // =========================================================================
   function renderMapView(main) {
     const realms = window.NYAYA_REALMS;
@@ -632,37 +632,10 @@
     const dueCount = window.NYAYA_ABHYASA ? window.NYAYA_ABHYASA.getDueCount() : 0;
 
     main.innerHTML = `
-      <section class="hero-banner glass-card glass-reveal">
-        <div class="hero-content">
-          <div class="hero-eyebrow">
-            <span>अन्नम्भट्टविरचितः तर्कसंग्रहः</span>
-            <span class="dot-sep">·</span>
-            <span class="iast-text" style="font-style:normal;">Sanskrit-First Nyāya Quest</span>
-          </div>
-          <h1 class="hero-title">बालानां सुखबोधाय क्रियते तर्कसंग्रहः</h1>
-          <p class="hero-sub eng-helper">
-            Master all <strong>70 Sūtras</strong> across six open glass realms — with word-by-word <em>Padaccheda</em>,
-            <strong>Lakṣaṇa Inspector</strong>, <strong>24-Guṇa Vṛtti Matrix</strong>, <strong>6 Sannikarṣas</strong>, and the <strong>Hetvābhāsa Court</strong>.
-          </p>
-          <div class="hero-actions">
-            <button type="button" class="btn-primary btn-lg" id="btn-continue-quest">
-              ${stats.completedStages === 0 ? 'प्रारभताम् · Begin' : 'अग्रे · Continue'}: ${esc(rec.stage.title)} →
-            </button>
-            ${dueCount > 0 ? `
-              <button type="button" class="btn-secondary btn-lg" id="btn-hero-abhyasa">
-                अभ्यासः · Review ${dueCount} Missed
-              </button>
-            ` : `
-              <button type="button" class="btn-secondary btn-lg" id="btn-hero-codex">
-                📜 कोषः · Sūtra Codex
-              </button>
-            `}
-          </div>
-        </div>
-
-        <aside class="hero-mastery-card">
+      <section class="quest-progress-banner glass-card glass-reveal">
+        <div class="quest-progress-info">
           <div class="mastery-top">
-            <span class="mastery-label">साधना-प्रगतिः</span>
+            <span class="mastery-label-en">Progress</span>
             <span class="mastery-stars">★ ${stats.totalStars} / ${stats.maxStars}</span>
           </div>
           <div class="progress-bar-track">
@@ -672,38 +645,39 @@
             <span>${stats.completedStages} / ${stats.totalStages} stages mastered</span>
             <span>${pct}%</span>
           </div>
-          <div class="quick-codex-links">
-            <button type="button" class="mini-codex-btn" data-codex-tab="tree">सप्तपदार्थाः · Tree</button>
-            <button type="button" class="mini-codex-btn" data-codex-tab="vrtti">गुणवृत्तिः · 24×9</button>
-            <button type="button" class="mini-codex-btn" data-codex-tab="logic">लक्षण-सन्निकर्षः</button>
-            <button type="button" class="mini-codex-btn" data-codex-tab="fallacies">हेत्वाभासाः · 5</button>
-          </div>
-        </aside>
+        </div>
+
+        <div class="quest-progress-actions">
+          <button type="button" class="btn-primary btn-lg" id="btn-continue-quest">
+            ${stats.completedStages === 0 ? 'Begin' : 'Continue'}: ${esc(rec.stage.title)} →
+          </button>
+          ${dueCount > 0 ? `
+            <button type="button" class="btn-secondary btn-lg" id="btn-hero-abhyasa">
+              Review ${dueCount} Missed
+            </button>
+          ` : ""}
+        </div>
       </section>
 
-      <div class="section-divider">
-        <span class="divider-ornament">❖</span>
-        <span>षट् प्रकरणानि · Six Open Realms (Guided Order)</span>
+      <div class="section-divider section-divider-minimal" aria-hidden="true">
         <span class="divider-ornament">❖</span>
       </div>
 
       <section class="realm-grid">
-        ${realms.map(r => {
+        ${realms.map((r, idx) => {
           const rStats = getRealmStats(r);
           const isRec = rec && rec.realm.id === r.id;
           return `
             <article class="realm-card glass-card ${isRec ? 'realm-recommended' : ''}" data-open-realm="${r.id}">
               ${isRec ? `<div class="rec-ribbon">Recommended</div>` : ""}
               <div class="realm-card-header">
-                <div class="realm-numeral">${esc(r.number)}</div>
+                <div class="realm-numeral">${idx + 1}</div>
                 <div class="realm-meta">
-                  <span class="realm-badge">${esc(r.badge)}</span>
+                  <span class="realm-badge">Level ${idx + 1}</span>
                   <span class="realm-range">${esc(r.sutraRange)}</span>
                 </div>
               </div>
               <h2 class="realm-title-dev">${esc(r.devanagari)}</h2>
-              <div class="realm-title-iast iast-text" style="font-style:normal;">${esc(r.title)}</div>
-              <p class="realm-subtitle eng-helper">${esc(r.subtitle)}</p>
 
               <div class="realm-pips-row">
                 <div class="stage-pips" title="Stage completion">
@@ -715,9 +689,8 @@
                 <span class="realm-star-total">★ ${rStats.earned} / ${rStats.maxStars}</span>
               </div>
 
-              <div class="realm-card-footer">
-                <span>${r.stages.length} Interactive Stages</span>
-                <button type="button" class="btn-realm-enter" data-open-realm="${r.id}">प्रविशतु · Enter →</button>
+              <div class="realm-card-footer realm-card-footer-clean">
+                <button type="button" class="btn-realm-enter" data-open-realm="${r.id}">Enter →</button>
               </div>
             </article>
           `;
@@ -728,39 +701,33 @@
     main.querySelector("#btn-continue-quest").addEventListener("click", () => openStage(rec.realm.id, rec.stage.id));
     const abhBtn = main.querySelector("#btn-hero-abhyasa");
     if (abhBtn) abhBtn.addEventListener("click", () => window.NYAYA_ABHYASA && window.NYAYA_ABHYASA.openDrill());
-    const codBtn = main.querySelector("#btn-hero-codex");
-    if (codBtn) codBtn.addEventListener("click", () => window.NYAYA_CODEX.open("sutras"));
-    main.querySelectorAll("[data-codex-tab]").forEach(btn => {
-      btn.addEventListener("click", () => window.NYAYA_CODEX.open(btn.dataset.codexTab));
-    });
     main.querySelectorAll("[data-open-realm]").forEach(el => {
       el.addEventListener("click", (e) => { e.stopPropagation(); openRealm(el.dataset.openRealm); });
     });
   }
 
   // =========================================================================
-  // VIEW 2: REALM HUB
+  // VIEW 2: LEVEL HUB
   // =========================================================================
   function renderRealmView(main) {
-    const realm = window.NYAYA_REALMS.find(r => r.id === activeRealmId);
+    const realmIdx = window.NYAYA_REALMS.findIndex(r => r.id === activeRealmId);
+    const realm = realmIdx >= 0 ? window.NYAYA_REALMS[realmIdx] : null;
     if (!realm) return openMap();
+    const levelNum = realmIdx + 1;
     const rStats = getRealmStats(realm);
 
     main.innerHTML = `
       <div class="breadcrumb-bar">
-        <button type="button" class="btn-back" id="btn-back-map">← मुख्यपृष्ठम् · Quest Map</button>
-        <button type="button" class="btn-sutra-link" id="btn-study-realm-sutras">📜 Study ${esc(realm.sutraRange)} in Codex</button>
+        <button type="button" class="btn-back" id="btn-back-map">← All Levels</button>
       </div>
 
       <section class="realm-hero glass-card glass-reveal">
         <div class="realm-hero-left">
-          <div class="realm-hero-badge">प्रकरणम् ${esc(realm.number)} · ${esc(realm.sutraRange)}</div>
+          <div class="realm-hero-badge">Level ${levelNum} · ${esc(realm.sutraRange)}</div>
           <h1 class="realm-hero-dev">${esc(realm.devanagari)}</h1>
-          <div class="realm-hero-title iast-text" style="font-style:normal;">${esc(realm.title)}</div>
-          <p class="realm-hero-desc eng-helper">${esc(realm.description)}</p>
         </div>
         <div class="realm-hero-score">
-          <div class="score-ring-label">Realm Stars</div>
+          <div class="score-ring-label">Level Stars</div>
           <div class="score-ring-val">★ ${rStats.earned}<span> / ${rStats.maxStars}</span></div>
           <div class="score-ring-sub">${rStats.completed} / ${rStats.totalStages} mastered</div>
         </div>
@@ -774,12 +741,11 @@
           return `
             <article class="stage-card glass-card">
               <div class="stage-num-col">
-                <div class="stage-circle">${realm.number}.${idx + 1}</div>
+                <div class="stage-circle">${levelNum}.${idx + 1}</div>
               </div>
               <div class="stage-info-col">
                 <div class="stage-tags">
                   <span class="engine-badge">${esc(st.badge)}</span>
-                  <span class="sutra-tag">Sūtras: ${st.sutraIds.map(id => id === 0 ? "Inv." : id).slice(0, 6).join(", ")}${st.sutraIds.length > 6 ? "…" : ""}</span>
                 </div>
                 <h2 class="stage-title">${esc(st.title)}</h2>
                 <p class="stage-desc eng-helper">${esc(st.intro)}</p>
@@ -788,7 +754,7 @@
                 ${renderStars(stars)}
                 ${bestPct !== null ? `<div class="best-score-note">Best: ${bestPct}% (${p.bestScore}/${p.total})</div>` : `<div class="best-score-note">Not yet played</div>`}
                 <button type="button" class="btn-primary" data-play-stage="${st.id}">
-                  ${stars > 0 ? 'पुनः · Replay' : 'प्रारभताम् · Play'} →
+                  ${stars > 0 ? 'Replay' : 'Play'} →
                 </button>
               </div>
             </article>
@@ -798,7 +764,6 @@
     `;
 
     main.querySelector("#btn-back-map").addEventListener("click", openMap);
-    main.querySelector("#btn-study-realm-sutras").addEventListener("click", () => window.NYAYA_CODEX.open("sutras", null, realm.id));
     main.querySelectorAll("[data-play-stage]").forEach(btn => {
       btn.addEventListener("click", () => openStage(realm.id, btn.dataset.playStage));
     });
@@ -827,7 +792,7 @@
             <span class="stage-progress-label" id="stage-progress-label">1 / 1</span>
           </div>
         </div>
-        <div class="stage-live-score">अङ्काः · <strong id="stage-live-score">0</strong></div>
+        <div class="stage-live-score">Score <strong id="stage-live-score">0</strong></div>
       </div>
 
       <div id="stage-engine-mount" class="stage-mount"></div>
@@ -897,16 +862,16 @@
         </div>
 
         <div class="results-actions">
-          <button type="button" class="btn-secondary" id="btn-replay-stage">↻ पुनः · Replay</button>
-          <button type="button" class="btn-secondary" id="btn-res-realm">प्रकरणम् · Realm</button>
-          ${missed && missed.length > 0 ? `<button type="button" class="btn-secondary" id="btn-res-abhyasa">अभ्यासः · Drill Missed</button>` : ""}
-          ${nextInfo ? `<button type="button" class="btn-primary" id="btn-next-stage">अग्रे · ${esc(nextInfo.stage.title)} →</button>`
-                     : `<button type="button" class="btn-primary" id="btn-back-home">Quest Map →</button>`}
+          <button type="button" class="btn-secondary" id="btn-replay-stage">↻ Replay</button>
+          <button type="button" class="btn-secondary" id="btn-res-realm">Level</button>
+          ${missed && missed.length > 0 ? `<button type="button" class="btn-secondary" id="btn-res-abhyasa">Review Missed</button>` : ""}
+          ${nextInfo ? `<button type="button" class="btn-primary" id="btn-next-stage">Next: ${esc(nextInfo.stage.title)} →</button>`
+                     : `<button type="button" class="btn-primary" id="btn-back-home">All Levels →</button>`}
         </div>
 
         ${missed && missed.length > 0 ? `
           <div class="missed-review-section">
-            <h3 class="missed-heading">पुनरभ्यासः · Saved to Abhyāsa Vault (${missed.length})</h3>
+            <h3 class="missed-heading">Saved to Review (${missed.length})</h3>
             <div class="missed-list">
               ${missed.map(m => `
                 <div class="missed-item">
