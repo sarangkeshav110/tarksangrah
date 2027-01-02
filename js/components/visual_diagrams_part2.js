@@ -92,10 +92,10 @@
     id: 'atomism_kiln',
     num: 5,
     dev: 'परमाणुवादः एवं पीलुपाकवादः',
-    title: 'Nyāya Atomism & Pīlupākavāda Kiln',
+    title: 'न्याय Atomism & पीलुपाकवादः Kiln',
     sutraIds: [9, 10, 11, 12, 23, 25],
     prakarana: 'द्रव्य-गुणप्रकरणम्',
-    summary: 'Step from eternal invisible Paramāṇus to the first visible Tryaṇuka, then fire an unbaked clay pot in the Vaiśeṣika kiln to witness Pīlupākavāda atomic color change.'
+    summary: 'Step from eternal invisible परमाणवः to the first visible त्र्यणुकम्, then fire an unbaked clay pot in the वैशेषिक kiln to witness पीलुपाकवादः atomic color change.'
   });
 
   window.NYAYA_DIAGRAMS.atomism_kiln = function (container) {
@@ -113,45 +113,45 @@
         key: 'paramanu',
         pill: '1 परमाणुः',
         dev: 'परमाणुः (1)',
-        title: 'Paramāṇu — Eternal Partless Atom',
+        title: 'परमाणुः — Eternal Partless Atom',
         count: '1 Atom',
-        dim: 'पारिमाण्डल्यम् (Infinitesimal · Aṇu)',
+        dim: 'पारिमाण्डल्यम् (Infinitesimal · अणु)',
         vis: 'अतीन्द्रियम् (Invisible)',
         isVisible: false,
-        desc: 'The ultimate indivisible particle of Earth (Pṛthivī), Water (Ap), Fire (Tejas), or Air (Vāyu). Eternal (nitya), spherical, and beyond sensory perception.'
+        desc: 'The ultimate indivisible particle of Earth (पृथिवी), Water (आपः), Fire (तेजस्), or Air (वायुः). Eternal (नित्य), spherical, and beyond sensory perception.'
       },
       {
         key: 'dvyanuka',
         pill: '2 → द्व्यणुकम्',
         dev: 'द्व्यणुकम् (2)',
-        title: 'Dvyaṇuka — Binary Dyad',
-        count: '2 Paramāṇus',
+        title: 'द्व्यणुकम् — Binary Dyad',
+        count: '2 परमाणू',
         dim: 'अणु (Minute · Still Invisible)',
         vis: 'अतीन्द्रियम् (Invisible)',
         isVisible: false,
-        desc: 'Two eternal Paramāṇus unite by saṃyoga to produce a transient Dvyaṇuka. Its dimension is still minute (aṇu), so it cannot yet be seen.'
+        desc: 'Two eternal परमाणू unite by संयोगः to produce a transient द्व्यणुकम्. Its dimension is still minute (अणु), so it cannot yet be seen.'
       },
       {
         key: 'tryanuka',
         pill: '6 → त्र्यणुकम् ★',
         dev: 'त्र्यणुकम् / त्रसरेणुः (6)',
-        title: 'Tryaṇuka — First Visible Triad!',
-        count: '3 Dvyaṇukas = 6 Paramāṇus',
+        title: 'त्र्यणुकम् — First Visible Triad!',
+        count: '3 द्व्यणुके = 6 परमाणवः',
         dim: 'महत् (Gross · Macroscopic Threshold)',
         vis: 'प्रथमं प्रत्यक्षम् (First Visible!)',
         isVisible: true,
-        desc: 'Three Dvyaṇukas combine via multiplicity (bahutva-saṅkhyā) to cross the visibility threshold! Like a glowing dust mote dancing in a sunbeam (jālasūryamarīcistha).'
+        desc: 'Three द्व्यणुकानि combine via multiplicity (बहुत्वसंख्या) to cross the visibility threshold! Like a glowing dust mote dancing in a sunbeam (जालसूर्यमरीचिस्थम्).'
       },
       {
         key: 'caturanuka',
         pill: '24 → चतुरणुकम् → घटः',
         dev: 'चतुरणुकम् → घटः (24+)',
-        title: 'Caturaṇuka → Macroscopic Clay Pot',
-        count: '4 Tryaṇukas = 24 Paramāṇus → Avayavin',
+        title: 'चतुरणुकम् → Macroscopic Clay Pot',
+        count: '4 त्र्यणुकानि = 24 परमाणवः → अवयवी',
         dim: 'महत् (Gross Composite Whole)',
         vis: 'प्रत्यक्षम् (Fully Perceptible)',
         isVisible: true,
-        desc: 'Four Tryaṇukas form a Caturaṇuka, cascading upward into tangible composite wholes (avayavin) such as a clay pot (ghaṭa) or woven cloth.'
+        desc: 'Four त्र्यणुकानि form a चतुरणुकम्, cascading upward into tangible composite wholes (अवयवी) such as a clay pot (घटः) or woven cloth.'
       }
     ];
 
@@ -160,25 +160,25 @@
         label: '1. Unbaked Pot',
         dev: 'आमघटः (श्यामरूपम्)',
         badge: 'Cold Kiln · Raw Earth',
-        desc: 'An unbaked clay pot (āma-ghaṭa) sits in the kiln. Its dark charcoal color (śyāma) belongs to the earth atoms composing it.'
+        desc: 'An unbaked clay pot (आमघटः) sits in the kiln. Its dark charcoal color (श्याम) belongs to the earth atoms composing it.'
       },
       {
-        label: '2. Tejas Dissolves',
+        label: '2. तेजस् Dissolves',
         dev: 'तेजःसंयोगः · विभागः',
-        badge: 'Pīlupākavāda Dissolution',
-        desc: 'Fire (Tejas) penetrates the clay. In Vaiśeṣika Pīlupākavāda, intense heat breaks the conjunctions (vibhāga), dissolving the pot down to individual dark earth Paramāṇus (pīlu).'
+        badge: 'पीलुपाकवादः Dissolution',
+        desc: 'Fire (तेजस्) penetrates the clay. In वैशेषिक पीलुपाकवादः, intense heat breaks the conjunctions (विभागः), dissolving the pot down to individual dark earth परमाणवः (पीलु).'
       },
       {
         label: '3. Atomic Flip',
         dev: 'पीलुपाकः (श्याम → रक्त)',
-        badge: 'Sūtra 23 · Pākaja (पाकज)',
-        desc: 'Direct Tejas contact destroys each atom’s dark color and generates crimson-red (rakta) inside every single Paramāṇu. Earth’s rūpa, rasa, gandha, and sparśa are pākaja (fire-born); water/fire/air are apākaja.'
+        badge: 'सूत्रम् 23 · पाकज',
+        desc: 'Direct तेजस् contact destroys each atom’s dark color and generates crimson-red (रक्त) inside every single परमाणुः. Earth’s रूपम्, रसः, गन्धः, and स्पर्शः are पाकज (fire-born); water/fire/air are अपाकज.'
       },
       {
         label: '4. Re-assembled Pot',
         dev: 'पक्वघटः (रक्तरूपम्)',
         badge: 'Baked Red Pot Formed',
-        desc: 'Driven by adṛṣṭa and fresh conjunctions (punaḥ-saṃyoga), the crimson Paramāṇus re-form Dvyaṇukas → Tryaṇukas → a brand-new baked red clay pot (pakva-ghaṭa)!'
+        desc: 'Driven by अदृष्टम् and fresh conjunctions (पुनःसंयोगः), the crimson परमाणवः re-form द्व्यणुकानि → त्र्यणुकानि → a brand-new baked red clay pot (पक्वघटः)!'
       }
     ];
 
@@ -239,7 +239,7 @@
         body += '<circle cx="360" cy="160" r="22" fill="url(#vdp2AtomGrad)" stroke="#DBEAFE" stroke-width="1.5"/>';
         body += '<text x="360" y="164" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">1</text>';
         body += '<text x="360" y="242" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-dev)" font-family="var(--font-dev)">परमाणुः · नित्यः · अतीन्द्रियः</text>';
-        body += '<text x="360" y="262" text-anchor="middle" font-size="11" fill="var(--text-muted)">Partless, spherical (parimaṇḍala) — below sensory threshold</text>';
+        body += '<text x="360" y="262" text-anchor="middle" font-size="11" fill="var(--text-muted)">Partless, spherical (पारिमाण्डल्यम्) — below sensory threshold</text>';
         body += '</g>';
       } else if (idx === 1) {
         // Dvyanuka: 2 atoms bonded
@@ -252,7 +252,7 @@
         body += '<text x="394" y="164" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">P₂</text>';
         body += '<text x="360" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-primary)">संयोगः (Binary Bond)</text>';
         body += '<text x="360" y="242" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-dev)" font-family="var(--font-dev)">द्व्यणुकम् = २ परमाणू (Still Invisible)</text>';
-        body += '<text x="360" y="262" text-anchor="middle" font-size="11" fill="var(--text-muted)">2 eternal atoms form 1 transient dyad — still aṇu (minute)</text>';
+        body += '<text x="360" y="262" text-anchor="middle" font-size="11" fill="var(--text-muted)">2 eternal atoms form 1 transient dyad — still अणु (minute)</text>';
         body += '</g>';
       } else if (idx === 2) {
         // Tryanuka: 3 Dvyanukas = 6 atoms with Golden Visibility Halo!
@@ -279,7 +279,7 @@
         body += '<text x="571" y="124" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--accent-secondary)">★ FIRST VISIBLE!</text>';
         body += '<text x="571" y="142" text-anchor="middle" font-size="11" fill="var(--text-dev)" font-family="var(--font-dev)">जालसूर्यमरीचिस्थम्</text>';
         body += '<text x="571" y="156" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">Sunbeam dust mote</text>';
-        body += '<text x="360" y="266" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-secondary)">त्र्यणुकम् (3 Dvyaṇukas = 6 Paramāṇus) → महत् (Gross Dimension)</text>';
+        body += '<text x="360" y="266" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-secondary)">त्र्यणुकम् (3 द्व्यणुके = 6 परमाणवः) → महत् (Gross Dimension)</text>';
         body += '</g>';
       } else {
         // Caturanuka (4 Tryanukas = 24 atoms) -> Macroscopic Pot
@@ -291,7 +291,7 @@
         ];
         body += '<g class="vdp2-pop">';
         body += '<rect x="112" y="76" width="236" height="168" rx="18" fill="none" stroke="var(--accent-secondary)" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.7"/>';
-        body += '<text x="230" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-secondary)">चतुरणुकम् (4 × 6 = 24 Paramāṇus)</text>';
+        body += '<text x="230" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-secondary)">चतुरणुकम् (4 × 6 = 24 परमाणवः)</text>';
         // Link 4 clusters
         body += '<line x1="185" y1="124" x2="275" y2="124" stroke="var(--accent-secondary)" stroke-width="2" opacity="0.6"/>';
         body += '<line x1="185" y1="198" x2="275" y2="198" stroke="var(--accent-secondary)" stroke-width="2" opacity="0.6"/>';
@@ -318,7 +318,7 @@
         body += '<text x="0" y="14" text-anchor="middle" font-size="18" font-weight="800" fill="var(--text-dev)" font-family="var(--font-dev)">घटः</text>';
         body += '<text x="0" y="34" text-anchor="middle" font-size="10" fill="var(--text-muted)">Visible Whole</text>';
         body += '</g>';
-        body += '<text x="360" y="268" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">Cascading avayava → avayavin hierarchy builds the macroscopic world</text>';
+        body += '<text x="360" y="268" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">Cascading अवयव → अवयवी hierarchy builds the macroscopic world</text>';
         body += '</g>';
       }
 
@@ -367,7 +367,7 @@
       var svg = '';
 
       // Top title cleanly above kiln dome
-      svg += '<text x="350" y="26" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-muted)">पाकशाला (Vaiśeṣika Kiln)</text>';
+      svg += '<text x="350" y="26" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-muted)">पाकशाला (वैशेषिक Kiln)</text>';
 
       // Kiln dome arch
       svg += '<path d="M 140 240 L 140 140 C 140 48, 560 48, 560 140 L 560 240 Z" fill="none" stroke="var(--border-glass)" stroke-width="2.2"/>';
@@ -382,9 +382,9 @@
           var delay = (w % 3) * 0.28;
           svg += '<path class="vdp2-heat" style="animation-delay:' + delay + 's" d="M ' + wx + ' 236 Q ' + (wx - 10) + ' 212 ' + wx + ' 192 Q ' + (wx + 10) + ' 172 ' + wx + ' 150" fill="none" stroke="#F5B841" stroke-width="2.4" stroke-linecap="round"/>';
         }
-        svg += '<text x="350" y="272" text-anchor="middle" font-size="11.5" font-weight="700" fill="#F5B841">🔥 तेजःसंयोगः (Tejas Heat Waves Penetrating Every Paramāṇu)</text>';
+        svg += '<text x="350" y="272" text-anchor="middle" font-size="11.5" font-weight="700" fill="#F5B841">🔥 तेजःसंयोगः (तेजस् Heat Waves Penetrating Every परमाणुः)</text>';
       } else {
-        svg += '<text x="350" y="272" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-muted)">' + (phase === 0 ? 'Unfired dark clay pot (श्यामघटः) — press "Fire Kiln" to begin' : 'Baked terracotta pot (रक्तघटः) — new pākaja color inheres in every atom') + '</text>';
+        svg += '<text x="350" y="272" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-muted)">' + (phase === 0 ? 'Unfired dark clay pot (श्यामघटः) — press "Fire Kiln" to begin' : 'Baked terracotta pot (रक्तघटः) — new पाकज color inheres in every atom') + '</text>';
       }
 
       // Pot silhouette: intact in phase 0 (dark) and phase 3 (crimson), fractured dashed ghost in phase 1
@@ -448,7 +448,7 @@
       html += '<div class="vdp2-bar-between">';
       html += '  <div class="vdp2-bar">';
       html += '    <button type="button" class="vdp2-tab' + (activeTab === 'assembly' ? ' is-active' : '') + '" data-tab="assembly">⚛️ Tab A: Atomic Assembly</button>';
-      html += '    <button type="button" class="vdp2-tab' + (activeTab === 'kiln' ? ' is-active' : '') + '" data-tab="kiln">🔥 Tab B: Pīlupākavāda Kiln</button>';
+      html += '    <button type="button" class="vdp2-tab' + (activeTab === 'kiln' ? ' is-active' : '') + '" data-tab="kiln">🔥 Tab B: पीलुपाकवादः Kiln</button>';
       html += '  </div>';
       if (activeTab === 'kiln') {
         html += '  <div class="vdp2-bar">';
@@ -500,8 +500,8 @@
         html += '</div>';
 
         html += '<div class="vdp2-info-grid">';
-        html += '  <div class="vdp2-card"><span class="vdp2-card-label">Sūtra 23 · पाकज (Pākaja)</span><span class="vdp2-card-val">Earth (पृथिवी) — color, taste, smell & touch change under fire</span></div>';
-        html += '  <div class="vdp2-card"><span class="vdp2-card-label">Sūtra 23 · अपाकज (Apākaja)</span><span class="vdp2-card-val">Water, Fire, Air — qualities are NOT fire-transformed</span></div>';
+        html += '  <div class="vdp2-card"><span class="vdp2-card-label">सूत्रम् 23 · पाकज (Fire-Born)</span><span class="vdp2-card-val">Earth (पृथिवी) — color, taste, smell & touch change under fire</span></div>';
+        html += '  <div class="vdp2-card"><span class="vdp2-card-label">सूत्रम् 23 · अपाकज (Non-Fire-Born)</span><span class="vdp2-card-val">Water, Fire, Air — qualities are NOT fire-transformed</span></div>';
         html += '</div>';
       }
 
@@ -564,7 +564,7 @@
     title: 'Causal Triad Flow Diagram',
     sutraIds: [30, 31, 36, 37],
     prakarana: 'कारणप्रकरणम्',
-    summary: '3-preset interactive funnel for Woven Cloth (पटः), Cloth’s Color (पटरूपम्), and Initial Fall of a Fruit (आद्यपतनम्), highlighting the exact ekārtha-samavāya link.'
+    summary: '3-preset interactive funnel for Woven Cloth (पटः), Cloth’s Color (पटरूपम्), and Initial Fall of a Fruit (आद्यपतनम्), highlighting the exact एकार्थसमवायः link.'
   });
 
   window.NYAYA_DIAGRAMS.causal_triad = function (container) {
@@ -575,38 +575,38 @@
       {
         id: 'pata',
         pill: 'पटः (Woven Cloth)',
-        badge: 'Classic Dravya Effect · Sūtra 37',
+        badge: 'Classic द्रव्यम् Effect · सूत्रम् 37',
         shiftNote: null,
-        samavayi: { dev: 'तन्तवः', sub: 'Threads (Dravya)', role: 'Substrate in which the cloth inheres' },
-        asamavayi: { dev: 'तन्तुसंयोगः', sub: 'Thread Conjunction (Guṇa)', role: 'Inheres in the same threads' },
+        samavayi: { dev: 'तन्तवः', sub: 'Threads (द्रव्यम्)', role: 'Substrate in which the cloth inheres' },
+        asamavayi: { dev: 'तन्तुसंयोगः', sub: 'Thread Conjunction (गुणः)', role: 'Inheres in the same threads' },
         nimitta: { dev: 'तुरी-वेम-कुविन्दः', sub: 'Shuttle, Loom & Weaver', role: 'Instrumental & efficient causes' },
-        karya: { dev: 'पटः', sub: 'Woven Cloth (Dravya)' },
+        karya: { dev: 'पटः', sub: 'Woven Cloth (द्रव्यम्)' },
         linkLabel: 'एकार्थसमवायः (Both inhere in तन्तवः)',
-        explain: 'Both the effect (पटः) and the non-inherent cause (तन्तुसंयोगः) inhere directly in the exact same inherent cause (तन्तवः). This direct co-inherence is ekārtha-samavāya.'
+        explain: 'Both the effect (पटः) and the non-inherent cause (तन्तुसंयोगः) inhere directly in the exact same inherent cause (तन्तवः). This direct co-inherence is एकार्थसमवायः.'
       },
       {
         id: 'patarupa',
         pill: 'पटरूपम् (Cloth’s Color)',
-        badge: '⚡ Role Shift: पटः becomes Samavāyī!',
-        shiftNote: 'Watch closely: पटः (previously the Effect!) now moves into the Samavāyī slot because a Guṇa (color) must inhere in its own Dravya.',
-        samavayi: { dev: 'पटः ⚡', sub: 'The Cloth Itself! (Dravya)', role: 'Substrate in which cloth-color inheres' },
-        asamavayi: { dev: 'तन्तुरूपम्', sub: 'Color of Threads (Guṇa)', role: 'Inheres in threads → which inhere in cloth' },
-        nimitta: { dev: 'तुरी-वेमादिकम्', sub: 'Loom & Instrumental Conditions', role: 'Everything other than Samavāyī & Asamavāyī' },
-        karya: { dev: 'पटरूपम्', sub: 'Color of Cloth (Guṇa)' },
+        badge: '⚡ Role Shift: पटः becomes समवायिकारणम्!',
+        shiftNote: 'Watch closely: पटः (previously the Effect!) now moves into the समवायिकारणम् slot because a गुणः (color) must inhere in its own द्रव्यम्.',
+        samavayi: { dev: 'पटः ⚡', sub: 'The Cloth Itself! (द्रव्यम्)', role: 'Substrate in which cloth-color inheres' },
+        asamavayi: { dev: 'तन्तुरूपम्', sub: 'Color of Threads (गुणः)', role: 'Inheres in threads → which inhere in cloth' },
+        nimitta: { dev: 'तुरी-वेमादिकम्', sub: 'Loom & Instrumental Conditions', role: 'Everything other than समवायि & असमवायि' },
+        karya: { dev: 'पटरूपम्', sub: 'Color of Cloth (गुणः)' },
         linkLabel: 'कारणसमवायः (तन्तुरूपम् → तन्तवः → पटः)',
-        explain: 'Because quality (रूपम्) can only inhere in a substance (द्रव्यम्), the cloth (पटः) becomes the Samavāyī cause. The threads’ color (तन्तुरूपम्) acts as Asamavāyī via kāraṇa-samavāya (inhering in the cause of the cloth).'
+        explain: 'Because quality (रूपम्) can only inhere in a substance (द्रव्यम्), the cloth (पटः) becomes the समवायिकारणम्. The threads’ color (तन्तुरूपम्) acts as असमवायिकारणम् via कारणसमवायः (inhering in the cause of the cloth).'
       },
       {
         id: 'adyapatana',
         pill: 'आद्यपतनम् (Initial Fall)',
-        badge: 'Karma Effect · Gurutva as Asamavāyī (Sūtra 30)',
+        badge: 'कर्म Effect · गुरुत्वम् as असमवायि (सूत्रम् 30)',
         shiftNote: null,
-        samavayi: { dev: 'फलम्', sub: 'The Fruit (Dravya)', role: 'Substrate in which downward motion inheres' },
-        asamavayi: { dev: 'गुरुत्वम्', sub: 'Gravity / Weight (Guṇa)', role: 'Inheres in the exact same fruit' },
+        samavayi: { dev: 'फलम्', sub: 'The Fruit (द्रव्यम्)', role: 'Substrate in which downward motion inheres' },
+        asamavayi: { dev: 'गुरुत्वम्', sub: 'Gravity / Weight (गुणः)', role: 'Inheres in the exact same fruit' },
         nimitta: { dev: 'वृन्तच्छेदः', sub: 'Stem Release (संयोगाभावः)', role: 'Removal of blocking contact' },
-        karya: { dev: 'आद्यपतनम्', sub: 'Initial Downward Fall (Karma)' },
+        karya: { dev: 'आद्यपतनम्', sub: 'Initial Downward Fall (कर्म)' },
         linkLabel: 'एकार्थसमवायः (Both inhere in फलम्)',
-        explain: 'Sūtra 30 defines Gurutva (gravity) as the Asamavāyī cause of initial downward falling (ādyapatanāsamavāyikāraṇa). Both the fall (karma) and gravity (guṇa) co-inhere in the fruit (ekārtha-samavāya).'
+        explain: 'सूत्रम् 30 defines गुरुत्वम् (gravity) as the असमवायिकारणम् of initial downward falling (आद्यपतनासमवायिकारणम्). Both the fall (कर्म) and gravity (गुणः) co-inhere in the fruit (एकार्थसमवायः).'
       }
     ];
 
@@ -622,7 +622,7 @@
       svg += '<text x="132" y="44" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--accent-secondary)" font-family="var(--font-dev), sans-serif">१. समवायिकारणम्</text>';
       svg += '<text x="132" y="75" text-anchor="middle" font-size="18" font-weight="800" fill="var(--text-dev)" font-family="var(--font-dev)">' + esc(p.samavayi.dev) + '</text>';
       svg += '<text x="132" y="96" text-anchor="middle" font-size="10.2" fill="var(--text-secondary)">' + esc(p.samavayi.sub) + '</text>';
-      svg += '<text x="132" y="112" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">Always a Dravya (द्रव्यमेव)</text>';
+      svg += '<text x="132" y="112" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">Always a Substance (द्रव्यमेव)</text>';
       svg += '</g>';
 
       // Pillar 2: Asamavayi (Blue)
@@ -631,7 +631,7 @@
       svg += '<text x="370" y="44" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--accent-primary)" font-family="var(--font-dev), sans-serif">२. असमवायिकारणम्</text>';
       svg += '<text x="370" y="75" text-anchor="middle" font-size="18" font-weight="800" fill="var(--text-dev)" font-family="var(--font-dev)">' + esc(p.asamavayi.dev) + '</text>';
       svg += '<text x="370" y="96" text-anchor="middle" font-size="10.2" fill="var(--text-secondary)">' + esc(p.asamavayi.sub) + '</text>';
-      svg += '<text x="370" y="112" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">Only Guṇa or Karma</text>';
+      svg += '<text x="370" y="112" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">Only गुणः or कर्म</text>';
       svg += '</g>';
 
       // Pillar 3: Nimitta (Violet/Highlight)
@@ -692,9 +692,9 @@
       html += '<div class="vdp2-callout is-ok"><strong>Co-inherence Link:</strong> ' + p.explain + '</div>';
 
       html += '<div class="vdp2-info-grid">';
-      html += '  <div class="vdp2-card"><span class="vdp2-card-label">Samavāyī Rule</span><span class="vdp2-card-val">Only <span class="vdp2-dev">द्रव्यम्</span> (Substance)</span></div>';
-      html += '  <div class="vdp2-card"><span class="vdp2-card-label">Asamavāyī Rule</span><span class="vdp2-card-val">Only <span class="vdp2-dev">गुणः</span> or <span class="vdp2-dev">कर्म</span></span></div>';
-      html += '  <div class="vdp2-card"><span class="vdp2-card-label">Nimitta Rule</span><span class="vdp2-card-val">All other causes (<span class="vdp2-dev">तदुभयभिन्नम्</span>)</span></div>';
+      html += '  <div class="vdp2-card"><span class="vdp2-card-label">समवायि Rule</span><span class="vdp2-card-val">Only <span class="vdp2-dev">द्रव्यम्</span> (Substance)</span></div>';
+      html += '  <div class="vdp2-card"><span class="vdp2-card-label">असमवायि Rule</span><span class="vdp2-card-val">Only <span class="vdp2-dev">गुणः</span> or <span class="vdp2-dev">कर्म</span></span></div>';
+      html += '  <div class="vdp2-card"><span class="vdp2-card-label">निमित्त Rule</span><span class="vdp2-card-val">All other causes (<span class="vdp2-dev">तदुभयभिन्नम्</span>)</span></div>';
       html += '</div>';
 
       html += '</div>';
@@ -720,10 +720,10 @@
     id: 'abhava_timeline',
     num: 7,
     dev: 'चतुर्विध-अभावकालरेखा',
-    title: '4 Abhāvas Timeline & Identity Test',
+    title: '4 अभावाः Timeline & Identity Test',
     sutraIds: [8, 69],
     prakarana: 'अभावप्रकरणम्',
-    summary: 'Explore the 5-era obsidian time axis (−∞ to +∞) for all 4 Nyāya absences, plus an interactive "Place Pot ON Cloth" test for Anyonyābhāva.'
+    summary: 'Explore the 5-era obsidian time axis (−∞ to +∞) for all 4 न्याय absences, plus an interactive "Place Pot ON Cloth" test for अन्योन्याभावः.'
   });
 
   window.NYAYA_DIAGRAMS.abhava_timeline = function (container) {
@@ -739,7 +739,7 @@
         start: 'अनादिः (−∞, No Beginning)',
         end: 'सान्तः (Ends at Creation t₁)',
         example: 'उत्पत्तेः पूर्वं कार्यस्य (Pot absent in clay before creation)',
-        desc: 'Non-existence of an effect prior to its production. Beginningless (anādi) since eternity, yet ends the instant the pot is produced (sānta).'
+        desc: 'Non-existence of an effect prior to its production. Beginningless (अनादिः) since eternity, yet ends the instant the pot is produced (सान्तः).'
       },
       {
         id: 'satta',
@@ -749,7 +749,7 @@
         start: 'उत्पत्तिः (t₁ · Pot Created)',
         end: 'विनाशः (t₂ · Pot Broken)',
         example: 'विद्यमानः घटः (The intact pot exists)',
-        desc: 'Between creation (t₁) and destruction (t₂), the pot actually exists! This positive span separates Prāgabhāva (before) from Pradhvaṃsābhāva (after).'
+        desc: 'Between creation (t₁) and destruction (t₂), the pot actually exists! This positive span separates प्रागभावः (before) from प्रध्वंसाभावः (after).'
       },
       {
         id: 'pradhvamsa',
@@ -759,7 +759,7 @@
         start: 'सादिः (Begins at Destruction t₂)',
         end: 'अनन्तः (+∞, Never Ends)',
         example: 'भग्ने घटे तस्य अभावः (Shattered pot’s endless absence)',
-        desc: 'Non-existence produced by destruction. It has a definite beginning (sādi) when the pot shatters, but never ends (ananta) — even a new pot is a different individual.'
+        desc: 'Non-existence produced by destruction. It has a definite beginning (सादिः) when the pot shatters, but never ends (अनन्तः) — even a new pot is a different individual.'
       },
       {
         id: 'atyanta',
@@ -769,7 +769,7 @@
         start: 'त्रैकालिकः (−∞)',
         end: 'त्रैकालिकः (+∞)',
         example: 'वायौ रूपाभावः / भूतले घटाभावः',
-        desc: 'Absolute relational absence across all three times — past, present, and future (traikālika-saṃsargāvacchinna-pratiyogitāka), such as absence of color in air.'
+        desc: 'Absolute relational absence across all three times — past, present, and future (त्रैकालिकसंसर्गावच्छिन्नप्रतियोगिताकः), such as absence of color in air.'
       },
       {
         id: 'anyonya',
@@ -779,7 +779,7 @@
         start: 'नित्यः (Always True)',
         end: 'नित्यः (घटः ≠ पटः)',
         example: 'घटः पटो न (A pot is not a cloth)',
-        desc: 'Denial of identity (tādātmya-sambandhāvacchinna). Unlike relational contact absence, placing the pot directly ON the cloth does NOT make them identical — "Pot ≠ Cloth" remains 100% TRUE!'
+        desc: 'Denial of identity (तादात्म्यसम्बन्धावच्छिन्नः). Unlike relational contact absence, placing the pot directly ON the cloth does NOT make them identical — "Pot ≠ Cloth" remains 100% TRUE!'
       }
     ];
 
@@ -956,10 +956,10 @@
     id: 'samavaya_test',
     num: 8,
     dev: 'समवाय-संयोग विभागपरीक्षा',
-    title: 'Samavāya vs. Saṃyoga Stress-Test',
+    title: 'समवायः vs. संयोगः Stress-Test',
     sutraIds: [7, 27, 28, 68],
     prakarana: 'समवायप्रकरणम्',
-    summary: 'Pull apart 2 Yutasiddha (Saṃyoga) pairs and all 5 Ayutasiddha (Samavāya) pairs to test temporary contact against eternal inherence.'
+    summary: 'Pull apart 2 युतसिद्ध (संयोगः) pairs and all 5 अयुतसिद्ध (समवायः) pairs to test temporary contact against eternal inherence.'
   });
 
   window.NYAYA_DIAGRAMS.samavaya_test = function (container) {
@@ -973,24 +973,24 @@
         type: 'samyoga',
         pill: 'Hand + Book',
         leftDev: 'हस्तः',
-        leftSub: 'Hand (Dravya)',
+        leftSub: 'Hand (द्रव्यम्)',
         rightDev: 'पुस्तकम्',
-        rightSub: 'Book (Dravya)',
+        rightSub: 'Book (द्रव्यम्)',
         pairClass: 'युतसिद्धौ (Separable Substances)',
-        relation: 'संयोगः (Temporary Guṇa #15)',
-        note: 'Both the hand and the book can exist independently before and after touching. Pulling them apart cleanly breaks their temporary contact (vibhāga).'
+        relation: 'संयोगः (Temporary गुणः #15)',
+        note: 'Both the hand and the book can exist independently before and after touching. Pulling them apart cleanly breaks their temporary contact (विभागः).'
       },
       {
         id: 'pot_floor',
         type: 'samyoga',
         pill: 'Pot + Floor',
         leftDev: 'घटः',
-        leftSub: 'Clay Pot (Dravya)',
+        leftSub: 'Clay Pot (द्रव्यम्)',
         rightDev: 'भूतलम्',
-        rightSub: 'Floor (Dravya)',
+        rightSub: 'Floor (द्रव्यम्)',
         pairClass: 'युतसिद्धौ (Separable Substances)',
-        relation: 'संयोगः (Temporary Guṇa #15)',
-        note: 'Lifting the pot off the floor leaves both completely intact. Saṃyoga is non-eternal (anitya) and requires two distinct substances.'
+        relation: 'संयोगः (Temporary गुणः #15)',
+        note: 'Lifting the pot off the floor leaves both completely intact. संयोगः is non-eternal (अनित्य) and requires two distinct substances.'
       },
       // All 5 Samavaya (Ayutasiddha) pairs
       {
@@ -1002,8 +1002,8 @@
         rightDev: 'पटः',
         rightSub: 'Cloth (अवयवी)',
         pairClass: '1. अवयव–अवयवी (Parts & Whole)',
-        relation: 'समवायः (Eternal Padārtha #6)',
-        note: 'The woven cloth (avayavin) cannot subsist apart from its threads (avayavas) without being destroyed.'
+        relation: 'समवायः (Eternal पदार्थः #6)',
+        note: 'The woven cloth (अवयवी) cannot subsist apart from its threads (अवयवाः) without being destroyed.'
       },
       {
         id: 'pot_redness',
@@ -1014,8 +1014,8 @@
         rightDev: 'रक्तरूपम्',
         rightSub: 'Redness (गुणः)',
         pairClass: '2. गुणी–गुणः (Substance & Quality)',
-        relation: 'समवायः (Eternal Padārtha #6)',
-        note: 'You cannot peel the pot’s redness off and carry it in a separate box; a quality (guṇa) subsists only in its substrate substance.'
+        relation: 'समवायः (Eternal पदार्थः #6)',
+        note: 'You cannot peel the pot’s redness off and carry it in a separate box; a quality (गुणः) subsists only in its substrate substance.'
       },
       {
         id: 'ball_motion',
@@ -1026,8 +1026,8 @@
         rightDev: 'गतिः',
         rightSub: 'Motion (क्रिया / कर्म)',
         pairClass: '3. क्रियावान्–क्रिया (Mover & Motion)',
-        relation: 'समवायः (Eternal Padārtha #6)',
-        note: 'Motion (karma) has no independent existence floating in space — it inheres inseparably in the moving substance.'
+        relation: 'समवायः (Eternal पदार्थः #6)',
+        note: 'Motion (कर्म) has no independent existence floating in space — it inheres inseparably in the moving substance.'
       },
       {
         id: 'cow_cowness',
@@ -1038,20 +1038,20 @@
         rightDev: 'गोत्वम्',
         rightSub: 'Cowness (जातिः)',
         pairClass: '4. व्यक्तिः–जातिः (Individual & Universal)',
-        relation: 'समवायः (Eternal Padārtha #6)',
-        note: 'As long as a cow exists, its universal essence (gotva / jāti) inheres inseparably in it via eternal Samavāya.'
+        relation: 'समवायः (Eternal पदार्थः #6)',
+        note: 'As long as a cow exists, its universal essence (गोत्वम् / जातिः) inheres inseparably in it via eternal समवायः.'
       },
       {
         id: 'atom_visesa',
         type: 'samavaya',
-        pill: 'Atom–Viśeṣa',
+        pill: 'Atom–विशेषः',
         leftDev: 'परमाणुः',
         leftSub: 'Eternal Atom (नित्यद्रव्यम्)',
         rightDev: 'विशेषः',
         rightSub: 'Particularity (विशेषः)',
-        pairClass: '5. नित्यद्रव्यम्–विशेषः (Eternal Substance & Viśeṣa)',
-        relation: 'समवायः (Eternal Padārtha #6)',
-        note: 'Every eternal substance (Paramāṇu, Ākāśa, Kāla, Dik, Ātman, Manas) carries its own unique differentiator (Viśeṣa) via eternal inherence.'
+        pairClass: '5. नित्यद्रव्यम्–विशेषः (Eternal Substance & Particularity)',
+        relation: 'समवायः (Eternal पदार्थः #6)',
+        note: 'Every eternal substance (परमाणुः, आकाशम्, कालः, दिक्, आत्मा, मनः) carries its own unique differentiator (विशेषः) via eternal inherence.'
       }
     ];
 
@@ -1092,7 +1092,7 @@
         if (!separated) {
           svg += '<line x1="300" y1="114" x2="480" y2="114" stroke="var(--accent-primary)" stroke-width="3.5" stroke-dasharray="8 6" class="vdp2-flow"/>';
           svg += '<rect x="320" y="96" width="140" height="28" rx="14" fill="var(--glass-surface-elevated, rgba(17,23,39,0.88))" stroke="var(--accent-primary)" stroke-width="1.4"/>';
-          svg += '<text x="390" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-primary)" font-family="var(--font-dev), sans-serif">संयोगः (Guṇa)</text>';
+          svg += '<text x="390" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-primary)" font-family="var(--font-dev), sans-serif">संयोगः (गुणः)</text>';
         } else {
           svg += '<line x1="222" y1="114" x2="300" y2="114" stroke="var(--accent-primary)" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.45"/>';
           svg += '<line x1="480" y1="114" x2="558" y2="114" stroke="var(--accent-primary)" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.45"/>';
@@ -1121,9 +1121,9 @@
         svg += '<text x="716" y="120" text-anchor="middle" font-size="18" fill="var(--text-muted)">→</text>';
         svg += '<text x="390" y="216" text-anchor="middle" font-size="11.2" fill="var(--text-muted)">Click "↔ Test Separation (विभागपरीक्षा)" to attempt pulling the pair apart</text>';
       } else if (separated) {
-        svg += '<text x="390" y="216" text-anchor="middle" font-size="11.8" font-weight="700" fill="var(--ok)">✓ Cleanly detached! Both subsist independently → युतसिद्ध (Temporary Saṃyoga)</text>';
+        svg += '<text x="390" y="216" text-anchor="middle" font-size="11.8" font-weight="700" fill="var(--ok)">✓ Cleanly detached! Both subsist independently → युतसिद्ध (Temporary संयोगः)</text>';
       } else {
-        svg += '<text x="390" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="var(--err)">⚠ Inseparable (अयुतसिद्ध) — Eternal Padārtha #6</text>';
+        svg += '<text x="390" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="var(--err)">⚠ Inseparable (अयुतसिद्ध) — Eternal पदार्थः #6</text>';
         svg += '<text x="390" y="228" text-anchor="middle" font-size="11" fill="var(--text-secondary)">One cannot subsist without the other unless destroyed!</text>';
       }
 
@@ -1138,7 +1138,7 @@
 
       // Group 1: Samyoga pairs
       html += '<div>';
-      html += '  <div class="vdp2-group-label">Saṃyoga — युतसिद्ध (2 Separable Pairs · Guṇa #15)</div>';
+      html += '  <div class="vdp2-group-label">संयोगः — युतसिद्ध (2 Separable Pairs · गुणः #15)</div>';
       html += '  <div class="vdp2-bar">';
       for (var i = 0; i < PAIRS.length; i++) {
         if (PAIRS[i].type !== 'samyoga') continue;
@@ -1149,7 +1149,7 @@
 
       // Group 2: Samavaya pairs
       html += '<div>';
-      html += '  <div class="vdp2-group-label">Samavāya — अयुतसिद्ध (All 5 Inseparable Pairs · Padārtha #6)</div>';
+      html += '  <div class="vdp2-group-label">समवायः — अयुतसिद्ध (All 5 Inseparable Pairs · पदार्थः #6)</div>';
       html += '  <div class="vdp2-bar">';
       for (var j = 0; j < PAIRS.length; j++) {
         if (PAIRS[j].type !== 'samavaya') continue;
@@ -1173,9 +1173,9 @@
 
       if (tested) {
         if (isSamavaya) {
-          html += '<div class="vdp2-callout is-err"><strong>⚠ Inseparable (अयुतसिद्ध):</strong> One cannot subsist without the other unless destroyed! Therefore the relation is <strong>Samavāya</strong> (eternal, single Padārtha #6). ' + pair.note + '</div>';
+          html += '<div class="vdp2-callout is-err"><strong>⚠ Inseparable (अयुतसिद्ध):</strong> One cannot subsist without the other unless destroyed! Therefore the relation is <strong>समवायः</strong> (eternal, single पदार्थः #6). ' + pair.note + '</div>';
         } else {
-          html += '<div class="vdp2-callout is-ok"><strong>✓ Cleanly Detached (युतसिद्ध):</strong> The dashed blue bond snaps cleanly via <em>vibhāga</em>. ' + pair.note + '</div>';
+          html += '<div class="vdp2-callout is-ok"><strong>✓ Cleanly Detached (युतसिद्ध):</strong> The dashed blue bond snaps cleanly via <em>विभागः</em>. ' + pair.note + '</div>';
         }
       } else {
         html += '<div class="vdp2-callout is-accent"><strong>' + pair.pairClass + ':</strong> ' + pair.note + '</div>';

@@ -135,25 +135,24 @@
   function renderTreeTab() {
     const padarthas = window.NYAYA_KNOWLEDGE.padarthas;
     return `
-      <div class="codex-section-intro">
-        <strong class="dev-primary" style="font-size:1.05rem;">सप्तपदार्थाः</strong>
-        <span class="iast-text"> · Sapta Padārthāḥ:</span>
-        <span class="eng-helper"> Every knowable object (<em>prameya</em>) in Nyāya–Vaiśeṣika falls under one of these seven categories.</span>
+      <div class="codex-section-intro codex-intro-stacked">
+        <div class="dev-primary" style="font-size:1.18rem;font-weight:700;">सप्तपदार्थाः</div>
+        <div class="codex-intro-sub eng-helper">Every knowable object (<span class="dev-primary">प्रमेयम्</span>) in <span class="dev-primary">न्याय-वैशेषिक</span> falls under one of these seven categories.</div>
       </div>
       <div class="padartha-tree">
         ${padarthas.map((p, idx) => `
           <div class="tree-card" style="--node-accent: ${p.color}">
             <div class="tree-card-head">
-              <div class="tree-num">${idx + 1}</div>
+              <div class="tree-num">${toDevNum(idx + 1)}</div>
               <div class="tree-titles">
                 <div class="tree-dev">${esc(p.devanagari)}</div>
-                <h4><span class="iast-text" style="font-style:normal;">${esc(p.name)}</span> <span class="tree-eng eng-helper">(${esc(p.english)})</span></h4>
+                <h4><span class="tree-eng eng-helper">${esc(p.english)}</span></h4>
               </div>
               <span class="tree-count">${esc(p.count)}</span>
             </div>
-            <p class="tree-summary eng-helper">${esc(p.summary)}</p>
+            <p class="tree-summary eng-helper">${annotate(p.summary)}</p>
             <div class="tree-children">
-              ${p.children.map(ch => `<span class="tree-leaf">${esc(ch)}</span>`).join("")}
+              ${p.children.map(ch => `<span class="tree-leaf dev-primary">${esc(ch)}</span>`).join("")}
             </div>
           </div>
         `).join("")}
@@ -167,20 +166,19 @@
     const active = gunas.find(g => g.id === activeGunaId) || gunas[0];
 
     return `
-      <div class="codex-section-intro">
-        <strong class="dev-primary" style="font-size:1.05rem;">चतुर्विंशतिगुणानां नवद्रव्यवृत्तिः</strong>
-        <span class="eng-helper"> — Click any quality row to inspect its subtypes &amp; exact Dravya loci.</span>
+      <div class="codex-section-intro codex-intro-stacked">
+        <div class="dev-primary" style="font-size:1.14rem;font-weight:700;">चतुर्विंशतिगुणानां नवद्रव्यवृत्तिः</div>
+        <div class="codex-intro-sub eng-helper">Click any quality row to inspect its subtypes &amp; exact <span class="dev-primary">द्रव्य</span> loci.</div>
       </div>
 
       <div class="vrtti-spotlight">
         <div class="spot-head">
           <strong class="dev-primary" style="font-size:1.25rem;">${esc(active.devanagari)}</strong>
-          <span class="iast-text">${esc(active.name)}</span>
           <span class="eng-helper">(${esc(active.english)})</span>
-          <span class="sutra-badge">Sūtra ${active.sutraId}</span>
+          <span class="sutra-badge sutra-badge-dev">सूत्रम् ${toDevNum(active.sutraId)}</span>
         </div>
-        <div class="spot-meta eng-helper"><strong>Kinds:</strong> ${esc(active.kinds)}</div>
-        <p class="spot-detail eng-helper">${esc(active.detail)}</p>
+        <div class="spot-meta eng-helper"><strong>Kinds:</strong> ${annotate(active.kinds)}</div>
+        <p class="spot-detail eng-helper">${annotate(active.detail)}</p>
       </div>
 
       <div class="vrtti-table-wrap">
@@ -189,16 +187,16 @@
             <tr>
               <th>#</th>
               <th>गुणः</th>
-              ${dravyas.map(d => `<th title="${esc(d.devanagari)} · ${esc(d.name)} (${esc(d.english)})">${esc(d.devanagari.slice(0, 3))}</th>`).join("")}
+              ${dravyas.map(d => `<th title="${esc(d.devanagari)} (${esc(d.english)})">${esc(d.devanagari.slice(0, 3))}</th>`).join("")}
             </tr>
           </thead>
           <tbody>
             ${gunas.map((g, i) => `
               <tr class="${g.id === active.id ? 'row-active' : ''}" data-guna-row="${g.id}">
-                <td class="num-col">${i + 1}</td>
+                <td class="num-col">${toDevNum(i + 1)}</td>
                 <td class="guna-col">
-                  <strong class="dev-primary" style="font-size:0.96rem;">${esc(g.devanagari)}</strong>
-                  <span class="guna-sub iast-text">${esc(g.name)}</span>
+                  <strong class="dev-primary" style="font-size:0.98rem;">${esc(g.devanagari)}</strong>
+                  <span class="guna-sub eng-helper">${esc(g.english)}</span>
                 </td>
                 ${dravyas.map(d => {
                   const has = g.vrtti.includes(d.id);
@@ -217,42 +215,52 @@
     const sannikarsas = window.NYAYA_KNOWLEDGE.sannikarsas;
 
     return `
-      <div class="codex-section-intro">
-        <strong class="dev-primary" style="font-size:1.05rem;">लक्षणदोषाः (३)</strong>
-        <span class="eng-helper"> — Three Defects of a Definition (Sūtra 19)</span>
+      <div class="codex-section-intro codex-intro-stacked">
+        <div class="dev-primary" style="font-size:1.14rem;font-weight:700;">लक्षणदोषाः (३)</div>
+        <div class="codex-intro-sub eng-helper">Three Defects of a Definition (<span class="dev-primary">सूत्रम् १९</span>)</div>
       </div>
+
+      <div class="codex-maxim-card">
+        <div class="codex-maxim-skt dev-primary">एतद् दूषणत्रयरहितं लक्षणं स्यात्।</div>
+        <div class="codex-maxim-guj">(લક્ષણના ત્રણ દોષો — લક્ષણનું લક્ષણ)</div>
+      </div>
+
       <div class="ref-card-stack">
         ${dosas.map(d => `
           <div class="ref-card">
             <div class="ref-head">
               <span class="ref-dev">${esc(d.devanagari)}</span>
-              <strong class="iast-text" style="font-style:normal;">${esc(d.name)}</strong>
               <span class="eng-helper">(${esc(d.english)})</span>
             </div>
-            <div class="ref-formula iast-text">${esc(d.formula)}</div>
-            <p class="eng-helper">${esc(d.meaning)}</p>
-            <p class="ref-ex eng-helper"><strong>Example:</strong> ${esc(d.example)}</p>
+            <div class="ref-formula dev-primary" style="font-style:normal;font-size:1rem;">${esc(d.formula)}</div>
+            <p class="eng-helper">${annotate(d.meaning)}</p>
+            <p class="ref-ex eng-helper"><strong>उदाहरणम्:</strong> <span class="dev-primary" style="font-size:0.98rem;">${esc(d.example)}</span></p>
           </div>
         `).join("")}
       </div>
 
-      <div class="codex-section-intro" style="margin-top: 1.4rem;">
-        <strong class="dev-primary" style="font-size:1.05rem;">षड्विधः सन्निकर्षः</strong>
-        <span class="eng-helper"> — Six Sense-Object Contacts (Sūtra 39)</span>
+      <div class="codex-section-intro codex-intro-stacked" style="margin-top: 1.45rem;">
+        <div class="dev-primary" style="font-size:1.14rem;font-weight:700;">षड्विधः सन्निकर्षः</div>
+        <div class="codex-intro-sub eng-helper">Six Sense-Object Contacts (<span class="dev-primary">सूत्रम् ३९</span>)</div>
       </div>
+
+      <div class="codex-maxim-card">
+        <div class="codex-maxim-skt dev-primary">यो गुणो यदिन्द्रियग्राह्यस्तदभावस्तदिन्द्रियग्राह्यः।</div>
+        <div class="codex-maxim-sub dev-primary">यो गुणो येन इन्द्रियेण गृह्यते, तस्य अभावः अपि तेन इन्द्रियेण गृह्यते।</div>
+      </div>
+
       <div class="ref-card-stack">
         ${sannikarsas.map((sn, i) => `
           <div class="ref-card">
             <div class="ref-head">
-              <span class="sutra-badge">${i + 1}</span>
+              <span class="sutra-badge sutra-badge-dev">${toDevNum(i + 1)}</span>
               <span class="ref-dev">${esc(sn.devanagari)}</span>
-              <strong class="iast-text" style="font-style:normal;">${esc(sn.name)}</strong>
             </div>
-            <div class="ref-formula eng-helper">${esc(sn.english)} · <strong>Grasps:</strong> ${esc(sn.targets)}</div>
+            <div class="ref-formula eng-helper">${esc(sn.english)} · <strong>Grasps:</strong> ${annotate(sn.targets)}</div>
             <div class="chain-steps mini-chain">
-              ${sn.chain.map((step, k) => `<span class="chain-chip">${esc(step)}</span>${k < sn.chain.length - 1 ? '<span class="chain-arrow">→</span>' : ''}`).join("")}
+              ${sn.chain.map((step, k) => `<span class="chain-chip">${annotate(step)}</span>${k < sn.chain.length - 1 ? '<span class="chain-arrow">→</span>' : ''}`).join("")}
             </div>
-            <p class="ref-ex eng-helper"><strong>Paradigm:</strong> ${esc(sn.example)}</p>
+            <p class="ref-ex eng-helper"><strong>उदाहरणम्:</strong> ${annotate(sn.example)}</p>
           </div>
         `).join("")}
       </div>
@@ -262,21 +270,20 @@
   function renderFallaciesTab() {
     const hetvabhasas = window.NYAYA_KNOWLEDGE.hetvabhasas;
     return `
-      <div class="codex-section-intro">
-        <strong class="dev-primary" style="font-size:1.05rem;">पञ्च हेत्वाभासाः (सूत्रम् ४६)</strong>
-        <span class="eng-helper"> — The five fallacies of inference obstructing valid Anumiti.</span>
+      <div class="codex-section-intro codex-intro-stacked">
+        <div class="dev-primary" style="font-size:1.14rem;font-weight:700;">पञ्च हेत्वाभासाः (सूत्रम् ४६)</div>
+        <div class="codex-intro-sub eng-helper">The five fallacies of inference obstructing valid <span class="dev-primary">अनुमितिः</span>.</div>
       </div>
       <div class="ref-card-stack">
         ${hetvabhasas.map((h, i) => `
           <div class="ref-card">
             <div class="ref-head">
-              <span class="sutra-badge">${i + 1}</span>
+              <span class="sutra-badge sutra-badge-dev">${toDevNum(i + 1)}</span>
               <span class="ref-dev">${esc(h.devanagari)}</span>
-              <strong class="iast-text" style="font-style:normal;">${esc(h.name)}</strong>
             </div>
-            <p class="eng-helper">${esc(h.summary)}</p>
+            <p class="eng-helper">${annotate(h.summary)}</p>
             <ul class="fallacy-sublist eng-helper">
-              ${h.subtypes.map(st => `<li><strong>${esc(st.name)}:</strong> ${esc(st.example)}</li>`).join("")}
+              ${h.subtypes.map(st => `<li><strong class="dev-primary" style="font-size:0.96rem;">${esc(st.name)}:</strong> ${annotate(st.example)}</li>`).join("")}
             </ul>
           </div>
         `).join("")}

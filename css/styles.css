@@ -5109,3 +5109,52 @@ body.mode-study #btn-open-abhyasa {
     font-size: 0.95rem;
   }
 }
+
+/* ============================================================
+   CODEX STACKED INTROS & LAKSHANA / SANNIKARSHA MAXIM CARDS
+   ============================================================ */
+.codex-intro-stacked {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.codex-intro-sub {
+  font-size: 0.94rem;
+  line-height: 1.58;
+  color: var(--text-secondary);
+}
+
+.codex-maxim-card {
+  background: var(--glass-surface-recessed);
+  border: 1px solid var(--border-glass);
+  border-left: 3.5px solid var(--accent-secondary);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.15rem;
+  margin-bottom: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.codex-maxim-skt {
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.68;
+  color: var(--text-dev);
+}
+
+.codex-maxim-sub {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+  padding-left: 0.6rem;
+  border-left: 2px solid var(--border-glass);
+}
+
+.codex-maxim-guj {
+  font-family: "Noto Sans Gujarati", var(--font-sans);
+  font-size: 0.94rem;
+  color: var(--accent-secondary);
+  font-weight: 600;
+}

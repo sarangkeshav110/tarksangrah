@@ -169,7 +169,7 @@
         return (
           '<button type="button" class="' + cls + '" data-padartha="' + esc(p.id) + '" style="padding:6px 8px;">' +
             '<span class="nd-chip-dev" style="font-size:0.88rem;">' + esc(p.devanagari) + '</span>' +
-            '<span class="nd-chip-sub">' + esc(p.name) + ' · ' + esc(p.count) + '</span>' +
+            '<span class="nd-chip-sub">' + esc(p.english) + ' · ' + esc(p.count) + '</span>' +
           '</button>'
         );
       }).join('');
@@ -186,7 +186,7 @@
         return (
           '<button type="button" class="' + cls + '" data-dravya="' + esc(d.id) + '">' +
             '<span class="nd-chip-dev">' + esc(d.devanagari) + '</span>' +
-            '<span class="nd-chip-sub">' + esc(d.name) + ' · ' + esc(d.english) + '</span>' +
+            '<span class="nd-chip-sub">' + esc(d.english) + '</span>' +
             '<span class="nd-chip-meta">' + gCount + ' गुणाः · ' + tag + '</span>' +
           '</button>'
         );
@@ -201,7 +201,7 @@
         return (
           '<button type="button" class="' + cls + '" data-guna="' + esc(g.id) + '">' +
             '<span class="nd-chip-dev" style="font-size:0.88rem;">' + esc(g.devanagari) + '</span>' +
-            '<span class="nd-chip-sub">' + esc(g.name) + '</span>' +
+            '<span class="nd-chip-sub">' + esc(g.english) + '</span>' +
             '<span class="nd-chip-meta">' + (g.vrtti ? g.vrtti.length : 0) + ' द्रव्य</span>' +
           '</button>'
         );
@@ -212,7 +212,7 @@
         ? 'समवायः · ' + activeDravya.devanagari + ' → ' + gunasForDravya(activeDravya.id).length + ' गुणाः'
         : activeGuna
         ? 'समवायः · ' + activeGuna.devanagari + ' ↑ ' + (activeGuna.vrtti ? activeGuna.vrtti.length : 0) + ' द्रव्याणि'
-        : 'समवाय-सम्बन्धः · Click any Dravya or Guṇa';
+        : 'समवाय-सम्बन्धः · Click any द्रव्यम् or गुणः';
       var arrowDir = activeGuna ? '↑' : '↓';
 
       var connectorSvg =
@@ -238,8 +238,8 @@
           '<div class="nd-info-box">' +
             '<div class="nd-info-title">' +
               '<span class="nd-dev">' + esc(activePadartha.devanagari) + '</span>' +
-              '<span>' + esc(activePadartha.name) + ' (' + esc(activePadartha.english) + ')</span>' +
-              '<span class="nd-badge">Sūtra ' + esc(activePadartha.sutraId) + ' · ' + esc(activePadartha.count) + '</span>' +
+              '<span>(' + esc(activePadartha.english) + ')</span>' +
+              '<span class="nd-badge">सूत्रम् ' + esc(activePadartha.sutraId) + ' · ' + esc(activePadartha.count) + '</span>' +
             '</div>' +
             '<div>' + esc(activePadartha.summary) + '</div>' +
             '<div class="nd-mono" style="font-size:0.74rem;color:var(--text-muted);">Divisions: ' + esc((activePadartha.children || []).join(' · ')) + '</div>' +
@@ -249,23 +249,23 @@
           '<div class="nd-info-box">' +
             '<div class="nd-info-title">' +
               '<span class="nd-dev">' + esc(activeDravya.devanagari) + '</span>' +
-              '<span>' + esc(activeDravya.name) + ' (' + esc(activeDravya.english) + ')</span>' +
-              '<span class="nd-badge ok">Sūtra ' + esc(activeDravya.sutraId) + '</span>' +
+              '<span>(' + esc(activeDravya.english) + ')</span>' +
+              '<span class="nd-badge ok">सूत्रम् ' + esc(activeDravya.sutraId) + '</span>' +
             '</div>' +
-            '<div><span class="nd-dev" style="font-size:0.96rem;">' + esc(activeDravya.laksanaDev) + '</span> · <span class="nd-iast">' + esc(activeDravya.laksanaIast) + '</span> — ' + esc(activeDravya.laksanaEng) + '</div>' +
-            '<div style="font-size:0.78rem;color:var(--text-muted);"><strong>Eternality:</strong> ' + esc(activeDravya.eternality) + ' · <strong>Size:</strong> ' + esc(activeDravya.size) + ' · <strong>Indriya:</strong> ' + esc(activeDravya.indriya) + '</div>' +
+            '<div><span class="nd-dev" style="font-size:0.96rem;">' + esc(activeDravya.laksanaDev) + '</span> — ' + esc(activeDravya.laksanaEng) + '</div>' +
+            '<div style="font-size:0.78rem;color:var(--text-muted);"><strong>Eternality:</strong> ' + esc(activeDravya.eternality) + ' · <strong>Size:</strong> ' + esc(activeDravya.size) + ' · <strong>इन्द्रियम्:</strong> ' + esc(activeDravya.indriya) + '</div>' +
           '</div>';
       } else if (activeGuna) {
         var hostNames = (activeGuna.vrtti || []).map(function (id) {
           var d = findDravya(id);
-          return d ? d.devanagari + ' (' + d.name + ')' : id;
+          return d ? d.devanagari + ' (' + d.english + ')' : id;
         }).join(', ');
         detailHtml =
           '<div class="nd-info-box">' +
             '<div class="nd-info-title">' +
               '<span class="nd-dev">' + esc(activeGuna.devanagari) + '</span>' +
-              '<span>' + esc(activeGuna.name) + ' (' + esc(activeGuna.english) + ')</span>' +
-              '<span class="nd-badge">Sūtra ' + esc(activeGuna.sutraId) + '</span>' +
+              '<span>(' + esc(activeGuna.english) + ')</span>' +
+              '<span class="nd-badge">सूत्रम् ' + esc(activeGuna.sutraId) + '</span>' +
             '</div>' +
             '<div><strong>Kinds:</strong> ' + esc(activeGuna.kinds) + ' — ' + esc(activeGuna.detail) + '</div>' +
             '<div style="font-size:0.78rem;color:var(--text-muted);"><strong>Resides in (' + (activeGuna.vrtti ? activeGuna.vrtti.length : 0) + '):</strong> ' + esc(hostNames) + '</div>' +
@@ -273,7 +273,7 @@
       } else {
         detailHtml =
           '<div class="nd-info-box">' +
-            '<div>Select any of the <strong>9 Dravyas</strong> to illuminate its exact inhering Guṇas, or click any of the <strong>24 Guṇas</strong> to trace its valid Dravya substrata.</div>' +
+            '<div>Select any of the <strong>9 द्रव्याणि</strong> to illuminate its exact inhering गुणाः, or click any of the <strong>24 गुणाः</strong> to trace its valid द्रव्यम् substrata.</div>' +
           '</div>';
       }
 
@@ -281,7 +281,7 @@
         '<div class="nd-root"><div class="nd-card">' +
           '<div class="nd-toolbar">' +
             '<div class="nd-pills" role="group" aria-label="Dravya Eternality Filter">' +
-              '<button type="button" class="nd-pill' + (state.filter === 'all' ? ' active' : '') + '" data-filter="all">All Dravyas (9)</button>' +
+              '<button type="button" class="nd-pill' + (state.filter === 'all' ? ' active' : '') + '" data-filter="all">All द्रव्याणि (9)</button>' +
               '<button type="button" class="nd-pill' + (state.filter === 'nitya' ? ' active' : '') + '" data-filter="nitya">नित्य Only (5)</button>' +
               '<button type="button" class="nd-pill' + (state.filter === 'anitya' ? ' active' : '') + '" data-filter="anitya">नित्य + अनित्य (4)</button>' +
               ((state.selectedDravya || state.selectedGuna || state.selectedPadartha)
@@ -291,15 +291,15 @@
             '<div>' + countBadgeHtml + '</div>' +
           '</div>' +
 
-          '<div class="nd-section-label"><span>Tier 1 · सप्तपदार्थाः (7 Padārthas — Sūtra 1)</span><span>Click to inspect</span></div>' +
+          '<div class="nd-section-label"><span>Tier 1 · सप्तपदार्थाः (7 Categories — सूत्रम् 1)</span><span>Click to inspect</span></div>' +
           '<div class="nd-grid-padartha">' + padHtml + '</div>' +
 
-          '<div class="nd-section-label"><span>Tier 2 · नव द्रव्याणि (9 Substances — Sūtra 2)</span><span>Click a Dravya → highlight its Guṇas</span></div>' +
+          '<div class="nd-section-label"><span>Tier 2 · नव द्रव्याणि (9 Substances — सूत्रम् 2)</span><span>Click a द्रव्यम् → highlight its गुणाः</span></div>' +
           '<div class="nd-grid-dravya">' + dravyaHtml + '</div>' +
 
           connectorSvg +
 
-          '<div class="nd-section-label"><span>Tier 3 · चतुर्विंशतिगुणाः (24 Qualities — Sūtra 3)</span><span>Click a Guṇa → reverse-highlight Dravyas</span></div>' +
+          '<div class="nd-section-label"><span>Tier 3 · चतुर्विंशतिगुणाः (24 Qualities — सूत्रम् 3)</span><span>Click a गुणः → reverse-highlight द्रव्याणि</span></div>' +
           '<div class="nd-grid-guna">' + gunaHtml + '</div>' +
 
           detailHtml +
@@ -389,7 +389,7 @@
         eng: 'Having a dewlap',
         status: 'ok',
         dosaDev: 'शुद्धलक्षणम्',
-        dosaEng: 'Śuddha Lakṣaṇa (Valid)',
+        dosaEng: 'Valid',
         formula: 'अव्याप्ति-अतिव्याप्ति-असंभवरहितम्',
         desc: 'Covers every cow and excludes all non-cows — exact 1-to-1 match with the target class (लक्ष्यम्).',
         ring: { cx: 248, cy: 146, rx: 154, ry: 82 }
@@ -401,7 +401,7 @@
         eng: 'Having horns',
         status: 'err',
         dosaDev: 'अतिव्याप्तिः',
-        dosaEng: 'Ativyāpti (Over-Extension)',
+        dosaEng: 'Over-Extension',
         formula: 'अलक्ष्ये लक्षणस्य वर्तनम्',
         desc: 'Spills beyond cows into non-targets (अलक्ष्य) such as buffaloes (महिषः) and deer (मृगः).',
         ring: { cx: 348, cy: 146, rx: 266, ry: 94 }
@@ -413,7 +413,7 @@
         eng: 'Being tawny / brown',
         status: 'warn',
         dosaDev: 'अव्याप्तिः',
-        dosaEng: 'Avyāpti (Under-Extension)',
+        dosaEng: 'Under-Extension',
         formula: 'लक्ष्यैकदेशावृत्तित्वम्',
         desc: 'Fails to cover part of the target class — excludes white (शुक्ला) and black (कृष्णा) cows!',
         ring: { cx: 176, cy: 146, rx: 72, ry: 50 }
@@ -425,7 +425,7 @@
         eng: 'Having an uncloven hoof',
         status: 'err',
         dosaDev: 'असंभवः',
-        dosaEng: 'Asaṃbhava (Impossibility)',
+        dosaEng: 'Impossibility',
         formula: 'लक्ष्यमात्रावृत्तित्वम्',
         desc: 'Completely absent from EVERY cow — applies only to horses (अश्वः), zero overlap with the target!',
         ring: { cx: 632, cy: 178, rx: 82, ry: 44 }
@@ -436,9 +436,9 @@
       if (state.hasMatra && state.hasGuno) {
         return {
           status: 'ok',
-          badge: 'शुद्धलक्षणम् · Śuddha Lakṣaṇa',
-          formula: 'चक्षुर्मात्रग्राह्यो गुणो रूपम् (Sūtra 19)',
-          desc: 'Both guards active! मात्र excludes qualities grasped by Eye + Touch (Saṃkhyā, Parimāṇa), and गुणो excludes non-qualities grasped only by Eye (Rūpatva universal & Rūpābhāva absence).',
+          badge: 'शुद्धलक्षणम् · Valid Definition',
+          formula: 'चक्षुर्मात्रग्राह्यो गुणो रूपम् (सूत्रम् 19)',
+          desc: 'Both guards active! मात्र excludes qualities grasped by Eye + Touch (संख्या, परिमाणम्), and गुणो excludes non-qualities grasped only by Eye (रूपत्वम् universal & रूपाभावः absence).',
           ring: { cx: 380, cy: 142, rx: 118, ry: 78 },
           breachLeft: false,
           breachRight: false
@@ -447,9 +447,9 @@
       if (!state.hasMatra && state.hasGuno) {
         return {
           status: 'err',
-          badge: 'अतिव्याप्तिः · Ativyāpti into Saṃkhyā & Parimāṇa',
+          badge: 'अतिव्याप्तिः · Over-extends into संख्या & परिमाणम्',
           formula: 'अलक्ष्ये लक्षणस्य वर्तनम् — Missing मात्र',
-          desc: 'Without मात्र ("exclusively"), "a quality grasped by the eye" over-extends into संख्या (Number), परिमाण (Dimension), and संयोग (Conjunction), which are grasped by BOTH Eye and Touch!',
+          desc: 'Without मात्र ("exclusively"), "a quality grasped by the eye" over-extends into संख्या (Number), परिमाणम् (Dimension), and संयोगः (Conjunction), which are grasped by BOTH Eye and Touch!',
           ring: { cx: 264, cy: 142, rx: 242, ry: 92 },
           breachLeft: true,
           breachRight: false
@@ -458,9 +458,9 @@
       if (state.hasMatra && !state.hasGuno) {
         return {
           status: 'err',
-          badge: 'अतिव्याप्तिः · Ativyāpti into Rūpābhāva & Rūpatva',
+          badge: 'अतिव्याप्तिः · Over-extends into रूपाभावः & रूपत्वम्',
           formula: 'अलक्ष्ये लक्षणस्य वर्तनम् — Missing गुणो',
-          desc: 'Without गुणो ("quality"), "grasped exclusively by the eye" over-extends into रूपत्व (Colorness — Sāmānya) and रूपाभाव (Absence of Color — Abhāva)!',
+          desc: 'Without गुणो ("quality"), "grasped exclusively by the eye" over-extends into रूपत्वम् (Colorness — सामान्यम्) and रूपाभावः (Absence of Color — अभावः)!',
           ring: { cx: 496, cy: 142, rx: 242, ry: 92 },
           breachLeft: false,
           breachRight: true
@@ -468,9 +468,9 @@
       }
       return {
         status: 'err',
-        badge: 'द्विविध-अतिव्याप्तिः · Double Ativyāpti',
+        badge: 'द्विविध-अतिव्याप्तिः · Double Over-Extension',
         formula: 'अलक्ष्ये लक्षणस्य वर्तनम् — Missing मात्र & गुणो',
-        desc: 'With both guards removed, "चक्षुर्ग्राह्यम्" ("grasped by the eye") floods BOTH sides — spilling into Saṃkhyā/Parimāṇa on the left and Rūpatva/Rūpābhāva on the right!',
+        desc: 'With both guards removed, "चक्षुर्ग्राह्यम्" ("grasped by the eye") floods BOTH sides — spilling into संख्या/परिमाणम् on the left and रूपत्वम्/रूपाभावः on the right!',
         ring: { cx: 380, cy: 142, rx: 356, ry: 96 },
         breachLeft: true,
         breachRight: true
@@ -520,7 +520,7 @@
               '<g opacity="' + (diag.breachLeft ? '1' : '0.66') + '">' +
                 '<rect x="34" y="92" width="184" height="100" rx="14" fill="var(--glass-surface-recessed)" stroke="' + (diag.breachLeft ? 'var(--err)' : 'var(--border-glass)') + '" stroke-width="' + (diag.breachLeft ? '2' : '1.2') + '"/>' +
                 '<text x="126" y="126" text-anchor="middle" fill="' + (diag.breachLeft ? 'var(--err)' : 'var(--text-dev)') + '" font-size="14" font-weight="700" font-family="var(--font-dev),serif">संख्या · परिमाण</text>' +
-                '<text x="126" y="148" text-anchor="middle" fill="var(--text-secondary)" font-size="10.5">Saṃkhyā, Parimāṇa</text>' +
+                '<text x="126" y="148" text-anchor="middle" fill="var(--text-secondary)" font-size="10.5">Number, Dimension</text>' +
                 '<text x="126" y="170" text-anchor="middle" fill="' + (diag.breachLeft ? 'var(--err)' : 'var(--text-muted)') + '" font-size="9.5" font-weight="700">' + (diag.breachLeft ? 'BREACHED (अलक्ष्य!)' : 'Eye + Touch Qualities') + '</text>' +
               '</g>' +
 
@@ -528,14 +528,14 @@
               '<g opacity="' + (diag.breachRight ? '1' : '0.66') + '">' +
                 '<rect x="542" y="92" width="184" height="100" rx="14" fill="var(--glass-surface-recessed)" stroke="' + (diag.breachRight ? 'var(--err)' : 'var(--border-glass)') + '" stroke-width="' + (diag.breachRight ? '2' : '1.2') + '"/>' +
                 '<text x="634" y="126" text-anchor="middle" fill="' + (diag.breachRight ? 'var(--err)' : 'var(--text-dev)') + '" font-size="14" font-weight="700" font-family="var(--font-dev),serif">रूपत्व · रूपाभाव</text>' +
-                '<text x="634" y="148" text-anchor="middle" fill="var(--text-secondary)" font-size="10.5">Sāmānya &amp; Abhāva</text>' +
+                '<text x="634" y="148" text-anchor="middle" fill="var(--text-secondary)" font-size="10.5">सामान्यम् &amp; अभावः</text>' +
                 '<text x="634" y="170" text-anchor="middle" fill="' + (diag.breachRight ? 'var(--err)' : 'var(--text-muted)') + '" font-size="9.5" font-weight="700">' + (diag.breachRight ? 'BREACHED (अलक्ष्य!)' : 'Eye-Only Non-Qualities') + '</text>' +
               '</g>' +
 
               // Center true target: Rupam
               '<ellipse cx="380" cy="142" rx="106" ry="66" fill="rgba(96,165,250,0.10)" stroke="var(--accent-primary)" stroke-width="1.8" stroke-dasharray="5 4"/>' +
               '<text x="380" y="132" text-anchor="middle" fill="var(--text-dev)" font-size="20" font-weight="700" font-family="var(--font-dev),serif">रूपम्</text>' +
-              '<text x="380" y="153" text-anchor="middle" fill="var(--text-secondary)" font-size="11.5">Rūpa (Color · लक्ष्यम्)</text>' +
+              '<text x="380" y="153" text-anchor="middle" fill="var(--text-secondary)" font-size="11.5">Color · लक्ष्यम्</text>' +
               '<text x="380" y="172" text-anchor="middle" fill="var(--accent-primary)" font-size="10" font-weight="700">7 Colors · Target Class</text>' +
 
               // Morphing Laksana Boundary
@@ -562,7 +562,7 @@
           return (
             '<button type="button" class="nd-pill' + (state.goPreset === key ? ' active' : '') + '" data-gopreset="' + key + '">' +
               '<span class="nd-dev" style="color:inherit;">' + esc(item.dev) + '</span>' +
-              '<span>· ' + esc(item.dosaEng.split(' ')[0]) + '</span>' +
+              '<span>· ' + esc(item.dosaDev) + '</span>' +
             '</button>'
           );
         }).join('');
@@ -573,7 +573,7 @@
           '<div class="nd-stage">' +
             '<svg viewBox="0 0 760 284" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Go Laksana Venn Diagram">' +
               '<rect x="12" y="12" width="736" height="260" rx="14" fill="none" stroke="var(--border-glass)" stroke-dasharray="4 4"/>' +
-              '<text x="380" y="34" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="700">गो-लक्षणम् · CLASSIC COW (GO) LAKṢAṆA-DOṢA PRESETS</text>' +
+              '<text x="380" y="34" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="700">गो-लक्षणम् · CLASSIC COW लक्षणदोष PRESETS</text>' +
 
               // Target class: Cows
               '<ellipse cx="248" cy="146" rx="158" ry="86" fill="rgba(96,165,250,0.10)" stroke="var(--accent-primary)" stroke-width="2" stroke-dasharray="5 4"/>' +
@@ -603,7 +603,7 @@
               '<span class="nd-badge ' + preset.status + '">' + esc(preset.dosaDev + ' · ' + preset.dosaEng) + '</span>' +
               '<span class="nd-dev" style="font-size:0.94rem;">' + esc(preset.formula) + '</span>' +
             '</div>' +
-            '<div><strong>' + esc(preset.iast) + '</strong> (' + esc(preset.eng) + '): ' + esc(preset.desc) + '</div>' +
+            '<div><strong class="nd-dev">' + esc(preset.dev) + '</strong> (' + esc(preset.eng) + '): ' + esc(preset.desc) + '</div>' +
           '</div>';
       }
 
@@ -661,11 +661,11 @@
         isEar: false,
         targetPadartha: 'द्रव्यम् (Substance)',
         exampleDev: 'चक्षुषा घट-प्रत्यक्षम्',
-        exampleEng: 'Eye directly perceiving a Pot (Ghaṭa)',
-        note: 'Direct physical contact (संयोग) between the visual sense organ (चक्षुः, made of Tejas) and a composite substance (घटः).',
+        exampleEng: 'Eye directly perceiving a Pot (घटः)',
+        note: 'Direct physical contact (संयोगः) between the visual sense organ (चक्षुः, made of तेजस्) and a composite substance (घटः).',
         nodes: [
-          { dev: 'चक्षुः', sub: 'Eye (Indriya)', kind: 'sense' },
-          { dev: 'घटः', sub: 'Pot (Dravya)', kind: 'target' }
+          { dev: 'चक्षुः', sub: 'Eye (इन्द्रियम्)', kind: 'sense' },
+          { dev: 'घटः', sub: 'Pot (द्रव्यम्)', kind: 'target' }
         ],
         links: [
           { type: 'samyoga', label: 'संयोगः', sub: 'Conjunction' }
@@ -680,12 +680,12 @@
         isEar: false,
         targetPadartha: 'गुणः · कर्म · द्रव्य-सामान्यम्',
         exampleDev: 'चक्षुषा घटरूप-प्रत्यक्षम्',
-        exampleEng: 'Eye perceiving the Pot’s Color (Ghaṭa-rūpa)',
-        note: 'The eye conjoins with the Pot (संयोग), and Color inheres inside that Pot (समवाय). Also grasps Karma (motion) and Ghaṭatva (potness).',
+        exampleEng: 'Eye perceiving the Pot’s Color (घटरूपम्)',
+        note: 'The eye conjoins with the Pot (संयोगः), and Color inheres inside that Pot (समवायः). Also grasps कर्म (motion) and घटत्वम् (potness).',
         nodes: [
           { dev: 'चक्षुः', sub: 'Eye', kind: 'sense' },
           { dev: 'घटः', sub: 'Pot (Conjoined)', kind: 'mid' },
-          { dev: 'घटरूपम्', sub: 'Color (Guṇa)', kind: 'target' }
+          { dev: 'घटरूपम्', sub: 'Color (गुणः)', kind: 'target' }
         ],
         links: [
           { type: 'samyoga', label: 'संयोगः', sub: 'Conjunction' },
@@ -701,7 +701,7 @@
         isEar: false,
         targetPadartha: 'गुण-सामान्यम् · कर्म-सामान्यम्',
         exampleDev: 'चक्षुषा रूपत्व-प्रत्यक्षम्',
-        exampleEng: 'Eye perceiving Colorness (Rūpatva)',
+        exampleEng: 'Eye perceiving Colorness (रूपत्वम्)',
         note: 'A 3-hop chain: Eye conjoins with Pot → Color inheres in Pot → Colorness (रूपत्व universal) inheres in Color.',
         nodes: [
           { dev: 'चक्षुः', sub: 'Eye', kind: 'sense' },
@@ -720,15 +720,15 @@
         pill: '४. समवायः',
         dev: 'समवायः',
         iast: 'Samavāya',
-        eng: 'Direct Inherence (Skips Saṃyoga!)',
+        eng: 'Direct Inherence (Skips संयोगः!)',
         isEar: true,
-        targetPadartha: 'शब्दः (Sound · Guṇa of Ākāśa)',
+        targetPadartha: 'शब्दः (Sound · गुणः of आकाशम्)',
         exampleDev: 'श्रोत्रेण शब्द-प्रत्यक्षम्',
-        exampleEng: 'Ear (= Ākāśa) directly perceiving Sound (Śabda)',
-        note: 'Why no Saṃyoga? Because the Ear (श्रोत्रम्) IS Ākāśa enclosed in the ear-cavity, and Sound (शब्दः) is a quality inhering directly in Ākāśa!',
+        exampleEng: 'Ear (= आकाशम्) directly perceiving Sound (शब्दः)',
+        note: 'Why no संयोगः? Because the Ear (श्रोत्रम्) IS आकाशम् enclosed in the ear-cavity, and Sound (शब्दः) is a quality inhering directly in आकाशम्!',
         nodes: [
           { dev: 'श्रोत्रम् = आकाशः', sub: 'Ear IS Ether', kind: 'sense' },
-          { dev: 'शब्दः', sub: 'Sound (Guṇa)', kind: 'target' }
+          { dev: 'शब्दः', sub: 'Sound (गुणः)', kind: 'target' }
         ],
         links: [
           { type: 'samavaya', label: 'समवायः', sub: 'Direct Inherence' }
@@ -739,12 +739,12 @@
         pill: '५. समवेतसमवायः',
         dev: 'समवेतसमवायः',
         iast: 'Samaveta-samavāya',
-        eng: 'Inherence in the Inherent (Skips Saṃyoga!)',
+        eng: 'Inherence in the Inherent (Skips संयोगः!)',
         isEar: true,
         targetPadartha: 'शब्दत्वम् (Soundness · Universal)',
         exampleDev: 'श्रोत्रेण शब्दत्व-प्रत्यक्षम्',
-        exampleEng: 'Ear (= Ākāśa) perceiving Soundness (Śabdatva)',
-        note: 'Again skips Saṃyoga: Sound inheres in the Ear-Ākāśa (समवाय), and the universal Soundness (शब्दत्वम्) inheres in Sound (समवाय).',
+        exampleEng: 'Ear (= आकाशम्) perceiving Soundness (शब्दत्वम्)',
+        note: 'Again skips संयोगः: Sound inheres in the Ear-आकाशम् (समवायः), and the universal Soundness (शब्दत्वम्) inheres in Sound (समवायः).',
         nodes: [
           { dev: 'श्रोत्रम् = आकाशः', sub: 'Ear IS Ether', kind: 'sense' },
           { dev: 'शब्दः', sub: 'Sound', kind: 'mid' },
@@ -812,7 +812,7 @@
       if (st.isEar) {
         svgParts.push(
           '<rect x="190" y="20" width="480" height="28" rx="14" fill="var(--accent-secondary-soft,rgba(245,184,65,0.16))" stroke="var(--accent-secondary)"/>' +
-          '<text x="430" y="38" text-anchor="middle" fill="var(--accent-secondary)" font-size="11.5" font-weight="700">श्रोत्रम् = आकाशः · संयोगः नास्ति (Skips Saṃyoga!)</text>'
+          '<text x="430" y="38" text-anchor="middle" fill="var(--accent-secondary)" font-size="11.5" font-weight="700">श्रोत्रम् = आकाशः · संयोगः नास्ति (Skips Conjunction!)</text>'
         );
       } else {
         svgParts.push(
@@ -879,14 +879,14 @@
             '</svg>' +
           '</div>' +
           '<div class="nd-legend">' +
-            '<span class="nd-legend-item"><span class="nd-legend-line" style="border-top-style:dashed;border-top-color:var(--accent-primary);"></span>संयोगः (Saṃyoga · Conjunction)</span>' +
-            '<span class="nd-legend-item"><span class="nd-legend-line" style="border-top-style:solid;border-top-color:var(--accent-secondary);"></span>समवायः (Samavāya · Inherence)</span>' +
-            '<span class="nd-legend-item"><span class="nd-legend-line" style="border-top-style:dotted;border-top-color:var(--accent-highlight,#A78BFA);"></span>विशेषणम् (Viśeṣaṇa · Qualifier)</span>' +
+            '<span class="nd-legend-item"><span class="nd-legend-line" style="border-top-style:dashed;border-top-color:var(--accent-primary);"></span>संयोगः (Conjunction)</span>' +
+            '<span class="nd-legend-item"><span class="nd-legend-line" style="border-top-style:solid;border-top-color:var(--accent-secondary);"></span>समवायः (Inherence)</span>' +
+            '<span class="nd-legend-item"><span class="nd-legend-line" style="border-top-style:dotted;border-top-color:var(--accent-highlight,#A78BFA);"></span>विशेषणम् (Qualifier)</span>' +
           '</div>' +
           '<div class="nd-info-box">' +
             '<div class="nd-info-title">' +
               '<span class="nd-dev">' + esc(st.dev) + '</span>' +
-              '<span>' + esc(st.iast) + ' — ' + esc(st.eng) + '</span>' +
+              '<span>— ' + esc(st.eng) + '</span>' +
               '<span class="nd-badge ok">Grasps: ' + esc(st.targetPadartha) + '</span>' +
             '</div>' +
             '<div><span class="nd-dev" style="font-size:0.95rem;">' + esc(st.exampleDev) + '</span> · ' + esc(st.exampleEng) + '</div>' +
@@ -917,7 +917,7 @@
         id: 'saddhetu',
         pill: 'सद्धेतुः (Valid)',
         dev: 'सद्धेतुः · धूमः',
-        eng: 'Valid Hetu (Smoke)',
+        eng: 'Valid हेतुः (Smoke)',
         valid: true,
         inferenceDev: 'पर्वतो वह्निमान् धूमात् (यथा महानसम्)',
         inferenceEng: 'The hill has fire, because it has smoke (as in a kitchen).',
@@ -925,55 +925,55 @@
         sapaksa: 'present',
         vipaksa: 'absent',
         auraMode: 'valid',
-        diagnosis: 'Satisfies all three marks of a valid Hetu: present in Pakṣa (पक्षधर्मता), present in Sapakṣa (सपक्षसत्त्वम्), and completely absent from Vipakṣa (विपक्षव्यावृत्तिः).'
+        diagnosis: 'Satisfies all three marks of a valid हेतुः: present in पक्षः (पक्षधर्मता), present in सपक्षः (सपक्षसत्त्वम्), and completely absent from विपक्षः (विपक्षव्यावृत्तिः).'
       },
       {
         id: 'sadharana',
         pill: 'साधारणः (Too Broad)',
         dev: 'साधारण-सव्यभिचारः',
-        eng: 'Sādhāraṇa (Too Broad · Knowable)',
+        eng: 'Too Broad · Knowable',
         valid: false,
         inferenceDev: 'पर्वतो वह्निमान् प्रमेयत्वात्',
-        inferenceEng: 'The hill has fire, because it is knowable (prameyatva).',
+        inferenceEng: 'The hill has fire, because it is knowable (प्रमेयत्वम्).',
         paksa: 'present',
         sapaksa: 'present',
         vipaksa: 'breach',
         auraMode: 'broad',
-        diagnosis: 'Breaches Vipakṣa! "Knowability" (प्रमेयत्वम्) exists in the fiery kitchen AND in the fireless lake (ह्रदः), destroying invariable concomitance (व्याप्तिः).'
+        diagnosis: 'Breaches विपक्षः! "Knowability" (प्रमेयत्वम्) exists in the fiery kitchen AND in the fireless lake (ह्रदः), destroying invariable concomitance (व्याप्तिः).'
       },
       {
         id: 'asadharana',
         pill: 'असाधारणः (Too Narrow)',
         dev: 'असाधारण-सव्यभिचारः',
-        eng: 'Asādhāraṇa (Too Narrow · Soundness)',
+        eng: 'Too Narrow · Soundness',
         valid: false,
         inferenceDev: 'शब्दो नित्यः शब्दत्वात्',
-        inferenceEng: 'Sound is eternal, because it has soundness (śabdatva).',
+        inferenceEng: 'Sound is eternal, because it has soundness (शब्दत्वम्).',
         paksa: 'present',
         sapaksa: 'absent',
         vipaksa: 'absent',
         auraMode: 'narrow',
-        diagnosis: 'Trapped exclusively inside Pakṣa! Soundness (शब्दत्वम्) resides ONLY in Sound — absent from every Sapakṣa (eternal things like Ākāśa), so no positive vyāpti can be established.'
+        diagnosis: 'Trapped exclusively inside पक्षः! Soundness (शब्दत्वम्) resides ONLY in Sound — absent from every सपक्षः (eternal things like आकाशम्), so no positive व्याप्तिः can be established.'
       },
       {
         id: 'viruddha',
         pill: 'विरुद्धः (Contradictory)',
         dev: 'विरुद्धः हेत्वाभासः',
-        eng: 'Viruddha (Contradictory · Produced)',
+        eng: 'Contradictory · Produced',
         valid: false,
         inferenceDev: 'शब्दो नित्यः कृतकत्वात्',
-        inferenceEng: 'Sound is eternal, because it is produced (kṛtaka).',
+        inferenceEng: 'Sound is eternal, because it is produced (कृतक).',
         paksa: 'present',
         sapaksa: 'absent',
         vipaksa: 'breach',
         auraMode: 'viruddha',
-        diagnosis: 'Proves the exact opposite! Whatever is produced (कृतक) is non-eternal (like a pot) — so the Hetu avoids Sapakṣa completely and floods Vipakṣa.'
+        diagnosis: 'Proves the exact opposite! Whatever is produced (कृतक) is non-eternal (like a pot) — so the हेतुः avoids सपक्षः completely and floods विपक्षः.'
       },
       {
         id: 'satpratipaksa',
         pill: 'सत्प्रतिपक्षः (Deadlock)',
         dev: 'सत्प्रतिपक्षः हेत्वाभासः',
-        eng: 'Satpratipakṣa (Counterbalanced)',
+        eng: 'Counterbalanced',
         valid: false,
         inferenceDev: 'शब्दो नित्यः श्रावणत्वात् ⚔ शब्दोऽनित्यः कार्यत्वात्',
         inferenceEng: 'Sound is eternal (audible) vs. Sound is non-eternal (a product like a pot).',
@@ -981,27 +981,27 @@
         sapaksa: 'present',
         vipaksa: 'breach',
         auraMode: 'deadlock',
-        diagnosis: 'Epistemic stalemate! An equally strong counter-hetu pulls Pakṣa toward Vipakṣa, cancelling the first inference.'
+        diagnosis: 'Epistemic stalemate! An equally strong counter-हेतुः pulls पक्षः toward विपक्षः, cancelling the first inference.'
       },
       {
         id: 'asiddha',
         pill: 'असिद्धः + उपाधिः',
         dev: 'व्याप्यत्वासिद्धः (सोपाधिकः)',
-        eng: 'Asiddha + Upādhi (Wet Fuel vs. Iron Ball)',
+        eng: 'असिद्धः + उपाधिः (Wet Fuel vs. Iron Ball)',
         valid: false,
         inferenceDev: 'पर्वतो धूमवान् वह्नेः — उपाधिः: आर्द्रैन्धनसंयोगः',
-        inferenceEng: 'The hill has smoke, because it has fire — Upādhi: Wet Fuel!',
+        inferenceEng: 'The hill has smoke, because it has fire — उपाधिः: Wet Fuel!',
         paksa: 'present',
         sapaksa: 'present',
         vipaksa: 'breach',
         auraMode: 'upadhi',
-        diagnosis: 'Fire does NOT invariably entail smoke! In a red-hot iron ball (अयोगोलकः), Fire is present WITHOUT Smoke (Vipakṣa breach). The hidden condition (उपाधिः) is contact with wet fuel (आर्द्रैन्धनसंयोगः).'
+        diagnosis: 'Fire does NOT invariably entail smoke! In a red-hot iron ball (अयोगोलकः), Fire is present WITHOUT Smoke (विपक्षः breach). The hidden condition (उपाधिः) is contact with wet fuel (आर्द्रैन्धनसंयोगः).'
       },
       {
         id: 'badhita',
         pill: 'बाधितः (Sublated)',
         dev: 'बाधितः हेत्वाभासः',
-        eng: 'Bādhita (Sublated by Perception)',
+        eng: 'Sublated by Perception',
         valid: false,
         inferenceDev: 'वह्निरनुष्णो द्रव्यत्वात् (जलादिवत्)',
         inferenceEng: 'Fire is cold, because it is a substance (like water).',
@@ -1009,7 +1009,7 @@
         sapaksa: 'present',
         vipaksa: 'absent',
         auraMode: 'badhita',
-        diagnosis: 'Overruled at the source! Tactile perception (स्पार्शन-प्रत्यक्षम्) directly proves Fire is hot — a stronger pramāṇa sublates the thesis in Pakṣa itself.'
+        diagnosis: 'Overruled at the source! Tactile perception (स्पार्शन-प्रत्यक्षम्) directly proves Fire is hot — a stronger प्रमाणम् sublates the thesis in पक्षः itself.'
       }
     ];
 
@@ -1042,26 +1042,26 @@
       if (c.auraMode === 'valid') {
         auraSvg =
           '<rect x="34" y="100" width="490" height="138" rx="22" fill="rgba(52,211,153,0.16)" stroke="var(--ok)" stroke-width="3" class="nd-svg-morph"/>' +
-          '<text x="279" y="218" text-anchor="middle" fill="var(--ok)" font-size="12" font-weight="700">हेतु-व्याप्तिः (धूमः) · Pakṣa + Sapakṣa ✓</text>' +
-          '<text x="410" y="278" text-anchor="middle" fill="var(--ok)" font-size="12" font-weight="700">Valid Vyāpti: Strictly inside Pakṣa + Sapakṣa · Zero Vipakṣa Breach ✓</text>';
+          '<text x="279" y="218" text-anchor="middle" fill="var(--ok)" font-size="12" font-weight="700">हेतु-व्याप्तिः (धूमः) · पक्षः + सपक्षः ✓</text>' +
+          '<text x="410" y="278" text-anchor="middle" fill="var(--ok)" font-size="12" font-weight="700">Valid व्याप्तिः: Strictly inside पक्षः + सपक्षः · Zero विपक्षः Breach ✓</text>';
       } else if (c.auraMode === 'broad') {
         auraSvg =
           '<rect x="34" y="100" width="752" height="138" rx="22" fill="rgba(248,113,113,0.14)" stroke="var(--err)" stroke-width="3" class="nd-svg-morph"/>' +
           '<circle cx="672" cy="162" r="44" fill="none" stroke="var(--err)" stroke-width="3" stroke-dasharray="6 4" class="nd-pulse"/>' +
           '<text x="672" y="222" text-anchor="middle" fill="var(--err)" font-size="11.5" font-weight="700">BREACH! (प्रमेयत्वम्)</text>' +
-          '<text x="410" y="278" text-anchor="middle" fill="var(--err)" font-size="12" font-weight="700">VIPAKṢA BREACH! Knowability (प्रमेयत्वम्) exists in the fireless Lake (ह्रदः)</text>';
+          '<text x="410" y="278" text-anchor="middle" fill="var(--err)" font-size="12" font-weight="700">विपक्षः BREACH! Knowability (प्रमेयत्वम्) exists in the fireless Lake (ह्रदः)</text>';
       } else if (c.auraMode === 'narrow') {
         auraSvg =
           '<rect x="36" y="104" width="224" height="128" rx="20" fill="rgba(251,191,36,0.18)" stroke="var(--warn,#FBBF24)" stroke-width="3" class="nd-svg-morph"/>' +
-          '<text x="410" y="182" text-anchor="middle" fill="var(--err)" font-size="12" font-weight="700">✕ Missing from Sapakṣa!</text>' +
-          '<text x="148" y="218" text-anchor="middle" fill="var(--warn,#FBBF24)" font-size="11" font-weight="700">Trapped in Pakṣa only</text>' +
-          '<text x="410" y="278" text-anchor="middle" fill="var(--warn,#FBBF24)" font-size="12" font-weight="700">असाधारणः · Soundness (शब्दत्वम्) resides ONLY in Pakṣa — absent from Sapakṣa</text>';
+          '<text x="410" y="182" text-anchor="middle" fill="var(--err)" font-size="12" font-weight="700">✕ Missing from सपक्षः!</text>' +
+          '<text x="148" y="218" text-anchor="middle" fill="var(--warn,#FBBF24)" font-size="11" font-weight="700">Trapped in पक्षः only</text>' +
+          '<text x="410" y="278" text-anchor="middle" fill="var(--warn,#FBBF24)" font-size="12" font-weight="700">असाधारणः · Soundness (शब्दत्वम्) resides ONLY in पक्षः — absent from सपक्षः</text>';
       } else if (c.auraMode === 'viruddha') {
         auraSvg =
           '<path d="M 148 114 C 280 50, 540 50, 672 114" fill="none" stroke="var(--err)" stroke-width="3.5" stroke-dasharray="7 5" class="nd-ray-anim"/>' +
           '<rect x="38" y="106" width="220" height="124" rx="18" fill="rgba(248,113,113,0.16)" stroke="var(--err)" stroke-width="2.6"/>' +
           '<rect x="562" y="106" width="220" height="124" rx="18" fill="rgba(248,113,113,0.20)" stroke="var(--err)" stroke-width="3" class="nd-pulse"/>' +
-          '<text x="410" y="182" text-anchor="middle" fill="var(--text-muted)" font-size="11.5" font-weight="700">Sapakṣa Skipped ✕</text>' +
+          '<text x="410" y="182" text-anchor="middle" fill="var(--text-muted)" font-size="11.5" font-weight="700">सपक्षः Skipped ✕</text>' +
           '<text x="672" y="216" text-anchor="middle" fill="var(--err)" font-size="11" font-weight="700">Proves Opposite (अनित्यत्वम्)!</text>' +
           '<text x="410" y="278" text-anchor="middle" fill="var(--err)" font-size="12" font-weight="700">विरुद्धः · Whatever is produced (कृतक) is non-eternal — proves the opposite!</text>';
       } else if (c.auraMode === 'deadlock') {
@@ -1070,7 +1070,7 @@
           '<line x1="564" y1="158" x2="445" y2="158" stroke="var(--err)" stroke-width="3.5" stroke-dasharray="6 4" class="nd-ray-anim"/>' +
           '<circle cx="410" cy="158" r="24" fill="var(--warn-soft,rgba(245,158,11,0.22))" stroke="var(--warn,#FBBF24)" stroke-width="2.5" class="nd-pulse"/>' +
           '<text x="410" y="164" text-anchor="middle" fill="var(--warn,#FBBF24)" font-size="16" font-weight="700">⚔</text>' +
-          '<text x="410" y="278" text-anchor="middle" fill="var(--warn,#FBBF24)" font-size="12" font-weight="700">सत्प्रतिपक्षः · Hetu 1 (Eternal) ⚔ Counter-Hetu 2 (Non-Eternal) — Deadlock!</text>';
+          '<text x="410" y="278" text-anchor="middle" fill="var(--warn,#FBBF24)" font-size="12" font-weight="700">सत्प्रतिपक्षः · हेतुः 1 (Eternal) ⚔ Counter-हेतुः 2 (Non-Eternal) — Deadlock!</text>';
       } else if (c.auraMode === 'upadhi') {
         auraSvg =
           '<rect x="34" y="100" width="490" height="138" rx="22" fill="rgba(251,191,36,0.12)" stroke="var(--warn,#FBBF24)" stroke-width="2.5" stroke-dasharray="6 4"/>' +
@@ -1085,8 +1085,8 @@
           '<rect x="36" y="102" width="224" height="130" rx="18" fill="rgba(248,113,113,0.20)" stroke="var(--err)" stroke-width="3" class="nd-pulse"/>' +
           '<text x="148" y="188" text-anchor="middle" fill="var(--err)" font-size="13" font-weight="700" font-family="var(--font-dev),serif">प्रत्यक्ष-बाधः ✕</text>' +
           '<text x="148" y="207" text-anchor="middle" fill="var(--err)" font-size="10.5" font-weight="700">Touch proves Fire is HOT!</text>' +
-          '<text x="148" y="223" text-anchor="middle" fill="var(--text-secondary)" font-size="9.5">Thesis cancelled in Pakṣa</text>' +
-          '<text x="410" y="278" text-anchor="middle" fill="var(--err)" font-size="12" font-weight="700">बाधितः · Tactile perception directly overrules "Fire is cold" inside Pakṣa!</text>';
+          '<text x="148" y="223" text-anchor="middle" fill="var(--text-secondary)" font-size="9.5">Thesis cancelled in पक्षः</text>' +
+          '<text x="410" y="278" text-anchor="middle" fill="var(--err)" font-size="12" font-weight="700">बाधितः · Tactile perception directly overrules "Fire is cold" inside पक्षः!</text>';
       }
 
       container.innerHTML =
@@ -1100,19 +1100,19 @@
               // Region 1: Paksa
               '<rect x="24" y="48" width="248" height="206" rx="16" fill="var(--glass-surface-recessed)" stroke="var(--border-glass)" stroke-width="1.5"/>' +
               '<text x="148" y="73" text-anchor="middle" fill="var(--text-dev)" font-size="15.5" font-weight="700" font-family="var(--font-dev),serif">पक्षः (पर्वतः)</text>' +
-              '<text x="148" y="91" text-anchor="middle" fill="var(--text-muted)" font-size="10.5">Pakṣa · Hill (Doubt · सन्दिग्ध)</text>' +
+              '<text x="148" y="91" text-anchor="middle" fill="var(--text-muted)" font-size="10.5">Hill · Doubt (सन्दिग्ध)</text>' +
               '<path d="M 118 168 L 148 126 L 178 168 Z" fill="none" stroke="var(--text-muted)" stroke-opacity="0.4" stroke-width="2"/>' +
 
               // Region 2: Sapaksa
               '<rect x="286" y="48" width="248" height="206" rx="16" fill="rgba(52,211,153,0.05)" stroke="var(--border-glass)" stroke-width="1.5"/>' +
               '<text x="410" y="73" text-anchor="middle" fill="var(--text-dev)" font-size="15.5" font-weight="700" font-family="var(--font-dev),serif">सपक्षः (महानसम्)</text>' +
-              '<text x="410" y="91" text-anchor="middle" fill="var(--ok)" font-size="10.5">Sapakṣa · Kitchen (Certain Sādhya)</text>' +
+              '<text x="410" y="91" text-anchor="middle" fill="var(--ok)" font-size="10.5">Kitchen · Certain साध्यम्</text>' +
               '<path d="M 410 124 C 422 140, 422 158, 410 166 C 398 158, 398 140, 410 124 Z" fill="none" stroke="var(--ok)" stroke-opacity="0.45" stroke-width="2"/>' +
 
               // Region 3: Vipaksa
               '<rect x="548" y="48" width="248" height="206" rx="16" fill="rgba(248,113,113,0.05)" stroke="var(--border-glass)" stroke-width="1.5"/>' +
               '<text x="672" y="73" text-anchor="middle" fill="var(--text-dev)" font-size="15.5" font-weight="700" font-family="var(--font-dev),serif">विपक्षः (महाह्रदः)</text>' +
-              '<text x="672" y="91" text-anchor="middle" fill="var(--err)" font-size="10.5">Vipakṣa · Lake (Certain Absence)</text>' +
+              '<text x="672" y="91" text-anchor="middle" fill="var(--err)" font-size="10.5">Lake · Certain Absence</text>' +
               '<path d="M 642 152 Q 657 142 672 152 T 702 152" fill="none" stroke="var(--err)" stroke-opacity="0.4" stroke-width="2"/>' +
 
               auraSvg +
@@ -1128,9 +1128,9 @@
             '<div><span class="nd-dev" style="font-size:0.96rem;">' + esc(c.inferenceDev) + '</span> — ' + esc(c.inferenceEng) + '</div>' +
             '<div>' + esc(c.diagnosis) + '</div>' +
             '<div class="nd-region-row">' +
-              regionTag('पक्षः (Pakṣa)', c.paksa) +
-              regionTag('सपक्षः (Sapakṣa)', c.sapaksa) +
-              regionTag('विपक्षः (Vipakṣa)', c.vipaksa) +
+              regionTag('पक्षः (Subject)', c.paksa) +
+              regionTag('सपक्षः (Similar)', c.sapaksa) +
+              regionTag('विपक्षः (Dissimilar)', c.vipaksa) +
             '</div>' +
           '</div>' +
         '</div></div>';
@@ -1159,39 +1159,39 @@
     id: 'ontology',
     num: 1,
     dev: 'सप्तपदार्थाः · नवद्रव्याणि · चतुर्विंशतिगुणाः',
-    title: '7 Padārtha → 9 Dravya → 24 Guṇa Interactive Ontology Flow',
+    title: '7 पदार्थाः → 9 द्रव्याणि → 24 गुणाः Interactive Ontology Flow',
     sutraIds: [1, 2, 3, 70],
     prakarana: 'उद्देश-द्रव्य-गुणप्रकरणम्',
-    summary: 'Click any of the 9 Dravyas to highlight its exact inhering Guṇas (with live count badge), reverse-trace any Guṇa to its Dravya substrata, and filter by Nitya / Anitya.'
+    summary: 'Click any of the 9 द्रव्याणि to highlight its exact inhering गुणाः (with live count badge), reverse-trace any गुणः to its द्रव्यम् substrata, and filter by नित्य / अनित्य.'
   });
 
   upsertMeta({
     id: 'laksana_venn',
     num: 2,
     dev: 'लक्षणदोषाः — अतिव्याप्तिः · अव्याप्तिः · असंभवः',
-    title: '3 Lakṣaṇa-Doṣas Interactive Venn Simulator',
+    title: '3 लक्षणदोषाः Interactive Venn Simulator',
     sutraIds: [9, 19, 22, 38],
     prakarana: 'लक्षणशास्त्रम् · गुणप्रकरणम्',
-    summary: 'Toggle मात्र and गुणो in Rūpa-lakṣaṇa to watch the Venn boundary morph between Śuddha and Ativyāpti, or test the 4 classic Go (Cow) presets.'
+    summary: 'Toggle मात्र and गुणो in रूपलक्षणम् to watch the Venn boundary morph between शुद्धम् and अतिव्याप्तिः, or test the 4 classic गो (Cow) presets.'
   });
 
   upsertMeta({
     id: 'sannikarsa_ray',
     num: 3,
     dev: 'षड्विधः सन्निकर्षः',
-    title: '6 Sannikarṣas Animated Ray-and-Chain Diagram',
+    title: '6 सन्निकर्षाः Animated Ray-and-Chain Diagram',
     sutraIds: [38, 39],
     prakarana: 'प्रत्यक्षप्रकरणम्',
-    summary: 'Explore all 6 sensory contact chains with animated rays — watch Cakṣus transform into Śrotra (= Ākāśa) in stages 4–5 to skip Saṃyoga.'
+    summary: 'Explore all 6 sensory contact chains with animated rays — watch चक्षुः transform into श्रोत्रम् (= आकाशम्) in stages 4–5 to skip संयोगः.'
   });
 
   upsertMeta({
     id: 'anumana_radar',
     num: 4,
     dev: 'अनुमान-त्रिक्षेत्रम् · पञ्च हेत्वाभासाः',
-    title: 'Anumāna & 5 Hetvābhāsas 3-Region Radar',
+    title: 'अनुमानम् & 5 हेत्वाभासाः 3-Region Radar',
     sutraIds: [40, 41, 42, 43, 44, 45, 46],
     prakarana: 'अनुमानप्रकरणम्',
-    summary: 'Inspect how valid Smoke and each Hetvābhāsa (including Wet Fuel Upādhi vs. Red-Hot Iron Ball) fall across Pakṣa, Sapakṣa, and Vipakṣa.'
+    summary: 'Inspect how valid Smoke and each हेत्वाभासः (including Wet Fuel उपाधिः vs. Red-Hot Iron Ball) fall across पक्षः, सपक्षः, and विपक्षः.'
   });
 })();
