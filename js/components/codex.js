@@ -55,22 +55,45 @@
     });
   }
 
+  function getPrakaranaTitle(id) {
+    const n = Number(id);
+    if (n === 0) return "मङ्गलाचरणम्";
+    if (n >= 1 && n <= 8) return "उद्देशप्रकरणम्";
+    if (n >= 9 && n <= 18) return "द्रव्यलक्षणप्रकरणम्";
+    if (n >= 19 && n <= 33) return "गुणलक्षणप्रकरणम्";
+    if (n >= 34 && n <= 54) return "बुद्धि-प्रमाणखण्डम्";
+    if (n >= 55 && n <= 64) return "अवशिष्टगुणनिरूपणम्";
+    if (n >= 65 && n <= 71) return "कर्मादिलक्षणप्रकरणम्";
+    return "";
+  }
+
+  const BOOK_ICON_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a4 4 0 0 1 3 1.4A4 4 0 0 1 15 4h7v15h-7a3 3 0 0 0-3 2 3 3 0 0 0-3-2H2z"/><line x1="12" y1="5.4" x2="12" y2="21"/></svg>`;
+
   function renderSutraCardsHTML(filtered) {
     const total = (window.NYAYA_SUTRAS || []).length;
     if (filtered.length === 0) {
       return `<div class="empty-state">No sūtras match “${esc(searchQuery)}”. Try “द्रव्य”, “dravatva”, “vyāpti”, or “22”.</div>`;
     }
+    let lastPrak = null;
+    const itemsHTML = filtered.map(s => {
+      const isHighlight = focusedSutraId === s.id;
+      const prakDev = getPrakaranaTitle(s.id);
+      let headerHTML = "";
+      if (prakDev && prakDev !== lastPrak) {
+        headerHTML = `<div class="codex-prak-break">${esc(prakDev)}</div>`;
+        lastPrak = prakDev;
+      }
+      return `${headerHTML}
+            <article class="sutra-card sutra-card-minimal ${isHighlight ? 'sutra-focused' : ''}" id="codex-sutra-${s.id}">
+              <div class="sutra-sanskrit-block sutra-minimal-text">${esc(s.sanskrit).replace(/\n/g, "<br>")}</div>
+              <button type="button" class="sutra-book-btn" data-jump-study-sutra="${s.id}" title="Open in Study Room" aria-label="Open in Study Room">${BOOK_ICON_SVG}</button>
+            </article>
+          `;
+    }).join("");
     return `
       <div class="codex-count">${filtered.length} / ${total}</div>
       <div class="sutra-list">
-        ${filtered.map(s => {
-          const isHighlight = focusedSutraId === s.id;
-          return `
-            <article class="sutra-card sutra-card-minimal ${isHighlight ? 'sutra-focused' : ''}" id="codex-sutra-${s.id}">
-              <div class="sutra-sanskrit-block sutra-minimal-text"><span class="sutra-num-prefix">${toDevNum(s.id)}.</span> ${esc(s.sanskrit).replace(/\n/g, "<br>")}</div>
-            </article>
-          `;
-        }).join("")}
+        ${itemsHTML}
       </div>
     `;
   }
@@ -299,6 +322,22 @@
     `;
   }
 
+  function bindStudyJumpButtons(root) {
+    if (!root) return;
+    root.querySelectorAll("[data-jump-study-sutra]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const sutraId = Number(btn.dataset.jumpStudySutra);
+        if (window.NYAYA_CODEX && typeof window.NYAYA_CODEX.close === "function") {
+          window.NYAYA_CODEX.close();
+        }
+        if (typeof window.NYAYA_OPEN_STUDY_SUTRA === "function") {
+          window.NYAYA_OPEN_STUDY_SUTRA(sutraId);
+        }
+      });
+    });
+  }
+
   function render() {
     const { body } = getDrawerElements();
     if (!body) return;
@@ -314,6 +353,8 @@
     else if (activeTab === "fallacies") body.innerHTML = renderFallaciesTab();
     else if (activeTab === "atlas") body.innerHTML = renderAtlasTab();
 
+    bindStudyJumpButtons(body);
+
     // Smooth decoupled search (never loses input focus!)
     const searchInput = document.getElementById("codex-search-input");
     if (searchInput) {
@@ -321,7 +362,10 @@
         searchQuery = e.target.value;
         focusedSutraId = null;
         const resultsEl = document.getElementById("codex-sutra-results");
-        if (resultsEl) resultsEl.innerHTML = renderSutraCardsHTML(getFilteredSutras());
+        if (resultsEl) {
+          resultsEl.innerHTML = renderSutraCardsHTML(getFilteredSutras());
+          bindStudyJumpButtons(resultsEl);
+        }
       });
     }
 

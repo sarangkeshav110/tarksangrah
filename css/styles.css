@@ -4777,7 +4777,7 @@ body.mode-study #btn-open-abhyasa {
     font-size: 1.55rem;
   }
   .study-mula-text {
-    font-size: 1.2rem;
+    font-size: 1.26rem;
     line-height: 1.9;
   }
   .study-mask-icon-only {
@@ -4786,5 +4786,326 @@ body.mode-study #btn-open-abhyasa {
   }
   .layer-pill-right {
     margin-left: auto;
+  }
+}
+
+/* ============================================================
+   KOṢA BOOK BUTTON, SANSKRIT SECTION BREAKS, VYĀKHYĀ & AUTH GATE
+   ============================================================ */
+.sutra-book-btn {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  border: 1px solid var(--border-glass);
+  background: var(--glass-surface-recessed);
+  color: var(--accent-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.sutra-book-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 0 12px var(--accent-soft);
+}
+
+.codex-prak-break {
+  font-family: var(--font-dev);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--accent-secondary);
+  padding: 0.7rem 0.25rem 0.35rem;
+  margin-top: 0.65rem;
+  border-bottom: 1px solid var(--border-glass);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.study-skt-note-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.study-skt-note-p {
+  font-family: var(--font-dev);
+  font-size: 1.08rem;
+  line-height: 1.85;
+  color: var(--text-primary);
+  margin: 0 0 0.65rem;
+}
+
+.study-skt-note-p:last-child {
+  margin-bottom: 0;
+}
+
+/* Password Gate Overlay */
+#auth-gate,
+.auth-gate {
+  z-index: 200;
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: radial-gradient(circle at 20% 20%, #162244 0%, #07090F 70%);
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+
+#auth-gate.auth-unlocked,
+.auth-gate.auth-unlocked {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.auth-card {
+  width: min(420px, 92vw);
+  padding: 2rem 1.75rem;
+  border-radius: 22px;
+  background: rgba(18, 26, 48, 0.82);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  color: #F4F7FF;
+}
+
+.auth-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  object-fit: cover;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+}
+
+.auth-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.38rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #F4F7FF;
+  line-height: 1.28;
+}
+
+.auth-input-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  position: relative;
+}
+
+.auth-input {
+  width: 100%;
+  padding: 0.82rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(7, 9, 15, 0.65);
+  color: #F4F7FF;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.auth-input::placeholder {
+  color: #8B9BB8;
+}
+
+.auth-input:focus {
+  border-color: #60A5FA;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+}
+
+.auth-remember-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: #C5D0E6;
+  cursor: pointer;
+  user-select: none;
+}
+
+.auth-remember-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #60A5FA;
+  cursor: pointer;
+}
+
+.auth-submit-btn {
+  width: 100%;
+  padding: 0.84rem 1.25rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: linear-gradient(135deg, #60A5FA, #F5B841);
+  color: #07101F;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(96, 165, 250, 0.26);
+  transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+}
+
+.auth-submit-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 12px 28px rgba(96, 165, 250, 0.34);
+}
+
+.auth-submit-btn:active {
+  transform: scale(0.98);
+}
+
+.auth-error {
+  width: 100%;
+  min-height: 1.25em;
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #F87171;
+  text-align: center;
+}
+
+.auth-eyebrow {
+  font-family: var(--font-dev);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #F5B841;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.15rem;
+}
+
+.auth-sub {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  color: #94A3B8;
+}
+
+.auth-hidden-user {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* ============================================================
+   GLOBAL MOBILE TYPOGRAPHY LEGIBILITY (<= 720px / <= 640px)
+   ============================================================ */
+@media (max-width: 720px) {
+  /* Sūtra Mūla Text */
+  .study-mula-text {
+    font-size: 1.26rem;
+    line-height: 1.9;
+  }
+  .sutra-minimal-text {
+    font-size: 1.24rem;
+    line-height: 1.88;
+  }
+
+  /* Study Room English, Gujarati, Sanskrit Vyākhyā & Grammar */
+  .study-eng-trans {
+    font-size: 1.04rem;
+    line-height: 1.68;
+  }
+  .study-eng-persp,
+  .study-eng-list {
+    font-size: 1rem;
+    line-height: 1.66;
+  }
+  .study-guj-text {
+    font-size: 1.1rem;
+    line-height: 1.85;
+  }
+  .study-skt-note-p {
+    font-size: 1.1rem;
+    line-height: 1.88;
+  }
+  .study-pada-grammar-row,
+  .study-pada-grammar-text {
+    font-size: 1rem;
+    line-height: 1.72;
+  }
+
+  /* Padaccheda Chips & Gloss Meanings */
+  .study-pada-chip {
+    font-size: 1.08rem;
+  }
+  .study-pada-meaning,
+  .study-pada-idle {
+    font-size: 1.02rem;
+    line-height: 1.62;
+  }
+
+  /* Koṣa Cards & Reference Tables / Descriptions */
+  .sutra-translation,
+  .sutra-perspective,
+  .sutra-points,
+  .fallacy-sublist,
+  .codex-section-intro,
+  .tree-summary,
+  .spot-meta,
+  .spot-detail,
+  .ref-card,
+  .ref-card p,
+  .ref-formula,
+  .ref-ex,
+  .codex-atlas-summary {
+    font-size: 0.96rem;
+    line-height: 1.62;
+  }
+  .vrtti-table {
+    font-size: 0.95rem;
+  }
+  .codex-prak-break {
+    font-size: 1.12rem;
+  }
+
+  /* Nyay Quest Cards, Prompts, Options & Feedback */
+  .q-prompt,
+  .docket-arg,
+  .slip-prompt {
+    font-size: 1.16rem;
+    line-height: 1.48;
+  }
+  .option-card,
+  .fb-text,
+  .vrtti-hint,
+  .tile-eng-hint,
+  .limb-card,
+  .bp-chip,
+  .verdict-card,
+  .sannikarsa-btn,
+  .sort-bucket .bucket-title {
+    font-size: 1rem;
+    line-height: 1.56;
+  }
+  .sort-bucket .bucket-hint {
+    font-size: 0.95rem;
   }
 }

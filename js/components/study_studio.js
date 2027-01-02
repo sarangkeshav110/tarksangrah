@@ -200,6 +200,8 @@
     const ls = getLayerState(sutra.id);
     const padData = window.NYAYA_PADACCHEDA && window.NYAYA_PADACCHEDA[sutra.id];
     const gujText = window.NYAYA_GUJARATI && window.NYAYA_GUJARATI[String(sutra.id)];
+    const sktNotes = window.NYAYA_SANSKRIT_NOTES && window.NYAYA_SANSKRIT_NOTES[String(sutra.id)];
+    const hasSktNotes = Array.isArray(sktNotes) && sktNotes.length > 0;
     const isStudied = !!studyState.studied[sutra.id];
     const isFlagged = !!studyState.flagged[sutra.id];
 
@@ -261,6 +263,11 @@
             ${gujText ? `
               <button type="button" class="seg-layer-btn ${ls.activeTab === 'gujarati' ? 'active' : ''}" data-layer-tab="gujarati" data-sid="${sutra.id}">
                 ગુજરાતી
+              </button>
+            ` : ""}
+            ${hasSktNotes ? `
+              <button type="button" class="seg-layer-btn ${ls.activeTab === 'samjuti' ? 'active' : ''}" data-layer-tab="samjuti" data-sid="${sutra.id}">
+                व्याख्या
               </button>
             ` : ""}
           </div>
@@ -344,6 +351,15 @@
           <div class="study-drawer-box study-guj-box glass-reveal">
             <div class="study-box-kicker">ગુજરાતી · Class Explanation</div>
             <p class="study-guj-text">${esc(gujText)}</p>
+          </div>
+        ` : ""}
+
+        ${ls.activeTab === 'samjuti' && hasSktNotes ? `
+          <div class="study-drawer-box study-skt-box glass-reveal">
+            <div class="study-box-kicker">व्याख्या</div>
+            <div class="study-skt-note-list">
+              ${sktNotes.map(p => `<p class="study-skt-note-p">${esc(p)}</p>`).join("")}
+            </div>
           </div>
         ` : ""}
 
@@ -919,6 +935,26 @@
   window.NYAYA_STUDY = {
     PRAKARANAS,
     render,
+    jumpToSutra(sutraId, mount, callbacks) {
+      const sid = Number(sutraId);
+      const targetPrak = getPrakaranaForSutra(sid);
+      sidebarFilter = "all";
+      if (targetPrak) studyState.activePrakarana = targetPrak.id;
+      studyState.activeSutraId = sid;
+      mobileSidebarOpen = false;
+      saveStudyState();
+      render(mount, callbacks);
+      if (studyState.viewMode === "scroll") {
+        setTimeout(() => {
+          const card = mount.querySelector(`[data-study-sutra="${sid}"]`);
+          if (card && typeof card.scrollIntoView === "function") {
+            card.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }, 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    },
     step(dir, mount, callbacks) {
       if (studyState.viewMode !== "focused") return;
       const btn = mount.querySelector(dir < 0 ? "#btn-study-prev" : "#btn-study-next");

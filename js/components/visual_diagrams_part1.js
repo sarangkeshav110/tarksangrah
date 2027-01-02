@@ -61,7 +61,8 @@
       '@keyframes nd-pulse-ring{0%,100%{opacity:0.45;stroke-width:2.5;}50%{opacity:0.95;stroke-width:4;}}',
       '.nd-ray-anim{animation:nd-ray-flow 1.15s linear infinite;}',
       '.nd-pulse{animation:nd-pulse-ring 1.6s ease-in-out infinite;}',
-      '@media (max-width:720px){.nd-grid-padartha{grid-template-columns:repeat(auto-fit,minmax(98px,1fr));}.nd-grid-dravya{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));}.nd-grid-guna{grid-template-columns:repeat(auto-fit,minmax(102px,1fr));}.nd-card{padding:12px;}.nd-word-static,.nd-word-toggle{font-size:1rem;}}'
+      '@media (max-width:720px){.nd-grid-padartha{grid-template-columns:repeat(auto-fit,minmax(98px,1fr));}.nd-grid-dravya{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));}.nd-grid-guna{grid-template-columns:repeat(auto-fit,minmax(102px,1fr));}.nd-card{padding:12px;}.nd-word-static,.nd-word-toggle{font-size:1.06rem;}}',
+      '@media (max-width:680px){.nd-stage{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px;}.nd-stage svg{min-width:640px;width:100%;height:auto;max-height:none;}.nd-stage::after{content:"← Swipe diagram →";display:block;text-align:center;font-size:0.78rem;font-weight:600;color:var(--text-muted);padding-top:6px;letter-spacing:0.03em;position:sticky;left:0;}.nd-info-box{font-size:0.94rem;line-height:1.58;}.nd-info-title{font-size:1rem;}.nd-pill{font-size:0.88rem;padding:7px 12px;}.nd-badge{font-size:0.86rem;padding:5px 11px;}.nd-chip-dev{font-size:1rem!important;}.nd-chip-sub{font-size:0.86rem;line-height:1.38;}.nd-chip-meta{font-size:0.78rem;}.nd-section-label{font-size:0.8rem;}.nd-legend,.nd-region-tag{font-size:0.85rem;}}'
     ].join('\n');
     document.head.appendChild(style);
   }

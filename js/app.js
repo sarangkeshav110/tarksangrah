@@ -6,6 +6,146 @@
   const STORAGE_KEY_PREV = "tarka_sadhana_state_v2_1";
   const STORAGE_KEY_V1 = "tarka_sadhana_state_v1";
   const SESSION_NAV_KEY = "tarksangrah_session_nav_v1";
+  const AUTH_STORAGE_KEY = "tarksangrah_auth_v1";
+  const AUTH_HASH = "635d6c317ecc9370d20ed3b7cde3af399570abd06af36ccaebc998c3fe46c3f8";
+
+  // Compact SHA-256 fallback for environments without WebCrypto subtle
+  function sha256Fallback(ascii) {
+    function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+    const maxWord = Math.pow(2, 32);
+    let result = "", i, j;
+    const words = [];
+    const asciiBitLength = ascii.length * 8;
+    const hash = [], k = [];
+    let primeCounter = 0;
+    const isComposite = {};
+    for (let candidate = 2; primeCounter < 64; candidate++) {
+      if (!isComposite[candidate]) {
+        for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+        hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+        k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+      }
+    }
+    ascii += "\x80";
+    while ((ascii.length % 64) - 56) ascii += "\x00";
+    for (i = 0; i < ascii.length; i++) {
+      j = ascii.charCodeAt(i);
+      words[i >> 2] |= j << ((3 - i) % 4) * 8;
+    }
+    words[words.length] = (asciiBitLength / maxWord) | 0;
+    words[words.length] = asciiBitLength;
+    for (j = 0; j < words.length;) {
+      const w = words.slice(j, j += 16);
+      const oldHash = hash.slice(0);
+      for (i = 0; i < 64; i++) {
+        const w15 = w[i - 15], w2 = w[i - 2];
+        const a = hash[0], e = hash[4];
+        const temp1 = hash[7]
+          + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25))
+          + ((e & hash[5]) ^ ((~e) & hash[6]))
+          + k[i]
+          + (w[i] = (i < 16) ? w[i] : (
+            w[i - 16]
+            + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3))
+            + w[i - 7]
+            + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))
+          ) | 0);
+        const temp2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22))
+          + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash.unshift((temp1 + temp2) | 0);
+        hash[4] = (hash[4] + temp1) | 0;
+        hash.pop();
+      }
+      for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+    }
+    for (i = 0; i < 8; i++) {
+      for (j = 3; j + 1; j--) {
+        const b = (hash[i] >> (j * 8)) & 255;
+        result += (b < 16 ? "0" : "") + b.toString(16);
+      }
+    }
+    return result;
+  }
+
+  async function hashPassword(pw) {
+    try {
+      if (typeof crypto !== "undefined" && crypto.subtle && typeof TextEncoder !== "undefined") {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(pw));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      }
+    } catch (e) {}
+    return sha256Fallback(unescape(encodeURIComponent(pw)));
+  }
+
+  function isAuthenticated() {
+    try {
+      if (localStorage.getItem(AUTH_STORAGE_KEY) === AUTH_HASH) return true;
+      if (sessionStorage.getItem(AUTH_STORAGE_KEY) === AUTH_HASH) return true;
+    } catch (e) {}
+    return false;
+  }
+
+  function initAuthGate() {
+    const gate = document.getElementById("auth-gate");
+    if (!gate) return;
+    if (isAuthenticated()) {
+      gate.classList.add("auth-unlocked");
+      gate.style.display = "none";
+      return;
+    }
+    document.body.classList.add("drawer-open");
+    gate.innerHTML = `
+      <form class="auth-card" id="auth-form" autocomplete="on">
+        <img src="assets/logo.png" alt="Tarksangrah" class="auth-logo" />
+        <div class="auth-eyebrow">॥ श्रीस्वामिनारायणो विजयते ॥</div>
+        <h1 class="auth-title">तर्कसंग्रहः</h1>
+        <p class="auth-sub">Enter password to continue</p>
+
+        <input type="text" name="username" autocomplete="username" value="tarksangrah" aria-hidden="true" tabindex="-1" class="auth-hidden-user" />
+
+        <div class="auth-input-wrap">
+          <input type="password" id="auth-password" name="password" autocomplete="current-password"
+                 class="auth-input" placeholder="Password" required autofocus />
+        </div>
+
+        <label class="auth-remember-row">
+          <input type="checkbox" id="auth-remember" checked />
+          <span>Remember this device</span>
+        </label>
+
+        <div class="auth-error" id="auth-error" role="alert" aria-live="polite"></div>
+
+        <button type="submit" class="auth-submit-btn">Unlock</button>
+      </form>
+    `;
+
+    const form = gate.querySelector("#auth-form");
+    const pwInput = gate.querySelector("#auth-password");
+    const remInput = gate.querySelector("#auth-remember");
+    const errEl = gate.querySelector("#auth-error");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const val = pwInput.value || "";
+      const digest = await hashPassword(val);
+      if (digest === AUTH_HASH) {
+        try {
+          if (remInput && remInput.checked) {
+            localStorage.setItem(AUTH_STORAGE_KEY, AUTH_HASH);
+          } else {
+            sessionStorage.setItem(AUTH_STORAGE_KEY, AUTH_HASH);
+          }
+        } catch (err) {}
+        if (errEl) errEl.textContent = "";
+        gate.classList.add("auth-unlocked");
+        if (!splashActive) document.body.classList.remove("drawer-open");
+        setTimeout(() => { gate.style.display = "none"; }, 360);
+      } else {
+        if (errEl) errEl.textContent = "Incorrect password. Please try again.";
+        pwInput.select();
+      }
+    });
+  }
 
   function saveSessionNav(navObj) {
     try {
@@ -1075,6 +1215,24 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  window.NYAYA_OPEN_STUDY_SUTRA = function (sutraId) {
+    currentView = "study";
+    activeRealmId = null;
+    activeStageId = null;
+    saveSessionNav({ screen: "study" });
+    if (splashActive) dismissSplash();
+    syncSectionTheme();
+    syncHeaderModeSwitcher();
+    const main = document.getElementById("app-main");
+    if (main && window.NYAYA_STUDY && typeof window.NYAYA_STUDY.jumpToSutra === "function") {
+      window.NYAYA_STUDY.jumpToSutra(Number(sutraId), main, {
+        onPracticeRealm(realmId) { openRealm(realmId); }
+      });
+    } else {
+      renderApp();
+    }
+  };
+
   function openMap() {
     currentView = "map";
     activeRealmId = null;
@@ -1137,6 +1295,7 @@
   }
 
   function init() {
+    initAuthGate();
     applyPreferencesToDOM();
     window.NYAYA_CODEX.init();
 

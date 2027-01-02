@@ -75,7 +75,7 @@
       '.vdp2-strain-l { animation: vdp2StrainLeft 0.95s ease-in-out; }',
       '.vdp2-strain-r { animation: vdp2StrainRight 0.95s ease-in-out; }',
       '.vdp2-tether-flare { animation: vdp2TetherFlare 0.95s ease-in-out; }',
-      '@media (max-width: 560px) { .vdp2-tab, .vdp2-pill { font-size: 0.76rem; padding: 6px 10px; } .vdp2-stage { padding: 6px; } }'
+      '@media (max-width: 680px) { .vdp2-stage { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 8px; } .vdp2-stage svg { min-width: 640px; width: 100%; height: auto; max-height: none; } .vdp2-stage::after { content: "← Swipe diagram →"; display: block; text-align: center; font-size: 0.78rem; font-weight: 600; color: var(--text-muted, var(--text-secondary)); padding-top: 6px; letter-spacing: 0.03em; position: sticky; left: 0; } .vdp2-callout { font-size: 0.94rem; line-height: 1.58; padding: 12px 14px; } .vdp2-card-val { font-size: 0.98rem; line-height: 1.42; } .vdp2-card-label { font-size: 0.78rem; } .vdp2-tab, .vdp2-pill { font-size: 0.88rem; padding: 7px 12px; } .vdp2-btn { font-size: 0.9rem; padding: 9px 15px; } .vdp2-badge { font-size: 0.85rem; padding: 4px 10px; } .vdp2-group-label { font-size: 0.8rem; } }'
     ].join('\n');
 
     var style = document.createElement('style');
